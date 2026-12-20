@@ -28,7 +28,7 @@
   const requestUrl = (path) => new URL(path, REQUEST_BASE).toString();
 
   async function api(method, path, body) {
-    const opts = { method, headers: { "X-Ranzenpost-App": "1" } };
+    const opts = { method, headers: { "X-ParentsPost-App": "1" } };
     if (body) {
       opts.headers["Content-Type"] = "application/json";
       opts.body = JSON.stringify(body);
@@ -295,7 +295,7 @@
         fields.username,
         el("label", { class: "wz-label" }, label("common.password")),
         fields.password,
-        el("div", { class: "wz-lock" }, [el("span", { class: "wz-lock-icon", "aria-hidden": "true", html: window.RanzenpostDom.iconSvg("lock", 16) }), label("wizard.login.privacy")]),
+        el("div", { class: "wz-lock" }, [el("span", { class: "wz-lock-icon", "aria-hidden": "true", html: window.ParentsPostDom.iconSvg("lock", 16) }), label("wizard.login.privacy")]),
       ];
     }
 

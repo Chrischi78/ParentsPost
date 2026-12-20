@@ -27,7 +27,7 @@ FAMILY_SCHOOL = "f0e1d2c3"
 FAMILY_SCHOOL_NAME = "Lindenhof School"
 OTHER_SCHOOL_NAME = "Brookside School"
 SCHOOL_EVENT_TITLE = "Autumn fair"
-WEBHOOK = re.compile(r"^ranzenpost_[0-9a-f]{32}$")
+WEBHOOK = re.compile(r"^parentspost_[0-9a-f]{32}$")
 SCHOOL_PARTS = ["school_holidays", "public_holidays", "school_events"]
 LESSON = "Zaubertrank"
 CHILD_PARTS = ["timetable", "marks", "absences", "own_entries"]
@@ -163,7 +163,7 @@ def test_the_school_feed_carries_holidays_and_school_events_without_child_data(t
 
     ics = _build(store, view, _holidays())
 
-    assert f"X-WR-CALNAME:Ranzenpost – {FAMILY_SCHOOL_NAME}" in ics
+    assert f"X-WR-CALNAME:ParentsPost – {FAMILY_SCHOOL_NAME}" in ics
     assert f"SUMMARY:{SCHOOL_EVENT_TITLE}" in ics
     assert "SUMMARY:Herbstferien" in ics
     assert "SUMMARY:Tag der Deutschen Einheit" in ics
@@ -199,7 +199,7 @@ def test_a_school_feed_never_shows_child_parts_even_if_stored_by_hand(tmp_path):
 
     assert LESSON not in ics
     assert "SUMMARY:Herbstferien" in ics
-    assert f"X-WR-CALNAME:Ranzenpost – {OTHER_SCHOOL_NAME}" in ics
+    assert f"X-WR-CALNAME:ParentsPost – {OTHER_SCHOOL_NAME}" in ics
 
 
 def test_a_school_without_stored_calendar_entries_gets_no_invented_events(tmp_path):
@@ -350,7 +350,7 @@ def test_a_school_subscription_works_through_home_assistant(tmp_path):
     assert WEBHOOK.match(webhook) and WEBHOOK.match(new_webhook) and new_webhook != webhook
     assert answer.status_code == 200
     assert "SUMMARY:Herbstferien" in answer.json()["calendar"].replace("\r\n ", "")
-    assert f"Ranzenpost – {FAMILY_SCHOOL_NAME}" in answer.json()["calendar"].replace("\r\n ", "")
+    assert f"ParentsPost – {FAMILY_SCHOOL_NAME}" in answer.json()["calendar"].replace("\r\n ", "")
     assert renewed["token"] != view["token"]
     assert stale.status_code == 404
 

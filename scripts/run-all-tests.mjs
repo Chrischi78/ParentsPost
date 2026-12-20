@@ -9,19 +9,19 @@ const venvPython = [path.join(root, ".venv", "Scripts", "python.exe"), path.join
 );
 
 function homeAssistantStep() {
-  const command = process.env.RANZENPOST_HA_TEST_COMMAND;
+  const command = process.env.PARENTSPOST_HA_TEST_COMMAND;
   if (command) return { name: "home assistant", command, args: [], shell: true };
   if (process.platform === "linux") {
-    const python = process.env.RANZENPOST_HA_PYTHON || venvPython;
+    const python = process.env.PARENTSPOST_HA_PYTHON || venvPython;
     return {
       name: "home assistant",
       command: python,
-      args: ["-m", "pytest", "tests/components/ranzenpost", "-q", "-p", "no:cacheprovider"],
+      args: ["-m", "pytest", "tests/components/parentspost", "-q", "-p", "no:cacheprovider"],
     };
   }
   return {
     name: "home assistant",
-    missing: "runs only under Linux; set RANZENPOST_HA_TEST_COMMAND to a command that runs tests/components/ranzenpost there",
+    missing: "runs only under Linux; set PARENTSPOST_HA_TEST_COMMAND to a command that runs tests/components/parentspost there",
   };
 }
 

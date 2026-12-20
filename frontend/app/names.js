@@ -73,7 +73,7 @@ function sortedCodes(entries) {
 function subjectRow(code, subject, openCodes) {
   const swatch = el("button", { class: "swatch swatch-trigger", type: "button", "aria-label": t("settings.subjects.color", { code }) });
   const applySwatchColor = () => {
-    const vars = RanzenpostColour.cellVars(subject.color || SUBJECT_COLOR_NAMES[hashIndex(code, SUBJECT_COLOR_NAMES.length)]);
+    const vars = ParentsPostColour.cellVars(subject.color || SUBJECT_COLOR_NAMES[hashIndex(code, SUBJECT_COLOR_NAMES.length)]);
     swatch.style.background = vars.fill;
   };
   applySwatchColor();
@@ -147,7 +147,7 @@ function colourPreviewCell(code, tone) {
 }
 
 function colourPreview(code, value) {
-  const colour = RanzenpostColour.resolve(value || RanzenpostColour.DEFAULT_NAME);
+  const colour = ParentsPostColour.resolve(value || ParentsPostColour.DEFAULT_NAME);
   return el("div", { class: "colour-preview" }, [
     el("div", { class: "colour-stage light" }, [colourPreviewCell(code, colour.light), el("span", { class: "colour-stage-label" }, t("settings.color.preview.light"))]),
     el("div", { class: "colour-stage dark" }, [colourPreviewCell(code, colour.dark), el("span", { class: "colour-stage-label" }, t("settings.color.preview.dark"))]),
@@ -157,7 +157,7 @@ function colourPreview(code, value) {
 function openColorDialog(subject, onChange, code) {
   closeColorDialog();
   let close = () => {};
-  const initialHex = RanzenpostColour.isHex(subject.color) ? subject.color.toLowerCase() : RanzenpostColour.resolve(subject.color || RanzenpostColour.DEFAULT_NAME).hex;
+  const initialHex = ParentsPostColour.isHex(subject.color) ? subject.color.toLowerCase() : ParentsPostColour.resolve(subject.color || ParentsPostColour.DEFAULT_NAME).hex;
   const pickName = (name) => {
     subject.color = name;
     subject.color_source = COLOR_SOURCE_USER;
@@ -187,7 +187,7 @@ function openColorDialog(subject, onChange, code) {
     "aria-label": t("settings.color.hex"),
     "aria-invalid": "false",
   });
-  const ownChosen = RanzenpostColour.isHex(subject.color);
+  const ownChosen = ParentsPostColour.isHex(subject.color);
   const own = el("div", { class: "colour-own", id: "colour-own", "aria-pressed": String(ownChosen), hidden: ownChosen ? null : "hidden" });
   const ownToggle = el("button", {
     class: "link-btn colour-own-toggle",
@@ -212,21 +212,21 @@ function openColorDialog(subject, onChange, code) {
     preview = next;
   };
   picker.addEventListener("input", () => {
-    const hex = RanzenpostColour.parseHex(picker.value);
+    const hex = ParentsPostColour.parseHex(picker.value);
     if (!hex) return;
     hexField.value = hex;
     hexField.setAttribute("aria-invalid", "false");
     applyHex(hex);
   });
   hexField.addEventListener("input", () => {
-    const hex = RanzenpostColour.parseHex(hexField.value);
+    const hex = ParentsPostColour.parseHex(hexField.value);
     hexField.setAttribute("aria-invalid", String(!hex));
     if (!hex) return;
     picker.value = hex;
     applyHex(hex);
   });
   hexField.addEventListener("blur", () => {
-    const hex = RanzenpostColour.parseHex(hexField.value);
+    const hex = ParentsPostColour.parseHex(hexField.value);
     if (hex) hexField.value = hex;
   });
   own.append(

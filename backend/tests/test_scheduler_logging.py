@@ -84,7 +84,7 @@ def test_make_notifier_delivers_to_remaining_service_when_one_fails(tmp_path, mo
 
     sent_to = []
 
-    def fake_notify(message, service=None, title="Ranzenpost"):
+    def fake_notify(message, service=None, title="ParentsPost"):
         if service == "notify.broken":
             raise RuntimeError("boom")
         sent_to.append(service)
@@ -103,7 +103,7 @@ def test_make_notifier_returns_false_when_all_services_fail(tmp_path, monkeypatc
     store = Store(tmp_path / "data")
     store.save_config({"notify_services": ["notify.broken"]})
 
-    def fake_notify(message, service=None, title="Ranzenpost"):
+    def fake_notify(message, service=None, title="ParentsPost"):
         raise RuntimeError("boom")
 
     monkeypatch.setattr(scheduler, "notify", fake_notify)

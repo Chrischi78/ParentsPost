@@ -5,7 +5,7 @@ import { freezeClock, loadCard, mountCard, texts } from "./loadCard.js";
 
 const SCHOOL_BLOCKS = ["letters", "noticeboard", "conferences", "holidays"];
 const ALL_BLOCKS = ["today", "next_lesson", "week", "absences", "changes", ...SCHOOL_BLOCKS];
-const HOLIDAYS = "calendar.ranzenpost_school_holidays";
+const HOLIDAYS = "calendar.parentspost_school_holidays";
 
 let CardClass;
 
@@ -81,7 +81,7 @@ describe("a school account without a child", () => {
 
   it("keeps the holidays of a school without a timetable module, as the app does", async () => {
     const base = makeHass({ childless: true });
-    const connection = "sensor.ranzenpost_school_connection";
+    const connection = "sensor.parentspost_school_connection";
     const modules = { ...base.states[connection].attributes.modules, timetable: false };
     const hass = makeHass({
       childless: true,
@@ -100,7 +100,7 @@ describe("a school account without a child", () => {
   it("still names the missing profiles when the integration has no school either", async () => {
     const card = await mountCard({ blocks: SCHOOL_BLOCKS }, makeHass({ empty: true }));
 
-    expect(card.shadowRoot.querySelector(".empty b").textContent).toBe("Die Ranzenpost-Integration hat noch keine Profile.");
+    expect(card.shadowRoot.querySelector(".empty b").textContent).toBe("Die ParentsPost-Integration hat noch keine Profile.");
     expect(await CardClass.getStubConfig(makeHass({ empty: true }))).toEqual({ blocks: ["today", "next_day"] });
   });
 });
@@ -109,7 +109,7 @@ describe("an account with children", () => {
   it("keeps reading the letters of the children and ignores the school sensors", async () => {
     const hass = makeHass({
       states: {
-        "sensor.ranzenpost_school_unread_letters": {
+        "sensor.parentspost_school_unread_letters": {
           state: "1",
           attributes: { letters: [{ title: "Only on the school", sender: "", date: "", child: "" }] },
         },
@@ -125,6 +125,6 @@ describe("an account with children", () => {
   it("shows the profile hint when the chosen children are not found", async () => {
     const card = await mountCard({ blocks: SCHOOL_BLOCKS, children: ["nobody"] }, makeHass({ childless: true }));
 
-    expect(card.shadowRoot.querySelector(".empty b").textContent).toBe("Die Ranzenpost-Integration hat noch keine Profile.");
+    expect(card.shadowRoot.querySelector(".empty b").textContent).toBe("Die ParentsPost-Integration hat noch keine Profile.");
   });
 });

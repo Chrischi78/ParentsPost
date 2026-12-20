@@ -11,8 +11,8 @@ from tests.test_calendar_feed import FakeHolidayCalendar
 from tests.test_integration_api import INGRESS, PREFIX, Clock, FakeService, _app, _auth, _store
 
 APP_VERSION = "2609.4.1"
-VERSION = "X-Ranzenpost-Integration"
-INSTALLED = "X-Ranzenpost-Integration-Installed"
+VERSION = "X-ParentsPost-Integration"
+INSTALLED = "X-ParentsPost-Integration-Installed"
 
 
 @pytest.fixture(autouse=True)

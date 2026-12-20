@@ -188,7 +188,7 @@ def install(session, own_host=""):
     return session
 
 
-SCHOOL_ATTRIBUTE = "ranzenpost_school"
+SCHOOL_ATTRIBUTE = "parentspost_school"
 
 
 def tag_school(client, school):

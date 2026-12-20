@@ -1,6 +1,6 @@
 {
-  "name": "Ranzenpost",
-  "short_name": "Ranzenpost",
+  "name": "ParentsPost",
+  "short_name": "ParentsPost",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

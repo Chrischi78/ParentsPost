@@ -78,7 +78,7 @@ describe("subject colour palette", () => {
     const source = fs.readFileSync(path.resolve(__dirname, "..", "..", "backend", "app", "mapping.py"), "utf8");
     const block = source.slice(source.indexOf("PALETTE = ("), source.indexOf("\n)\n", source.indexOf("PALETTE = (")));
     const backend = [...block.matchAll(/\("([a-z]+)", ("#[0-9a-f]{6}"(?:, "#[0-9a-f]{6}"){4})\)/g)].map((match) => [match[1], ...JSON.parse(`[${match[2]}]`)]);
-    const frontend = window.eval("RanzenpostColour.PALETTE").map((entry) => [entry.name, entry.base, entry.lightFill, entry.lightBar, entry.darkFill, entry.darkBar]);
+    const frontend = window.eval("ParentsPostColour.PALETTE").map((entry) => [entry.name, entry.base, entry.lightFill, entry.lightBar, entry.darkFill, entry.darkBar]);
     expect(backend.length).toBe(24);
     expect(frontend).toEqual(backend);
   });
@@ -90,8 +90,8 @@ describe("subject colour palette", () => {
     const darkStart = css.indexOf(':root[data-theme="dark"] {');
     const darkBlock = css.slice(darkStart, css.indexOf("\n}\n", darkStart));
     const read = (block) => Object.fromEntries([...block.matchAll(/--(subject-[a-z]+-(?:fill|bar|ink)):\s*(#[0-9a-f]{6});/g)].map((match) => [match[1], match[2]]));
-    expect(read(rootBlock)).toEqual(window.eval('RanzenpostColour.tokens("light")'));
-    expect(read(darkBlock)).toEqual(window.eval('RanzenpostColour.tokens("dark")'));
+    expect(read(rootBlock)).toEqual(window.eval('ParentsPostColour.tokens("light")'));
+    expect(read(darkBlock)).toEqual(window.eval('ParentsPostColour.tokens("dark")'));
   });
 });
 

@@ -120,7 +120,7 @@ describe("the app renders school html only through the allowlist", () => {
 });
 
 describe("raw html only ever comes from the app itself", () => {
-  const TRUSTED_HTML = /^html:\s*(iconSvg\(|window\.RanzenpostDom\.iconSvg\(|shapeSvg\(|markup\b)/;
+  const TRUSTED_HTML = /^html:\s*(iconSvg\(|window\.ParentsPostDom\.iconSvg\(|shapeSvg\(|markup\b)/;
   const REQUEST_FIELDS = {
     "app/mailCompose.js: html: form.html": "the written mail body in the request to the backend, never handed to the page",
   };

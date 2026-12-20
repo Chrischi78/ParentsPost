@@ -3,7 +3,7 @@ import { loadApp } from "./loadApp.js";
 
 function catalogue() {
   const { window } = loadApp();
-  return window.RanzenpostBlocks;
+  return window.ParentsPostBlocks;
 }
 
 describe("the block catalogue is one shared list with rules", () => {

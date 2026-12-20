@@ -9,7 +9,7 @@ from app.iserv.twofactor import ROW_ID_PREFIX
 
 TOKEN_PAGE = (
     "<html><body><table><tbody>"
-    f'<tr id="{ROW_ID_PREFIX}a1a1a1a1-0000-4000-8000-000000000001"><td>Ranzenpost</td></tr>'
+    f'<tr id="{ROW_ID_PREFIX}a1a1a1a1-0000-4000-8000-000000000001"><td>ParentsPost</td></tr>'
     "</tbody></table></body></html>"
 )
 DELETE_FORM = '<form id="deleteTwoFactorForm"><input type="hidden" name="delete[_token]" value="csrf"></form>'
@@ -127,7 +127,7 @@ def test_a_retry_that_finds_the_token_gone_counts_as_removed():
 
 def test_a_token_named_only_in_its_delete_link_still_counts_as_listed():
     page = (
-        "<html><body><table><tbody><tr><td>Ranzenpost</td>"
+        "<html><body><table><tbody><tr><td>ParentsPost</td>"
         f'<td><button hx-delete="/iserv/auth/settings/twofactor/delete/{TOKEN_ID}">x</button></td></tr>'
         "</tbody></table>" + DELETE_FORM + "</body></html>"
     )
@@ -320,7 +320,7 @@ def test_an_unreadable_token_page_ends_the_registration_honestly_instead_of_cras
         fields={},
     )
     with pytest.raises(TwoFactorError) as caught:
-        client.confirm_totp_registration(registration, "Ranzenpost", "000000")
+        client.confirm_totp_registration(registration, "ParentsPost", "000000")
     assert not isinstance(caught.value, DataError), "the unreadable page must not escape as itself"
     assert caught.value.message_key == REGISTRATION_UNCONFIRMED_KEY, (
         "an authenticator nobody confirmed must never be stored as if it worked - every later "

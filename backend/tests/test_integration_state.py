@@ -57,7 +57,7 @@ def _saturday_snapshot(store):
 
 
 def _current(store, version=CURRENT_INTEGRATION):
-    return dict(_auth(store), **{"X-Ranzenpost-Integration": version})
+    return dict(_auth(store), **{"X-ParentsPost-Integration": version})
 
 
 def _state(tmp_path, snapshot, epoch, calendar=None, child=CHILD_QUERY):

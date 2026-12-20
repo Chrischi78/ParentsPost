@@ -277,7 +277,7 @@
     return out;
   }
 
-  window.RanzenpostPeriods = {
+  window.ParentsPostPeriods = {
     DAY_MINUTES,
     DEFAULT_MINUTES,
     TYPE_PAUSE,

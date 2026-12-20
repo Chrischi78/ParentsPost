@@ -1,7 +1,7 @@
 import socket
 
 LOCAL_HOSTS = frozenset({"localhost", "127.0.0.1", "::1", "0.0.0.0", "::"})
-ORIGINALS = "_ranzenpost_network_originals"
+ORIGINALS = "_parentspost_network_originals"
 
 
 class NetworkBlocked(OSError):

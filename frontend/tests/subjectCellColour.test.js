@@ -24,8 +24,8 @@ describe("colour.js: the shared subject colour guard", () => {
   test("ink and bar match the backend for the shared samples (backend/tests/test_mapping.py)", () => {
     const { window } = loadApp();
     for (const [fill, ink, bar] of SAMPLES) {
-      expect(evalWith(window, "RanzenpostColour.inkFor(testArgs[0])", fill), fill).toBe(ink);
-      expect(evalWith(window, "RanzenpostColour.barFor(testArgs[0])", fill), fill).toBe(bar);
+      expect(evalWith(window, "ParentsPostColour.inkFor(testArgs[0])", fill), fill).toBe(ink);
+      expect(evalWith(window, "ParentsPostColour.barFor(testArgs[0])", fill), fill).toBe(bar);
     }
   });
 
@@ -36,8 +36,8 @@ describe("colour.js: the shared subject colour guard", () => {
         const worst = { ink: Infinity, bar: Infinity };
         for (let r = 0; r < 256; r += 15) for (let g = 0; g < 256; g += 15) for (let b = 0; b < 256; b += 15) {
           const fill = "#" + [r, g, b].map((c) => c.toString(16).padStart(2, "0")).join("");
-          worst.ink = Math.min(worst.ink, RanzenpostColour.contrast(RanzenpostColour.inkFor(fill), fill));
-          worst.bar = Math.min(worst.bar, RanzenpostColour.contrast(RanzenpostColour.barFor(fill), fill));
+          worst.ink = Math.min(worst.ink, ParentsPostColour.contrast(ParentsPostColour.inkFor(fill), fill));
+          worst.bar = Math.min(worst.bar, ParentsPostColour.contrast(ParentsPostColour.barFor(fill), fill));
         }
         return worst;
       })()
@@ -48,7 +48,7 @@ describe("colour.js: the shared subject colour guard", () => {
 
   test("parseHex accepts six hex digits with or without the hash and nothing else", () => {
     const { window } = loadApp();
-    const parse = (value) => evalWith(window, "RanzenpostColour.parseHex(testArgs[0])", value);
+    const parse = (value) => evalWith(window, "ParentsPostColour.parseHex(testArgs[0])", value);
     expect(parse("#ABCDEF")).toBe("#abcdef");
     expect(parse("abcdef")).toBe("#abcdef");
     expect(parse(" #123456 ")).toBe("#123456");
@@ -60,7 +60,7 @@ describe("colour.js: the shared subject colour guard", () => {
 
   test("resolve knows palette names, base hexes, custom hexes and falls back for unknown names", () => {
     const { window } = loadApp();
-    const resolve = (value) => evalWith(window, "RanzenpostColour.resolve(testArgs[0])", value);
+    const resolve = (value) => evalWith(window, "ParentsPostColour.resolve(testArgs[0])", value);
     expect(resolve("yellow")).toEqual({
       name: "yellow",
       custom: false,
@@ -82,19 +82,19 @@ describe("colour.js: the shared subject colour guard", () => {
 
   test("cellVars hands palette colours to the theme tokens and custom colours as literals", () => {
     const { window } = loadApp();
-    expect(window.eval('RanzenpostColour.cellVars("navy")')).toEqual({
+    expect(window.eval('ParentsPostColour.cellVars("navy")')).toEqual({
       fill: "var(--subject-navy-fill)",
       ink: "var(--subject-navy-ink)",
       bar: "var(--subject-navy-bar)",
     });
-    expect(window.eval('RanzenpostColour.cellVars("#1a2a66")').fill).toBe("var(--subject-navy-fill)");
-    expect(window.eval('RanzenpostColour.cellVars("#abcdef")')).toEqual({ fill: "#abcdef", ink: "#000000", bar: "#4d5c6c" });
-    expect(window.eval('RanzenpostColour.cellVars("")')).toBeNull();
+    expect(window.eval('ParentsPostColour.cellVars("#1a2a66")').fill).toBe("var(--subject-navy-fill)");
+    expect(window.eval('ParentsPostColour.cellVars("#abcdef")')).toEqual({ fill: "#abcdef", ink: "#000000", bar: "#4d5c6c" });
+    expect(window.eval('ParentsPostColour.cellVars("")')).toBeNull();
   });
 
   test("the card carries the same colour code as the app", () => {
     const colour = fs.readFileSync(path.resolve(__dirname, "..", "colour.js"), "utf8");
-    const card = fs.readFileSync(path.resolve(__dirname, "..", "..", "custom_components", "ranzenpost", "frontend", "ranzenpost-card.js"), "utf8");
+    const card = fs.readFileSync(path.resolve(__dirname, "..", "..", "custom_components", "parentspost", "frontend", "parentspost-card.js"), "utf8");
     const strip = (text) => text.split("\n").map((line) => line.trim()).filter(Boolean).join("\n");
     expect(strip(card)).toContain(strip(colour));
   });

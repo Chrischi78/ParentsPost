@@ -301,7 +301,7 @@ def receipt_message(detail, sender, host, now=None):
     if detail.get("message_id"):
         message["References"] = detail["message_id"]
     message.attach(MIMEText("The message was displayed.\n", "plain", "utf-8"))
-    fields = "Reporting-UA: %s; Ranzenpost\r\nFinal-Recipient: rfc822;%s\r\n" % (host, sender["address"])
+    fields = "Reporting-UA: %s; ParentsPost\r\nFinal-Recipient: rfc822;%s\r\n" % (host, sender["address"])
     if detail.get("message_id"):
         fields += "Original-Message-ID: %s\r\n" % detail["message_id"]
     fields += "Disposition: manual-action/MDN-sent-manually; displayed\r\n"

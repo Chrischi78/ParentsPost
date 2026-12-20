@@ -694,7 +694,7 @@ def test_sick_note_pdf_disposition_carries_foreign_names_utf8_encoded(tmp_path):
 def test_notify_test_success(tmp_path, monkeypatch):
     captured = {}
 
-    def fake_notify(message, service=None, title="Ranzenpost"):
+    def fake_notify(message, service=None, title="ParentsPost"):
         captured["args"] = (message, service)
         captured["title"] = title
         return True
@@ -717,7 +717,7 @@ def test_notify_test_success(tmp_path, monkeypatch):
 def test_notify_test_uses_the_requested_language_for_the_push_text(tmp_path, monkeypatch):
     captured = {}
 
-    def fake_notify(message, service=None, title="Ranzenpost"):
+    def fake_notify(message, service=None, title="ParentsPost"):
         captured["message"] = message
         captured["title"] = title
         return True
@@ -734,7 +734,7 @@ def test_notify_test_uses_the_requested_language_for_the_push_text(tmp_path, mon
 def test_notify_test_falls_back_to_the_base_language_for_an_unknown_tag(tmp_path, monkeypatch):
     captured = {}
 
-    def fake_notify(message, service=None, title="Ranzenpost"):
+    def fake_notify(message, service=None, title="ParentsPost"):
         captured["message"] = message
         return True
 
@@ -882,7 +882,7 @@ def test_index_serves_html(tmp_path):
     api, _ = client(tmp_path)
     response = api.get("/")
     assert response.status_code == 200
-    assert "Ranzenpost" in response.text
+    assert "ParentsPost" in response.text
 
 
 class FakeWizard:

@@ -1,9 +1,9 @@
 if (window.self !== window.top) document.documentElement.setAttribute("data-embedded", "1");
 
 const CHILD_COLORS = ["#0e6b70", "#7a4b9c", "#b4602a", "#2f6b3a", "#9c3b5e", "#3a5a9c"];
-const SUBJECT_COLOR_NAMES = RanzenpostColour.NAMES;
+const SUBJECT_COLOR_NAMES = ParentsPostColour.NAMES;
 const NEUTRAL_COLOR_NAMES = ["white", "grey", "black"];
-const CALENDAR_COLORS = RanzenpostColour.PALETTE.filter((entry) => !NEUTRAL_COLOR_NAMES.includes(entry.name)).map((entry) => entry.base);
+const CALENDAR_COLORS = ParentsPostColour.PALETTE.filter((entry) => !NEUTRAL_COLOR_NAMES.includes(entry.name)).map((entry) => entry.base);
 const COLOR_SOURCE_USER = "user";
 const COLOR_SOURCE_AUTO = "auto";
 const WEEK_MIN = 0;
@@ -25,7 +25,7 @@ const {
   LANGUAGE_CHOICES,
   RTL_LANGUAGES,
   createLanguageLoader,
-} = window.RanzenpostI18n;
+} = window.ParentsPostI18n;
 var {
   formatTemplate,
   t,
@@ -39,7 +39,7 @@ var {
   formatNumber,
   dateFormatter,
   relativeFormatter,
-} = window.RanzenpostI18n;
+} = window.ParentsPostI18n;
 
 const {
   ERROR_NETWORK,
@@ -58,7 +58,7 @@ const {
   loginReasonRank,
   isTimeoutError,
   createApi,
-} = window.RanzenpostApi;
+} = window.ParentsPostApi;
 const requests = createApi({
   fetch: (...args) => window.fetch(...args),
   base: document.baseURI || window.location.href,
@@ -83,7 +83,7 @@ const {
   parseIsoDay,
   timeMinutes,
   createFormat,
-} = window.RanzenpostFormat;
+} = window.ParentsPostFormat;
 const formats = createFormat({
   dateFormatter: (options) => dateFormatter(options),
   relativeFormatter: () => relativeFormatter(),
@@ -114,12 +114,12 @@ const {
   minutesUntilLabel,
 } = formats;
 
-const { ICON_SHAPES, iconSvg, createDom } = window.RanzenpostDom;
+const { ICON_SHAPES, iconSvg, createDom } = window.ParentsPostDom;
 const dom = createDom({ page: document });
 const { el, iservText, icon, externalIcon } = dom;
-const { createToast, createSheets } = window.RanzenpostShell;
-const { createStore } = window.RanzenpostStore;
-const { createSelection } = window.RanzenpostSelection;
+const { createToast, createSheets } = window.ParentsPostShell;
+const { createStore } = window.ParentsPostStore;
+const { createSelection } = window.ParentsPostSelection;
 
 const VIEWS = [
   { key: "overview", label: "nav.overview", icon: "overview" },
@@ -166,7 +166,7 @@ const VIEW_MODULES = {
   modulepages: MODULE_PAGE_NAMES,
   settings: [],
 };
-const MODULE_ISSUE_URL = "https://github.com/githuber110/ranzenpost/issues/new";
+const MODULE_ISSUE_URL = "https://github.com/chrischi78/parentspost/issues/new";
 
 function defaultModules() {
   const available = {};
@@ -224,7 +224,7 @@ function moduleOn(name) {
 }
 
 function layoutBlocks() {
-  return window.RanzenpostBlocks;
+  return window.ParentsPostBlocks;
 }
 
 function offeredBlocks(surface) {
@@ -616,11 +616,11 @@ function subjectColor(lesson) {
 }
 
 function subjectDotColor(lesson) {
-  return RanzenpostColour.resolve(subjectColor(lesson)).hex;
+  return ParentsPostColour.resolve(subjectColor(lesson)).hex;
 }
 
 function paintSubjectCell(cell, value) {
-  const vars = RanzenpostColour.cellVars(value);
+  const vars = ParentsPostColour.cellVars(value);
   if (!vars) return;
   cell.classList.add("subject", "subject-bar");
   cell.style.setProperty("--subject-cell-fill", vars.fill);

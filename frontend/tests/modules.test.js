@@ -2,9 +2,9 @@ import { describe, expect, test } from "vitest";
 import { evalWith, loadApp } from "./loadApp.js";
 
 const MODULES = ["timetable", "letters", "pinboard", "absences", "conferences", "messenger"];
-const ISSUE_URL = "https://github.com/githuber110/ranzenpost/issues/new?";
-const ISSUE_BODY = "Attach the saved file ranzenpost-report.zip: drag it into this field. If you copied the report instead, paste it below.\n\n";
-const ISSUE_QUESTION = "For each module in the title, one sentence: what should Ranzenpost do with it?";
+const ISSUE_URL = "https://github.com/chrischi78/parentspost/issues/new?";
+const ISSUE_BODY = "Attach the saved file parentspost-report.zip: drag it into this field. If you copied the report instead, paste it below.\n\n";
+const ISSUE_QUESTION = "For each module in the title, one sentence: what should ParentsPost do with it?";
 
 function subsets() {
   const all = [];
@@ -231,7 +231,7 @@ describe("the settings follow the modules", () => {
     expect(params.get("body")).toBe(`${ISSUE_QUESTION}\n\n${ISSUE_BODY}`);
     seed(window, all());
     const plain = new window.URLSearchParams(window.eval("moduleIssueUrl()").slice(ISSUE_URL.length));
-    expect(plain.get("title")).toBe("Ranzenpost report");
+    expect(plain.get("title")).toBe("ParentsPost report");
     expect(plain.get("body")).toBe(ISSUE_BODY);
   });
 
@@ -439,7 +439,7 @@ describe("an account whose modules need no child", () => {
   });
 });
 
-describe("a module Ranzenpost does not show yet", () => {
+describe("a module ParentsPost does not show yet", () => {
   const KLASSENGELD = `{ segment: "klassengeld", slug: "klassengeld", label: "Klassengeld", name: "Klassengeld" }`;
 
   test("it joins the help-us-add-it path instead of a link to the school", () => {

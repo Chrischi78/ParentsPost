@@ -11,7 +11,7 @@ const shared = JSON.parse(fs.readFileSync(path.join(dirname, "..", "..", "tests"
 function rules() {
   const context = { window: {} };
   vm.runInNewContext(source, context);
-  return context.window.RanzenpostPeriods;
+  return context.window.ParentsPostPeriods;
 }
 
 describe("own entry rules match the backend", () => {

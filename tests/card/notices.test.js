@@ -3,7 +3,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { fixture, makeHass } from "./fakeHass.js";
 import { freezeClock, loadCard, mountCard, texts } from "./loadCard.js";
 
-const LESSONS = "calendar.ranzenpost_alex_lessons";
+const LESSONS = "calendar.parentspost_alex_lessons";
 
 beforeEach(async () => {
   freezeClock();
@@ -26,8 +26,8 @@ function block(root, key) {
   return root.querySelector(`.block[data-block="${key}"]`);
 }
 
-const STALE = notice("tag-notice-stale@sample", "Ranzenpost: keine neuen Daten", "Seit 01.09.2026 10:00 kamen keine neuen Daten.", "2026-09-02", "2026-09-03");
-const NO_DATA = notice("tag-notice-nodata@sample", "Ranzenpost: noch keine Daten", "Es wurden noch keine Stundenplandaten geholt.", "2026-09-02", "2026-09-03");
+const STALE = notice("tag-notice-stale@sample", "ParentsPost: keine neuen Daten", "Seit 01.09.2026 10:00 kamen keine neuen Daten.", "2026-09-02", "2026-09-03");
+const NO_DATA = notice("tag-notice-nodata@sample", "ParentsPost: noch keine Daten", "Es wurden noch keine Stundenplandaten geholt.", "2026-09-02", "2026-09-03");
 const UNSCHEDULED = notice("tag-20260903-unscheduled@sample", "Stunden ohne Uhrzeit", "Für diese Stunden liefert IServ keine Startzeit:\nMaths", "2026-09-03", "2026-09-04");
 
 describe("all-day notices in the lessons calendar", () => {
@@ -40,7 +40,7 @@ describe("all-day notices in the lessons calendar", () => {
     expect(texts(shown, ".row-meta")).not.toContain("00:00");
     expect(shown.querySelector('.row[aria-current="true"]').dataset.uid).toBe("lesson-20260902-p1@sample");
     const note = shown.querySelector(".row-note.notice");
-    expect(note.querySelector("b").textContent).toBe("Ranzenpost: keine neuen Daten");
+    expect(note.querySelector("b").textContent).toBe("ParentsPost: keine neuen Daten");
     expect(note.textContent).toContain("Seit 01.09.2026 10:00 kamen keine neuen Daten.");
   });
 
@@ -49,7 +49,7 @@ describe("all-day notices in the lessons calendar", () => {
     const shown = block(card.shadowRoot, "today");
 
     expect(shown.querySelector(".row[data-uid]")).toBeNull();
-    expect(texts(shown, ".row-note b")).toEqual(["Ranzenpost: noch keine Daten"]);
+    expect(texts(shown, ".row-note b")).toEqual(["ParentsPost: noch keine Daten"]);
     expect(shown.textContent).not.toContain("Heute ist schulfrei.");
   });
 
@@ -76,7 +76,7 @@ describe("all-day notices in the lessons calendar", () => {
     const card = await mountCard({ view: "family", children: ["alex"] }, hass);
     const member = card.shadowRoot.querySelector(".tt-child");
 
-    expect(texts(member, ".row-note.notice b")).toEqual(["Ranzenpost: keine neuen Daten"]);
+    expect(texts(member, ".row-note.notice b")).toEqual(["ParentsPost: keine neuen Daten"]);
     expect(texts(member, ".rows.flat")[0]).not.toContain("00:00");
   });
 });

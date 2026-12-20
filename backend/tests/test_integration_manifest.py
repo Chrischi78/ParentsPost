@@ -7,7 +7,7 @@ import pytest
 from app import integration, versions
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
-INTEGRATION = REPO_ROOT / "custom_components" / "ranzenpost"
+INTEGRATION = REPO_ROOT / "custom_components" / "parentspost"
 MANIFEST = INTEGRATION / "manifest.json"
 STRINGS = INTEGRATION / "strings.json"
 TRANSLATIONS = INTEGRATION / "translations"
@@ -16,13 +16,13 @@ CODEOWNERS = REPO_ROOT / "CODEOWNERS"
 ADDON_CONFIG = REPO_ROOT / "iserv_connector" / "config.yaml"
 PACKAGE_JSON = REPO_ROOT / "package.json"
 CHANGELOG = REPO_ROOT / "iserv_connector" / "CHANGELOG.md"
-CARD = INTEGRATION / "frontend" / "ranzenpost-card.js"
+CARD = INTEGRATION / "frontend" / "parentspost-card.js"
 CARD_VERSION = re.compile(r'const CARD_VERSION = "([^"]+)";')
 
 LANGUAGES = ("de", "en", "ar", "tr", "ru", "uk")
 REQUIRED_MANIFEST_KEYS = {
-    "domain": "ranzenpost",
-    "name": "Ranzenpost",
+    "domain": "parentspost",
+    "name": "ParentsPost",
     "config_flow": True,
     "iot_class": "local_polling",
     "dependencies": ["http", "webhook"],
@@ -32,7 +32,7 @@ REQUIRED_MANIFEST_KEYS = {
     "integration_type": "hub",
 }
 LINKED_KEYS = ("documentation", "issue_tracker")
-REPOSITORY = "https://github.com/githuber110/ranzenpost"
+REPOSITORY = "https://github.com/chrischi78/parentspost"
 PLACEHOLDER = re.compile(r"\{([a-z_]+)\}")
 VERSION = re.compile(r"^(\d{4})\.(\d{1,2})\.(\d{1,2})(?:b(\d{1,3}))?$")
 
@@ -82,7 +82,7 @@ def test_manifest_is_valid_json_with_the_required_keys():
 
 def test_hacs_json_and_codeowners_exist_with_the_agreed_content():
     hacs = _json(HACS)
-    assert hacs == {"name": "Ranzenpost", "render_readme": True, "homeassistant": "2025.6.0", "zip_release": True, "filename": "ranzenpost.zip", "hide_default_branch": True}
+    assert hacs == {"name": "ParentsPost", "render_readme": True, "homeassistant": "2025.6.0", "zip_release": True, "filename": "parentspost.zip", "hide_default_branch": True}
     assert CODEOWNERS.read_text(encoding="utf-8").strip() == "* @githuber110"
 
 

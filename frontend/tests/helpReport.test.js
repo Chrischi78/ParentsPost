@@ -2,10 +2,10 @@ import { describe, expect, test } from "vitest";
 import { evalWith, loadApp } from "./loadApp.js";
 
 const MODULES = ["timetable", "letters", "pinboard", "absences", "conferences", "messenger"];
-const ISSUE_URL = "https://github.com/githuber110/ranzenpost/issues/new?";
-const REPORT = "# Ranzenpost report\n\n## Versions\n- Ranzenpost: 2609.02.00\n";
+const ISSUE_URL = "https://github.com/chrischi78/parentspost/issues/new?";
+const REPORT = "# ParentsPost report\n\n## Versions\n- ParentsPost: 2609.02.00\n";
 const FACTS = { app: "2609.02.00", integration: "2609.02.00", home_assistant: "2026.9.1", iserv: "3.9.1" };
-const BUNDLE_NAME = "ranzenpost-report.zip";
+const BUNDLE_NAME = "parentspost-report.zip";
 const DAY = 86400;
 
 function seed(window, extra = "") {
@@ -88,7 +88,7 @@ function configPosts(calls) {
   return calls.filter((entry) => entry.url.includes("api/config") && entry.options.method === "POST").map((entry) => JSON.parse(entry.options.body));
 }
 
-describe("the overview card for modules Ranzenpost does not support yet", () => {
+describe("the overview card for modules ParentsPost does not support yet", () => {
   test("is the first block of the first chapter, names the modules in the active language and offers show how and later", async () => {
     const { window } = await app();
     seed(window);
@@ -255,7 +255,7 @@ describe("the help page", () => {
     expect(document.querySelector("details.help-details").open).toBe(true);
   });
 
-  test("save report downloads ranzenpost-report.zip, says to attach it, and remembers the reported slugs", async () => {
+  test("save report downloads parentspost-report.zip, says to attach it, and remembers the reported slugs", async () => {
     const { window, document } = await app();
     seed(window);
     const calls = [];
@@ -360,7 +360,7 @@ describe("the help page", () => {
     const params = new window.URLSearchParams(href.slice(ISSUE_URL.length));
     expect(params.get("title")).toBe("Unsupported IServ modules: calendar, mail");
     const versions = label(window, "help.issue.versions", { app: "2609.02.00", integration: "2609.02.00", home_assistant: "2026.9.1", iserv: "3.9.1" });
-    expect(versions).toBe("Ranzenpost 2609.02.00, integration 2609.02.00, Home Assistant 2026.9.1, IServ 3.9.1");
+    expect(versions).toBe("ParentsPost 2609.02.00, integration 2609.02.00, Home Assistant 2026.9.1, IServ 3.9.1");
     const question = label(window, "help.issue.moduleQuestion");
     expect(params.get("body")).toBe(`${question}\n\n${label(window, "help.issue.body", { versions })}`);
     expect(params.get("body").startsWith(question)).toBe(true);
@@ -430,7 +430,7 @@ describe("the troubleshooting report outside the settings", () => {
     await settle();
     const status = window.document.querySelector("#app .report-status").textContent;
     expect(status).toBe(label(window, "help.report.failed"));
-    expect(status).toContain("Ranzenpost");
+    expect(status).toContain("ParentsPost");
   });
 
   test("the sign in again page offers the report too", async () => {

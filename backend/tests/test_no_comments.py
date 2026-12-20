@@ -111,8 +111,8 @@ def test_js_comment_detector_does_not_flag_a_bare_url_literal():
 def test_the_sweeps_reach_new_nested_folders_and_skip_vendored_code(tmp_path):
     files = {
         "backend/app/deep/nested/module.py": "VALUE = 1  # note\n",
-        "custom_components/ranzenpost/extra/helper.py": "# note\nVALUE = 1\n",
-        "custom_components/ranzenpost/frontend/extra/card.js": "const value = 1; // note\n",
+        "custom_components/parentspost/extra/helper.py": "# note\nVALUE = 1\n",
+        "custom_components/parentspost/frontend/extra/card.js": "const value = 1; // note\n",
         "frontend/extra/module.js": "/* note */\n",
         "frontend/extra/styles.css": "/* note */\n",
         "frontend/vendor/lib/library.js": "/* license */\n",
@@ -124,6 +124,6 @@ def test_the_sweeps_reach_new_nested_folders_and_skip_vendored_code(tmp_path):
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text(content, encoding="utf-8")
     python = [entry.split(":")[0] for entry in collect_comments(tmp_path)]
-    assert python == ["backend/app/deep/nested/module.py", "custom_components/ranzenpost/extra/helper.py"]
+    assert python == ["backend/app/deep/nested/module.py", "custom_components/parentspost/extra/helper.py"]
     assert [entry.split(":")[0] for entry in collect_js_comments(tmp_path)] == ["card.js", "module.js"]
     assert [entry.split(":")[0] for entry in collect_css_comments(tmp_path)] == ["styles.css"]

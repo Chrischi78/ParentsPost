@@ -271,7 +271,7 @@ async function captureCard(browser, query, file, dark, scale = 1, time = CARD_FR
   await page.goto(`http://127.0.0.1:${STATIC_PORT}/scripts/card-harness.html?${query}`);
   await page.waitForSelector("body[data-ready='true']", { timeout: 10000 });
   await page.evaluate(() => document.fonts.ready);
-  const card = page.locator("ranzenpost-card");
+  const card = page.locator("parentspost-card");
   await card.screenshot({ path: file });
   await page.close();
 }

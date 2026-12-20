@@ -1,0 +1,34 @@
+get_letter:
+  fields:
+    school_id:
+      required: true
+      example: "a7fa11ff"
+      selector:
+        text:
+    id:
+      required: true
+      example: "letter-id:recipient-id"
+      selector:
+        text:
+    entry_id:
+      required: false
+      selector:
+        config_entry:
+          integration: parentspost
+confirm_letter:
+  fields:
+    school_id:
+      required: true
+      example: "a7fa11ff"
+      selector:
+        text:
+    id:
+      required: true
+      example: "letter-id:recipient-id"
+      selector:
+        text:
+    entry_id:
+      required: false
+      selector:
+        config_entry:
+          integration: parentspost

@@ -3,10 +3,10 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { apiCallsFor, makeHass, ownEntriesCalls } from "./fakeHass.js";
 import { freezeClock, loadCard, mountCard, texts } from "./loadCard.js";
 
-const LESSONS = "calendar.ranzenpost_alex_lessons";
-const KIM_LESSONS = "calendar.ranzenpost_kim_lessons";
-const OWN = "calendar.ranzenpost_alex_own_entries";
-const SCHOOL_EVENTS = "calendar.ranzenpost_school_school_events";
+const LESSONS = "calendar.parentspost_alex_lessons";
+const KIM_LESSONS = "calendar.parentspost_kim_lessons";
+const OWN = "calendar.parentspost_alex_own_entries";
+const SCHOOL_EVENTS = "calendar.parentspost_school_school_events";
 const DAY_MS = 24 * 60 * 60 * 1000;
 
 beforeEach(async () => {
@@ -27,7 +27,7 @@ function block(root, key) {
 function strictOwnEntries(hass) {
   const original = hass.callWS.bind(hass);
   hass.callWS = async (message) => {
-    if (message.type === "ranzenpost/own_entries") {
+    if (message.type === "parentspost/own_entries") {
       const days = (Date.parse(message.end) - Date.parse(message.start)) / DAY_MS;
       if (days > 31) throw Object.assign(new Error("the range must run forward and span at most 31 days"), { code: "bad_range" });
     }
@@ -99,7 +99,7 @@ describe("a failing calendar only touches its own block", () => {
   });
 
   it("shows the lessons and names the gap when only the exams calendar fails", async () => {
-    const hass = failing(makeHass(), ["calendar.ranzenpost_alex_exams"]);
+    const hass = failing(makeHass(), ["calendar.parentspost_alex_exams"]);
     const card = await mountCard({ blocks: ["today"], children: ["alex"] }, hass);
     const shown = block(card.shadowRoot, "today");
 
@@ -129,7 +129,7 @@ describe("the entity registry", () => {
   });
 
   it("looks again when a configured entity was renamed", async () => {
-    const renamed = "calendar.ranzenpost_alex_school_lessons";
+    const renamed = "calendar.parentspost_alex_school_lessons";
     let rename = false;
     const base = makeHass({ events: { [renamed]: [] } });
     const hass = withRegistry(base, (entries) => entries.map((entry) => (rename && entry.entity_id === LESSONS ? { ...entry, entity_id: renamed } : entry)));
@@ -147,13 +147,13 @@ describe("the entity registry", () => {
     expect(apiCallsFor(hass, renamed)).toHaveLength(1);
   });
 
-  it("looks again when Home Assistant lists a new Ranzenpost entity", async () => {
+  it("looks again when Home Assistant lists a new ParentsPost entity", async () => {
     const hass = makeHass();
     const card = await mountCard({ blocks: ["today"] }, hass);
     expect(listings(hass)).toBe(1);
 
     vi.setSystemTime(new Date("2026-09-02T07:16:30Z"));
-    card.hass = { ...hass, entities: { "sensor.ranzenpost_robin_next_lesson": { entity_id: "sensor.ranzenpost_robin_next_lesson", platform: "ranzenpost" } } };
+    card.hass = { ...hass, entities: { "sensor.parentspost_robin_next_lesson": { entity_id: "sensor.parentspost_robin_next_lesson", platform: "parentspost" } } };
     await card.settled;
     expect(listings(hass)).toBe(2);
   });
@@ -163,7 +163,7 @@ describe("the entity registry", () => {
     const card = await mountCard({ blocks: ["today"] }, hass);
 
     vi.setSystemTime(new Date("2026-09-02T07:16:30Z"));
-    card.hass = { ...hass, entities: { [LESSONS]: { entity_id: LESSONS, platform: "ranzenpost" } } };
+    card.hass = { ...hass, entities: { [LESSONS]: { entity_id: LESSONS, platform: "parentspost" } } };
     await card.settled;
     expect(listings(hass)).toBe(1);
   });

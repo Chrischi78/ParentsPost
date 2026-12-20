@@ -45,9 +45,9 @@ describe("visual editor keeps what it does not manage", () => {
       card_mod: { style: "ha-card { padding: 0; }" },
       view_layout: { position: "main" },
     };
-    const editor = await mountEditor({ type: "custom:ranzenpost-card", blocks: ["today"], children: ["alex"], ...extra });
+    const editor = await mountEditor({ type: "custom:parentspost-card", blocks: ["today"], children: ["alex"], ...extra });
 
-    expect(emittedAfterTitle(editor, "Schule")).toEqual({ type: "custom:ranzenpost-card", ...extra, title: "Schule", blocks: ["today"], children: ["alex"] });
+    expect(emittedAfterTitle(editor, "Schule")).toEqual({ type: "custom:parentspost-card", ...extra, title: "Schule", blocks: ["today"], children: ["alex"] });
   });
 
   it("turns a legacy family view with two days into today and next school day", async () => {
@@ -111,7 +111,7 @@ describe("YAML with a single value instead of a list", () => {
   });
 
   it("refuses another type with a message", () => {
-    const card = document.createElement("ranzenpost-card");
+    const card = document.createElement("parentspost-card");
 
     expect(() => card.setConfig({ blocks: { today: true } })).toThrow("“blocks” must be a list.");
     expect(() => card.setConfig({ blocks: ["today"], children: 5 })).toThrow("“children” must be a list.");

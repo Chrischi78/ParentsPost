@@ -241,7 +241,7 @@ class FileAnswer:
     headers = {"content-type": "application/pdf", "content-disposition": 'attachment; filename="arbeitsblatt.pdf"'}
 
 
-def test_the_app_serves_files_of_the_opened_task_through_ranzenpost_only(tmp_path):
+def test_the_app_serves_files_of_the_opened_task_through_parentspost_only(tmp_path):
     from fastapi.testclient import TestClient
 
     from app.server import create_app

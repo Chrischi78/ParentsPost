@@ -1,9 +1,9 @@
-name: Ranzenpost (IServ)
-version: "2612.1.0"
-slug: ranzenpost
+name: ParentsPost (IServ)
+version: "2612.2.0"
+slug: parentspost
 description: A parent frontend for IServ school servers. Timetable with substitutions, letters, noticeboards, absences, chat and school events.
-url: https://github.com/githuber110/ranzenpost
-image: ghcr.io/githuber110/ranzenpost
+url: https://github.com/chrischi78/parentspost
+image: ghcr.io/chrischi78/parentspost
 arch:
   - aarch64
   - amd64
@@ -13,9 +13,9 @@ ingress_port: 8099
 watchdog: http://[HOST]:[PORT:8099]/api/ping
 homeassistant_api: true
 hassio_api: true
-discovery: [ranzenpost]
+discovery: [parentspost]
 panel_icon: mdi:school
-panel_title: Ranzenpost
+panel_title: ParentsPost
 panel_admin: false
 ports:
   8100/tcp: null

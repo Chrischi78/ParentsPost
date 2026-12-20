@@ -62,7 +62,7 @@ describe("family view", () => {
 
   it("shows no holiday field when none is planned", async () => {
     const hass = makeHass({
-      states: { "sensor.ranzenpost_school_next_holiday": { state: "none", attributes: {} } },
+      states: { "sensor.parentspost_school_next_holiday": { state: "none", attributes: {} } },
     });
     const card = await mountCard({ view: "family" }, hass);
 
@@ -72,7 +72,7 @@ describe("family view", () => {
 
   it("shows a badge with a plus beyond nine", async () => {
     const hass = makeHass({
-      states: { "sensor.ranzenpost_alex_unread_letters": { state: "12", attributes: {} } },
+      states: { "sensor.parentspost_alex_unread_letters": { state: "12", attributes: {} } },
     });
     const card = await mountCard({ view: "family" }, hass);
 

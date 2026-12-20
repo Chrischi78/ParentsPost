@@ -8,7 +8,7 @@ from . import logbuffer
 timeline = logging.getLogger("timeline")
 
 DIR_NAME = "log"
-FILE_NAME = "ranzenpost.log"
+FILE_NAME = "parentspost.log"
 VERSION_FILE = "last-version"
 MAX_BYTES = 5 * 1024 * 1024
 BACKUPS = 3
@@ -164,7 +164,7 @@ def size_text(size):
 
 def header(summary, handler=None):
     count, size = capacity(handler)
-    lines = ["# Ranzenpost log", covered_line(summary), "- Lines: %d" % summary["lines"]]
+    lines = ["# ParentsPost log", covered_line(summary), "- Lines: %d" % summary["lines"]]
     if count:
         lines.append("- Kept: up to %d files of %s each, oldest first" % (count, size_text(size)))
     else:

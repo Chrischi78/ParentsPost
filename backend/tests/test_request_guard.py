@@ -52,7 +52,7 @@ def test_a_write_from_another_site_is_refused_before_it_reaches_the_service(tmp_
 @pytest.mark.parametrize(
     "headers",
     [
-        {"X-Ranzenpost-App": "1"},
+        {"X-ParentsPost-App": "1"},
         {"Origin": "http://testserver", "Sec-Fetch-Site": "same-origin"},
         {"Sec-Fetch-Site": "none"},
         {},
@@ -84,7 +84,7 @@ def test_the_integration_routes_keep_their_own_token_check(tmp_path):
 def test_ingress_mode_lets_the_app_write_and_refuses_another_site(tmp_path):
     app, calls = app_for(tmp_path, ingress_only=True)
     proxied = TestClient(app, client=(INGRESS_PROXY_ADDRESS, 50000))
-    ingress = {"X-Ingress-Path": "/api/hassio_ingress/abc", "Origin": "https://ha.example", "Sec-Fetch-Site": "same-origin", "X-Ranzenpost-App": "1"}
+    ingress = {"X-Ingress-Path": "/api/hassio_ingress/abc", "Origin": "https://ha.example", "Sec-Fetch-Site": "same-origin", "X-ParentsPost-App": "1"}
     assert upload(proxied, ingress).status_code == 200
     assert calls == [("own", True)]
     refused = upload(proxied, {"X-Ingress-Path": "/api/hassio_ingress/abc", "Origin": EVIL, "Sec-Fetch-Site": "cross-site"})

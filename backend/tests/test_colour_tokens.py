@@ -5,7 +5,7 @@ import pytest
 
 ROOT = Path(__file__).resolve().parents[2]
 FRONTEND = ROOT / "frontend"
-CARD = ROOT / "custom_components" / "ranzenpost" / "frontend" / "ranzenpost-card.js"
+CARD = ROOT / "custom_components" / "parentspost" / "frontend" / "parentspost-card.js"
 STYLESHEETS = ("styles.css", "wizard.css", "pdfviewer.css")
 TOKEN_BLOCK_HEADS = (":root", ":root[", "[data-theme=", "@media (prefers-color-scheme")
 NAMED_COLOURS = (
@@ -85,7 +85,7 @@ def test_the_app_stylesheets_take_every_colour_from_a_token(name):
 
 def test_the_card_stylesheet_takes_every_colour_from_a_token():
     css = strip_token_blocks(card_styles())
-    assert offenders_in("ranzenpost-card.js", css) == []
+    assert offenders_in("parentspost-card.js", css) == []
 
 
 def test_every_allowed_literal_is_still_there_and_carries_a_reason():

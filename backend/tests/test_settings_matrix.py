@@ -320,7 +320,7 @@ class Harness:
         self.subscription = created.json()
         self.poll()
 
-    def _capture(self, message, service=None, title="Ranzenpost"):
+    def _capture(self, message, service=None, title="ParentsPost"):
         self.sent.append({"message": message, "service": service})
         return True
 

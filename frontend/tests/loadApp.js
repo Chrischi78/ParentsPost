@@ -60,13 +60,13 @@ export function loadApp({ url = "http://localhost/" } = {}) {
     window.document.body.appendChild(script);
   };
   const installGlobals = () => {
-    window.RanzenpostI18n = i18nGlobals();
-    window.RanzenpostApi = apiGlobals();
-    window.RanzenpostFormat = formatGlobals();
-    window.RanzenpostDom = domGlobals();
-    window.RanzenpostShell = shellGlobals();
-    window.RanzenpostStore = storeGlobals();
-    window.RanzenpostSelection = selectionGlobals();
+    window.ParentsPostI18n = i18nGlobals();
+    window.ParentsPostApi = apiGlobals();
+    window.ParentsPostFormat = formatGlobals();
+    window.ParentsPostDom = domGlobals();
+    window.ParentsPostShell = shellGlobals();
+    window.ParentsPostStore = storeGlobals();
+    window.ParentsPostSelection = selectionGlobals();
   };
   const loadErrors = [];
   const noteLoadError = (event) => loadErrors.push(event.error || event.message);

@@ -3,12 +3,12 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { makeHass } from "./fakeHass.js";
 import { freezeClock, loadCard, mountCard, texts } from "./loadCard.js";
 
-const LETTERS = "sensor.ranzenpost_alex_unread_letters";
-const KIM_LETTERS = "sensor.ranzenpost_kim_unread_letters";
-const CHANGES = "sensor.ranzenpost_alex_changes_today";
-const ABSENCES = "sensor.ranzenpost_alex_open_absences";
-const NEXT_LESSON = "sensor.ranzenpost_alex_next_lesson";
-const TASKS = "sensor.ranzenpost_school_open_tasks";
+const LETTERS = "sensor.parentspost_alex_unread_letters";
+const KIM_LETTERS = "sensor.parentspost_kim_unread_letters";
+const CHANGES = "sensor.parentspost_alex_changes_today";
+const ABSENCES = "sensor.parentspost_alex_open_absences";
+const NEXT_LESSON = "sensor.parentspost_alex_next_lesson";
+const TASKS = "sensor.parentspost_school_open_tasks";
 
 beforeEach(async () => {
   freezeClock();

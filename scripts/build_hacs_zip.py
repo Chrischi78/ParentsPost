@@ -3,7 +3,7 @@ import zipfile
 from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
-INTEGRATION = REPO_ROOT / "custom_components" / "ranzenpost"
+INTEGRATION = REPO_ROOT / "custom_components" / "parentspost"
 SKIPPED_PARTS = ("__pycache__",)
 SKIPPED_SUFFIXES = (".pyc",)
 FIXED_TIME = (2020, 1, 1, 0, 0, 0)
@@ -29,4 +29,4 @@ def build(target, source=INTEGRATION):
 
 
 if __name__ == "__main__":
-    print(build(sys.argv[1] if len(sys.argv) > 1 else "ranzenpost.zip"))
+    print(build(sys.argv[1] if len(sys.argv) > 1 else "parentspost.zip"))

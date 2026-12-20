@@ -91,7 +91,7 @@ describe("today view", () => {
     const card = await mountCard({ child: "alex" }, makeHass());
     expect(card.shadowRoot.querySelectorAll(".row[data-uid]")).toHaveLength(3);
 
-    const broken = document.createElement("ranzenpost-card");
+    const broken = document.createElement("parentspost-card");
     expect(() => broken.setConfig({ view: "month" })).toThrow(/today, week or family/);
   });
 
@@ -104,7 +104,7 @@ describe("today view", () => {
     const card = await mountCard({ view: "today", child: "alex" }, hass);
 
     expect(card.shadowRoot.querySelector(".empty b").textContent).toBe("Nicht erreichbar");
-    expect(card.shadowRoot.querySelector(".empty p").textContent).toBe("Ranzenpost ist gerade nicht erreichbar.");
+    expect(card.shadowRoot.querySelector(".empty p").textContent).toBe("ParentsPost ist gerade nicht erreichbar.");
   });
 
   it("follows the dark theme of Home Assistant and otherwise the system", async () => {
@@ -127,11 +127,11 @@ describe("today view", () => {
 
 describe("own entries", () => {
   const fresh = async (config, hass) => {
-    customElements.get("ranzenpost-card").resetCaches();
+    customElements.get("parentspost-card").resetCaches();
     return mountCard(config, hass);
   };
-  const OWN = "calendar.ranzenpost_alex_own_entries";
-  const HOLIDAY = "calendar.ranzenpost_school_holidays";
+  const OWN = "calendar.parentspost_alex_own_entries";
+  const HOLIDAY = "calendar.parentspost_school_holidays";
   const own = (uid, summary, start, end) => ({ uid, summary, description: "", location: "", start, end, all_day: false, cancelled: false, color: "", subject_code: "", subject: "", kind: "own_entries" });
 
   it("show without the Home Assistant calendar and never read that calendar", async () => {
@@ -140,7 +140,7 @@ describe("own entries", () => {
       const card = await fresh({ view: "today", child: "alex" }, hass);
       expect(texts(card.shadowRoot, ".row.own .row-title")).toEqual(["Chess club"]);
       expect(apiCallsFor(hass, OWN)).toEqual([]);
-      expect(ownEntriesCalls(hass)).toEqual([{ type: "ranzenpost/own_entries", device_id: "device-1", start: "2026-09-02", end: "2026-09-03" }]);
+      expect(ownEntriesCalls(hass)).toEqual([{ type: "parentspost/own_entries", device_id: "device-1", start: "2026-09-02", end: "2026-09-03" }]);
     }
   });
 
@@ -175,12 +175,12 @@ describe("own entries", () => {
 
   it("show on a holiday below the holiday and on a free day below the free note", async () => {
     const holiday = { uid: "holiday-today", summary: "Herbstferien", description: "", location: "", start: "2026-09-02", end: "2026-09-03", all_day: true, cancelled: false, color: "" };
-    const events = { [OWN]: [own("own-hol", "Riding", "2026-09-02T10:00:00+02:00", "2026-09-02T11:00:00+02:00")], "calendar.ranzenpost_alex_lessons": [], [HOLIDAY]: [holiday] };
+    const events = { [OWN]: [own("own-hol", "Riding", "2026-09-02T10:00:00+02:00", "2026-09-02T11:00:00+02:00")], "calendar.parentspost_alex_lessons": [], [HOLIDAY]: [holiday] };
     const card = await fresh({ view: "today", child: "alex" }, makeHass({ ownEntries: true, events }));
     const root = card.shadowRoot;
     expect(texts(root, ".rows.flat .row-note .dlg-text")).toEqual(["Herbstferien"]);
     expect(texts(root, ".row.own .row-title")).toEqual(["Riding"]);
-    const free = await fresh({ view: "today", child: "alex" }, makeHass({ ownEntries: true, events: { [OWN]: events[OWN], "calendar.ranzenpost_alex_lessons": [], [HOLIDAY]: [] } }));
+    const free = await fresh({ view: "today", child: "alex" }, makeHass({ ownEntries: true, events: { [OWN]: events[OWN], "calendar.parentspost_alex_lessons": [], [HOLIDAY]: [] } }));
     expect(texts(free.shadowRoot, ".rows.flat .row-note .dlg-text")).toEqual(["Heute ist schulfrei."]);
     expect(texts(free.shadowRoot, ".row.own .row-title")).toEqual(["Riding"]);
   });

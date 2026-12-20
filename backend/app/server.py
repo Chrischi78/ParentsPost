@@ -61,10 +61,10 @@ def _clamp_week(value):
 
 PLACEHOLDER_HTML = """<!doctype html>
 <html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Ranzenpost (IServ)</title></head>
+<title>ParentsPost (IServ)</title></head>
 <body style="font-family:system-ui;margin:0;display:grid;place-items:center;height:100vh;background:#f3f4f8;color:#14161c">
 <div style="text-align:center;max-width:340px;padding:24px">
-<h1 style="font-size:20px">Ranzenpost</h1>
+<h1 style="font-size:20px">ParentsPost</h1>
 <p style="color:#6b7280">Der Dienst läuft.</p>
 </div></body></html>"""
 
@@ -81,7 +81,7 @@ def create_app(
     integration_access=None,
     ingress_only=None,
 ):
-    app = FastAPI(title="Ranzenpost")
+    app = FastAPI(title="ParentsPost")
     from .integration_api import (
         ROUTES as INTEGRATION_ROUTES,
         IntegrationAccess,

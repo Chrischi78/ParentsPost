@@ -416,8 +416,8 @@ def test_the_mark_keeps_its_shape_and_uid_when_the_week_leaves_the_snapshot(tmp_
     store.save_calendar_snapshot({})
     second = _build(store, subscription, now=NOW + timedelta(hours=2))
 
-    assert f"UID:mark-{created['id']}@ranzenpost.local" in first
-    assert f"UID:mark-{created['id']}@ranzenpost.local" in second
+    assert f"UID:mark-{created['id']}@parentspost.local" in first
+    assert f"UID:mark-{created['id']}@parentspost.local" in second
     assert "DTSTART;TZID=Europe/Berlin:20260902T094500" in second
 
 
@@ -432,7 +432,7 @@ def test_re_anchoring_moves_the_event_without_changing_the_uid(tmp_path):
     registry.update(created["id"], period=5)
     later = _build(store, subscription, now=NOW + timedelta(hours=2))
 
-    assert f"UID:mark-{created['id']}@ranzenpost.local" in later
+    assert f"UID:mark-{created['id']}@parentspost.local" in later
     assert "DTSTART;TZID=Europe/Berlin:20260902T113000" in later
     assert "SEQUENCE:1" in later
 

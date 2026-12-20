@@ -2,15 +2,15 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Ranzenpost card harness</title>
+<title>ParentsPost card harness</title>
 <style>
   html, body { margin: 0; padding: 16px; background: #e4eae8; font-family: system-ui, sans-serif; }
-  ranzenpost-card { display: block; }
+  parentspost-card { display: block; }
 </style>
 </head>
 <body>
 <script type="module">
-import "/custom_components/ranzenpost/frontend/ranzenpost-card.js";
+import "/custom_components/parentspost/frontend/parentspost-card.js";
 
 const params = new URLSearchParams(location.search);
 if (params.get("theme") === "dark") document.body.style.background = "#0e1412";
@@ -72,7 +72,7 @@ function ownEntriesOf(deviceId, start, end) {
 }
 
 async function fixture(name) {
-  const response = await fetch(`/tests/components/ranzenpost/fixtures/${name}.json`);
+  const response = await fetch(`/tests/components/parentspost/fixtures/${name}.json`);
   return response.json();
 }
 
@@ -88,7 +88,7 @@ function shiftDeep(value) {
 
 function childStates(child, raw) {
   const state = shiftDeep(raw);
-  const prefix = `ranzenpost_${child.slug}`;
+  const prefix = `parentspost_${child.slug}`;
   return {
     [`sensor.${prefix}_current_lesson`]: { state: lessonState(state.now_lesson), attributes: state.now_lesson || {} },
     [`sensor.${prefix}_next_lesson`]: { state: lessonState(state.next_lesson), attributes: state.next_lesson || {} },
@@ -125,13 +125,13 @@ function childStates(child, raw) {
 function schoolStates(school) {
   const holiday = school.next_holiday;
   return {
-    "sensor.ranzenpost_school_next_holiday": {
+    "sensor.parentspost_school_next_holiday": {
       state: holiday ? holiday.name : "none",
       attributes: holiday ? { start: holiday.start, end: holiday.end, days_until: holiday.days_until } : {},
     },
-    "sensor.ranzenpost_school_next_conference": { state: "2026-11-05T00:00:00+01:00", attributes: {} },
-    "sensor.ranzenpost_school_connection": { state: "ok", attributes: {} },
-    "calendar.ranzenpost_school_holidays": { state: "off", attributes: {} },
+    "sensor.parentspost_school_next_conference": { state: "2026-11-05T00:00:00+01:00", attributes: {} },
+    "sensor.parentspost_school_connection": { state: "ok", attributes: {} },
+    "calendar.parentspost_school_holidays": { state: "off", attributes: {} },
   };
 }
 
@@ -150,9 +150,9 @@ function registryEntries() {
     for (const [platform, keys] of Object.entries(CHILD_KEYS)) {
       for (const key of keys) {
         entries.push({
-          entity_id: `${platform}.ranzenpost_${child.slug}_${key}`,
-          unique_id: `ranzenpost_${ENTRY_ID}_${child.id}_${key}`,
-          platform: "ranzenpost",
+          entity_id: `${platform}.parentspost_${child.slug}_${key}`,
+          unique_id: `parentspost_${ENTRY_ID}_${child.id}_${key}`,
+          platform: "parentspost",
           device_id: child.deviceId,
           translation_key: key,
         });
@@ -162,9 +162,9 @@ function registryEntries() {
   for (const [platform, keys] of Object.entries(SCHOOL_KEYS)) {
     for (const key of keys) {
       entries.push({
-        entity_id: `${platform}.ranzenpost_school_${key}`,
-        unique_id: `ranzenpost_${ENTRY_ID}_school_${SCHOOL_ID}_${key}`,
-        platform: "ranzenpost",
+        entity_id: `${platform}.parentspost_school_${key}`,
+        unique_id: `parentspost_${ENTRY_ID}_school_${SCHOOL_ID}_${key}`,
+        platform: "parentspost",
         device_id: "device-school",
         translation_key: key,
       });
@@ -177,16 +177,16 @@ function devices() {
   return [
     ...CHILDREN.map((child) => ({
       id: child.deviceId,
-      name: `Ranzenpost ${child.name}`,
+      name: `ParentsPost ${child.name}`,
       name_by_user: null,
       via_device_id: "device-school",
-      identifiers: [["ranzenpost", `child:${ENTRY_ID}:${child.id}`]],
+      identifiers: [["parentspost", `child:${ENTRY_ID}:${child.id}`]],
     })),
     {
       id: "device-school",
-      name: "Ranzenpost Sample School",
+      name: "ParentsPost Sample School",
       name_by_user: null,
-      identifiers: [["ranzenpost", `school:${ENTRY_ID}:${SCHOOL_ID}`]],
+      identifiers: [["parentspost", `school:${ENTRY_ID}:${SCHOOL_ID}`]],
     },
   ];
 }
@@ -397,7 +397,7 @@ async function makeHass(language) {
     async callWS(message) {
       if (message.type === "config/entity_registry/list") return registryEntries();
       if (message.type === "config/device_registry/list") return devices();
-      if (message.type === "ranzenpost/own_entries") return ownEntriesOf(message.device_id, message.start, message.end);
+      if (message.type === "parentspost/own_entries") return ownEntriesOf(message.device_id, message.start, message.end);
       throw new Error(`unexpected websocket call ${message.type}`);
     },
     async callApi(method, path) {
@@ -406,8 +406,8 @@ async function makeHass(language) {
       const entityId = match[1];
       const start = new Date(decodeURIComponent(match[2])).getTime();
       const end = new Date(decodeURIComponent(match[3])).getTime();
-      const parts = /^calendar\.ranzenpost_([a-z0-9_]+)_(lessons|exams|absences)$/.exec(entityId);
-      const holiday = /^calendar\.ranzenpost_school_holidays$/.test(entityId);
+      const parts = /^calendar\.parentspost_([a-z0-9_]+)_(lessons|exams|absences)$/.exec(entityId);
+      const holiday = /^calendar\.parentspost_school_holidays$/.test(entityId);
       const childSlug = holiday ? null : parts && parts[1];
       const kind = holiday ? "holidays" : parts && parts[2];
       const child = CHILDREN.find((item) => item.slug === childSlug);
@@ -427,7 +427,7 @@ if (params.get("title")) config.title = params.get("title");
 const language = params.get("lang") || "en";
 if (params.get("dir")) document.documentElement.dir = params.get("dir");
 
-const card = document.createElement("ranzenpost-card");
+const card = document.createElement("parentspost-card");
 card.setConfig(config);
 document.body.appendChild(card);
 

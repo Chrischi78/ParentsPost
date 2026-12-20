@@ -3,8 +3,8 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { apiCallsFor, makeHass } from "./fakeHass.js";
 import { freezeClock, loadCard, mountCard, texts } from "./loadCard.js";
 
-const LESSONS = "calendar.ranzenpost_alex_lessons";
-const CHANGES = "sensor.ranzenpost_alex_changes_today";
+const LESSONS = "calendar.parentspost_alex_lessons";
+const CHANGES = "sensor.parentspost_alex_changes_today";
 const NEXT_DAY = { blocks: ["next_day"], children: ["alex"] };
 
 let CardClass;

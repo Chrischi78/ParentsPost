@@ -1,5 +1,5 @@
 name: Bug report
-description: Something in Ranzenpost does not behave as described
+description: Something in ParentsPost does not behave as described
 labels: [bug]
 body:
   - type: markdown
@@ -37,7 +37,7 @@ body:
   - type: textarea
     id: report
     attributes:
-      label: Report from Ranzenpost
-      description: In Ranzenpost open Settings, Help, Report a problem. Save report and attach ranzenpost-report.zip here, or Copy report and paste it. It carries versions, module states and the log with names removed.
+      label: Report from ParentsPost
+      description: In ParentsPost open Settings, Help, Report a problem. Save report and attach parentspost-report.zip here, or Copy report and paste it. It carries versions, module states and the log with names removed.
     validations:
       required: true

@@ -221,10 +221,10 @@ def test_the_report_carries_every_section_in_order(tmp_path):
     service, _first, _second = two_school_service(tmp_path)
     report = build(service, log_lines=["2026-09-19 10:00:00,000 INFO app.service: school#abc modules available"])
     headings = [line for line in report.splitlines() if line.startswith("#")]
-    assert headings[:4] == ["# Ranzenpost report", "## Versions", "## Schools", "## School 1"]
+    assert headings[:4] == ["# ParentsPost report", "## Versions", "## Schools", "## School 1"]
     assert "## School 2" in headings
     assert headings[-1] == "## Log"
-    assert "- Ranzenpost: 2609.02.00" in report
+    assert "- ParentsPost: 2609.02.00" in report
     assert "- Integration: unknown" in report
     assert "- Home Assistant: 2026.9.1" in report
     assert "- IServ: 3.9.1" in report
@@ -245,7 +245,7 @@ def test_the_report_names_the_integration_version_and_what_still_needs_updating(
 
     report = build(service, versions={"app": "2609.4.1", "home_assistant": "2026.9.1"}, structure=False)
     lines = report.splitlines()
-    start = lines.index("- Ranzenpost: 2609.4.1")
+    start = lines.index("- ParentsPost: 2609.4.1")
     assert lines[start + 1] == "- Integration: 2609.3.0 (installed 2609.4.0)"
     assert lines[start + 2] == "- Pending updates: integration, restart"
     assert lines[start + 3] == "- App update check: unknown"
@@ -266,7 +266,7 @@ def test_the_report_names_an_integration_that_sends_no_version_as_older(tmp_path
 
     report = build(service, versions={"app": "2609.4.1", "home_assistant": "2026.9.1"}, structure=False)
     lines = report.splitlines()
-    start = lines.index("- Ranzenpost: 2609.4.1")
+    start = lines.index("- ParentsPost: 2609.4.1")
     assert lines[start + 1] == "- Integration: older (sends no version)"
     assert lines[start + 2] == "- Pending updates: integration"
     facts = diagnostics.report_facts(service, versions={"app": "2609.4.1", "home_assistant": "y"})
@@ -285,7 +285,7 @@ def test_the_report_names_no_pending_update_for_an_integration_that_stopped_aski
 
     report = build(service, versions={"app": "2609.4.1", "home_assistant": "2026.9.1"}, structure=False)
     lines = report.splitlines()
-    start = lines.index("- Ranzenpost: 2609.4.1")
+    start = lines.index("- ParentsPost: 2609.4.1")
     assert lines[start + 1].startswith("- Integration: 2609.3.0 (installed 2609.4.0), last request 2026-08-28T")
     assert "Pending updates" not in report
 
@@ -782,7 +782,7 @@ def test_the_endpoint_returns_the_report_and_honours_the_structure_flag(tmp_path
     answer = client.get("/api/diagnostics?structure=1")
     assert answer.status_code == 200
     body = answer.json()
-    assert body["report"].startswith("# Ranzenpost report")
+    assert body["report"].startswith("# ParentsPost report")
     assert "### Page structure" in body["report"]
     assert body["segments"] == ["mystery"]
     plain = client.get("/api/diagnostics?structure=0").json()["report"]

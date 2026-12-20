@@ -1,6 +1,6 @@
 FROM python:3.12.14-slim@sha256:2f17fc044b579bab302c2e8054d3a686e2cb9a83de48e70534b94cd8ebbe06a9
 
-LABEL org.opencontainers.image.source="https://github.com/githuber110/ranzenpost"
+LABEL org.opencontainers.image.source="https://github.com/chrischi78/parentspost"
 
 ENV ISERV_DATA_DIR=/data ISERV_FRONTEND_DIR=/app/frontend PYTHONUNBUFFERED=1 TZ=Europe/Berlin
 

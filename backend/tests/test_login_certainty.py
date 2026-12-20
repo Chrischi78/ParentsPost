@@ -142,9 +142,9 @@ def test_a_registration_the_server_confirmed_is_accepted():
     client = _registering(
         FakeAnswer(200, token_page()),
         FakeAnswer(200, "<html><body>weiter</body></html>"),
-        list_after=FakeAnswer(200, token_page("Ranzenpost")),
+        list_after=FakeAnswer(200, token_page("ParentsPost")),
     )
-    assert client.confirm_totp_registration(REGISTRATION, "Ranzenpost", "000000") == REGISTRATION.secret
+    assert client.confirm_totp_registration(REGISTRATION, "ParentsPost", "000000") == REGISTRATION.secret
 
 
 def test_a_registration_the_list_does_not_show_afterwards_is_refused():
@@ -154,33 +154,33 @@ def test_a_registration_the_list_does_not_show_afterwards_is_refused():
         list_after=FakeAnswer(200, token_page()),
     )
     with pytest.raises(TwoFactorError) as caught:
-        client.confirm_totp_registration(REGISTRATION, "Ranzenpost", "000000")
+        client.confirm_totp_registration(REGISTRATION, "ParentsPost", "000000")
     assert caught.value.message_key == REGISTRATION_UNCONFIRMED_KEY
 
 
 def test_a_registration_nobody_confirmed_is_refused_instead_of_stored():
     client = _registering(FakeAnswer(403, REFUSED_PAGE), FakeAnswer(200, "<html><body>weiter</body></html>"))
     with pytest.raises(TwoFactorError) as caught:
-        client.confirm_totp_registration(REGISTRATION, "Ranzenpost", "000000")
+        client.confirm_totp_registration(REGISTRATION, "ParentsPost", "000000")
     assert caught.value.message_key == REGISTRATION_UNCONFIRMED_KEY
     assert caught.value.detail["token_listed"] is False
 
 
 def test_a_registration_the_answer_lists_stays_unconfirmed_when_the_list_page_is_refused():
-    client = _registering(FakeAnswer(403, REFUSED_PAGE), FakeAnswer(200, token_page("Ranzenpost")))
+    client = _registering(FakeAnswer(403, REFUSED_PAGE), FakeAnswer(200, token_page("ParentsPost")))
     with pytest.raises(TwoFactorError) as caught:
-        client.confirm_totp_registration(REGISTRATION, "Ranzenpost", "000000")
+        client.confirm_totp_registration(REGISTRATION, "ParentsPost", "000000")
     assert caught.value.message_key == REGISTRATION_UNCONFIRMED_KEY
 
 
 def test_an_old_entry_in_the_answer_never_counts_as_the_new_one_after_a_list_read_failed():
     client = _registering(
-        FakeAnswer(200, token_page("Ranzenpost")),
-        FakeAnswer(200, token_page("Ranzenpost")),
+        FakeAnswer(200, token_page("ParentsPost")),
+        FakeAnswer(200, token_page("ParentsPost")),
         list_after=FakeAnswer(500, "<html><body>Fehler</body></html>"),
     )
     with pytest.raises(TwoFactorError) as caught:
-        client.confirm_totp_registration(REGISTRATION, "Ranzenpost", "000000")
+        client.confirm_totp_registration(REGISTRATION, "ParentsPost", "000000")
     assert caught.value.message_key == REGISTRATION_UNCONFIRMED_KEY
 
 
@@ -190,5 +190,5 @@ def test_a_rejected_code_keeps_its_own_wording():
         FakeAnswer(200, "<html><body><p>Ungültiger Code</p></body></html>"),
     )
     with pytest.raises(TwoFactorError) as caught:
-        client.confirm_totp_registration(REGISTRATION, "Ranzenpost", "000000")
+        client.confirm_totp_registration(REGISTRATION, "ParentsPost", "000000")
     assert caught.value.message_key != REGISTRATION_UNCONFIRMED_KEY

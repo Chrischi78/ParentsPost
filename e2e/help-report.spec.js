@@ -7,9 +7,9 @@ const PORT = process.env.E2E_PORT || "8199";
 const BASE_URL = `http://127.0.0.1:${PORT}`;
 const WIDTHS = [390, 1024];
 const ALL_MODULES = "timetable,letters,pinboard,absences,conferences,messenger";
-const ISSUE_URL = "https://github.com/githuber110/ranzenpost/issues/new?";
+const ISSUE_URL = "https://github.com/chrischi78/parentspost/issues/new?";
 const FIXTURE_WORDS = ["Musterkind", "Riverside", "Hillview", "school-one.example", "parent.one", "Langenscheidt"];
-const BUNDLE_NAME = "ranzenpost-report.zip";
+const BUNDLE_NAME = "parentspost-report.zip";
 const CENTRAL_END = Buffer.from([0x50, 0x4b, 0x05, 0x06]);
 
 function unzip(buffer) {
@@ -90,7 +90,7 @@ for (const width of WIDTHS) {
       await page.locator(".help-details > summary").click();
       const preview = page.locator(".help-preview");
       await expect(preview).toBeVisible({ timeout: 20000 });
-      await expect(preview).toContainText("# Ranzenpost report");
+      await expect(preview).toContainText("# ParentsPost report");
       await expect(preview).toContainText("## Log");
       await expect(preview).toContainText("videoconference");
       const shown = await preview.textContent();
@@ -102,7 +102,7 @@ for (const width of WIDTHS) {
       await page.locator(".help-copy").click();
       await expect(page.locator(".toast")).toContainText("Bericht kopiert");
       const copied = await page.evaluate(() => navigator.clipboard.readText());
-      expect(copied.startsWith("# Ranzenpost report")).toBe(true);
+      expect(copied.startsWith("# ParentsPost report")).toBe(true);
       expect(copied).toContain("### Page structure");
       await page.waitForTimeout(200);
       await page.locator(".header-back").click();
@@ -116,7 +116,7 @@ for (const width of WIDTHS) {
       expect(await page.locator(".modules-block .module-card").count()).toBe(0);
     });
 
-    test("save report downloads ranzenpost-report.zip with the report and the log, both free of fixture names", async ({ page }) => {
+    test("save report downloads parentspost-report.zip with the report and the log, both free of fixture names", async ({ page }) => {
       await page.addInitScript(() => { delete window.showSaveFilePicker; });
       await open(page, width);
       await page.locator(".module-card-show").click();
@@ -130,17 +130,17 @@ for (const width of WIDTHS) {
       await expect(page.locator(".toast")).toContainText("Bericht gespeichert");
       const files = unzip(fs.readFileSync(await download.path()));
       expect(Object.keys(files).sort()).toEqual(["log.txt", "report.md"]);
-      expect(files["report.md"].startsWith("# Ranzenpost report")).toBe(true);
+      expect(files["report.md"].startsWith("# ParentsPost report")).toBe(true);
       expect(files["report.md"]).toContain("### Page structure");
       expect(files["report.md"]).toContain("videoconference");
-      expect(files["report.md"]).toContain("- Full log: log.txt in ranzenpost-report.zip");
+      expect(files["report.md"]).toContain("- Full log: log.txt in parentspost-report.zip");
       expect(files["report.md"]).toContain("| timetable-legacy |");
-      expect(files["log.txt"].startsWith("# Ranzenpost log\n- Covered: ")).toBe(true);
+      expect(files["log.txt"].startsWith("# ParentsPost log\n- Covered: ")).toBe(true);
       for (const text of [files["report.md"], files["log.txt"]]) {
         for (const word of FIXTURE_WORDS) expect(text.toLowerCase()).not.toContain(word.toLowerCase());
       }
       const issue = new URL(await page.locator("a.help-issue").getAttribute("href"));
-      expect(issue.searchParams.get("body")).toContain("Attach the saved file ranzenpost-report.zip");
+      expect(issue.searchParams.get("body")).toContain("Attach the saved file parentspost-report.zip");
       expect(issue.searchParams.get("body")).toContain("IServ 3.9.1");
       await page.waitForTimeout(200);
       await page.locator(".header-back").click();

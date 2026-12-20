@@ -231,7 +231,7 @@ function closeHelpPage() {
 const HELP_REPORT_PATH = "api/diagnostics?structure=1";
 const HELP_BUNDLE_PATH = "api/diagnostics/report.zip";
 const NOTICE_BUNDLE_PATH = "api/diagnostics/report.zip?structure=0";
-const HELP_BUNDLE_NAME = "ranzenpost-report.zip";
+const HELP_BUNDLE_NAME = "parentspost-report.zip";
 
 function helpReport() {
   return state.helpReport || "";
@@ -708,7 +708,7 @@ function coursesPageView() {
   return view;
 }
 
-const HA_INSTALL_URL = "https://my.home-assistant.io/redirect/hacs_repository/?owner=githuber110&repository=ranzenpost&category=integration";
+const HA_INSTALL_URL = "https://my.home-assistant.io/redirect/hacs_repository/?owner=chrischi78&repository=parentspost&category=integration";
 
 let haStatusRequest = 0;
 

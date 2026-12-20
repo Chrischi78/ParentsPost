@@ -217,7 +217,7 @@ def test_a_news_file_that_is_not_served_is_an_error(answer):
         school_lists.read_school_file(FilePages(answer), "/iserv/file/download/plan.pdf", BASE)
 
 
-def test_the_app_serves_a_stored_news_file_through_ranzenpost(tmp_path):
+def test_the_app_serves_a_stored_news_file_through_parentspost(tmp_path):
     from fastapi.testclient import TestClient
 
     from app.server import create_app

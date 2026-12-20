@@ -351,7 +351,7 @@ def test_the_log_header_names_the_covered_range_starts_and_version_changes():
     assert summary["first"] == "2026-09-01 08:00:00"
     assert summary["last"] == "2026-09-20 07:05:00"
     header = logfile.header(summary)
-    assert header[:3] == ["# Ranzenpost log", "- Covered: 2026-09-01 08:00:00 to 2026-09-20 07:05:00", "- Lines: 7"]
+    assert header[:3] == ["# ParentsPost log", "- Covered: 2026-09-01 08:00:00 to 2026-09-20 07:05:00", "- Lines: 7"]
     assert "- Add-on starts: 2" in header
     assert "  - 2026-09-01 08:00:00 start, version 2609.01.33" in header
     assert "- Version changes: 1" in header
@@ -370,12 +370,12 @@ def test_the_bundle_holds_the_report_and_the_whole_redacted_log(tmp_path):
     long_log = TIMELINE + ["2026-09-20 08:%02d:00,000 INFO app.poller: filler %d for %s" % (index % 60, index, TEACHER) for index in range(400)]
     content = diagnostics.build_bundle(service, log_lines=long_log, clock=lambda: 1_788_000_000, versions={"app": "2609.02.00", "home_assistant": "2026.9.1"})
     report, log = open_bundle(content)
-    assert report.startswith("# Ranzenpost report")
-    assert "- Full log: log.txt in ranzenpost-report.zip" in report
+    assert report.startswith("# ParentsPost report")
+    assert "- Full log: log.txt in parentspost-report.zip" in report
     assert "- Lines: 407" in report
     assert "- Shown below: the last %d lines" % diagnostics.REPORT_LOG_TAIL in report
     assert "- Covered: 2026-09-01 08:00:00 to 2026-09-20 08:39:00" in report
-    assert log.startswith("# Ranzenpost log\n- Covered: 2026-09-01 08:00:00 to 2026-09-20 08:39:00\n- Lines: 407\n")
+    assert log.startswith("# ParentsPost log\n- Covered: 2026-09-01 08:00:00 to 2026-09-20 08:39:00\n- Lines: 407\n")
     assert "  - 2026-09-20 07:00:00 2609.01.33 -> 2609.02.00" in log
     assert "poll end after 2000ms" in log
     assert "filler 399" in log and "filler 0 " in log
@@ -395,11 +395,11 @@ def test_the_zip_endpoint_serves_a_download_and_reuses_the_report_it_just_built(
     answer = client.get("/api/diagnostics/report.zip")
     assert answer.status_code == 200
     assert answer.headers["content-type"] == "application/zip"
-    assert answer.headers["content-disposition"] == 'attachment; filename="ranzenpost-report.zip"'
+    assert answer.headers["content-disposition"] == 'attachment; filename="parentspost-report.zip"'
     assert "no-store" in answer.headers["cache-control"]
     report, log = open_bundle(answer.content)
     assert report == body["report"]
-    assert log.startswith("# Ranzenpost log")
+    assert log.startswith("# ParentsPost log")
     assert len(first.client.capped_calls) == fetched
 
 

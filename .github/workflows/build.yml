@@ -59,8 +59,8 @@ jobs:
           platforms: linux/amd64,linux/arm64
           push: ${{ startsWith(github.ref, 'refs/tags/v') }}
           tags: |
-            ghcr.io/${{ steps.meta.outputs.owner }}/ranzenpost:${{ steps.meta.outputs.version }}
-            ghcr.io/${{ steps.meta.outputs.owner }}/ranzenpost:latest
+            ghcr.io/${{ steps.meta.outputs.owner }}/parentspost:${{ steps.meta.outputs.version }}
+            ghcr.io/${{ steps.meta.outputs.owner }}/parentspost:latest
 
   release:
     if: startsWith(github.ref, 'refs/tags/v')
@@ -105,8 +105,8 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           tag="${GITHUB_REF#refs/tags/}"
-          python3 scripts/build_hacs_zip.py ranzenpost.zip
-          gh release upload "$tag" ranzenpost.zip --repo "$GITHUB_REPOSITORY" --clobber
+          python3 scripts/build_hacs_zip.py parentspost.zip
+          gh release upload "$tag" parentspost.zip --repo "$GITHUB_REPOSITORY" --clobber
 
   tests:
     runs-on: ubuntu-latest
@@ -140,7 +140,7 @@ jobs:
         with:
           python-version: "3.13"
       - run: pip install -r requirements-integration-dev.txt
-      - run: pytest tests/components/ranzenpost -q -p no:cacheprovider --cov=custom_components.ranzenpost --cov-fail-under=98
+      - run: pytest tests/components/parentspost -q -p no:cacheprovider --cov=custom_components.parentspost --cov-fail-under=98
       - uses: actions/setup-node@v4
         with:
           node-version: "24"
@@ -161,11 +161,11 @@ jobs:
           file: ./Dockerfile
           platforms: linux/amd64
           load: true
-          tags: ranzenpost:smoke
+          tags: parentspost:smoke
 
       - name: Start the image and wait for its health endpoint
         run: |
-          docker run -d --name ranzenpost-smoke -p 8099:8099 ranzenpost:smoke
+          docker run -d --name parentspost-smoke -p 8099:8099 parentspost:smoke
           for _ in $(seq 1 30); do
             if curl -fsS http://localhost:8099/api/health >/dev/null; then
               echo "container answers /api/health"
@@ -178,8 +178,8 @@ jobs:
 
       - name: Show the container's log on failure
         if: failure()
-        run: docker logs ranzenpost-smoke
+        run: docker logs parentspost-smoke
 
       - name: Stop the container
         if: always()
-        run: docker rm -f ranzenpost-smoke || true
+        run: docker rm -f parentspost-smoke || true

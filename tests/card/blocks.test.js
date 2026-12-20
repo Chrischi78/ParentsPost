@@ -53,17 +53,17 @@ describe("the card renders the chosen blocks in order", () => {
   }
 
   it("links the app panel when Home Assistant names add-ons apps", async () => {
-    const hass = makeHass({ panels: { app: {}, local_ranzenpost: {} } });
+    const hass = makeHass({ panels: { app: {}, local_parentspost: {} } });
     const card = await mountCard({ blocks: ["today", "letters"], children: ["alex"] }, hass);
     const links = [...card.shadowRoot.querySelectorAll(".panel-link")].map((link) => link.getAttribute("href"));
-    expect(links).toEqual(["/app/ranzenpost?view=timetable", "/app/ranzenpost?view=post&segment=letters"]);
+    expect(links).toEqual(["/app/parentspost?view=timetable", "/app/parentspost?view=post&segment=letters"]);
   });
 
-  for (const path of ["javascript:alert(1)", "//elsewhere.example/app", "app/ranzenpost"]) {
+  for (const path of ["javascript:alert(1)", "//elsewhere.example/app", "app/parentspost"]) {
     it(`links nothing when the app path is not a local path: ${path}`, async () => {
       const hass = makeHass();
-      const connection = hass.states["sensor.ranzenpost_school_connection"];
-      hass.states["sensor.ranzenpost_school_connection"] = { ...connection, attributes: { ...connection.attributes, ingress_path: path } };
+      const connection = hass.states["sensor.parentspost_school_connection"];
+      hass.states["sensor.parentspost_school_connection"] = { ...connection, attributes: { ...connection.attributes, ingress_path: path } };
       const card = await mountCard({ blocks: ["today", "letters"], children: ["alex"] }, hass);
       expect(card.shadowRoot.querySelector(".block")).not.toBeNull();
       expect(card.shadowRoot.querySelectorAll("a[href]").length).toBe(0);
@@ -77,8 +77,8 @@ describe("the card renders the chosen blocks in order", () => {
 
   it("keeps the configured order and skips blocks without content, head included", async () => {
     const hass = makeHass();
-    hass.states["sensor.ranzenpost_alex_unread_posts"] = { ...hass.states["sensor.ranzenpost_alex_unread_posts"], state: "0", attributes: { posts: [] } };
-    hass.states["sensor.ranzenpost_school_next_conference"] = { ...hass.states["sensor.ranzenpost_school_next_conference"], state: "unknown", attributes: {} };
+    hass.states["sensor.parentspost_alex_unread_posts"] = { ...hass.states["sensor.parentspost_alex_unread_posts"], state: "0", attributes: { posts: [] } };
+    hass.states["sensor.parentspost_school_next_conference"] = { ...hass.states["sensor.parentspost_school_next_conference"], state: "unknown", attributes: {} };
     const card = await mountCard({ blocks: ["holidays", "noticeboard", "conferences", "letters"], children: ["alex"] }, hass);
     const root = card.shadowRoot;
     expect(blocksOf(root)).toEqual(["holidays", "letters"]);
@@ -89,7 +89,7 @@ describe("the card renders the chosen blocks in order", () => {
   it("stops at the item limit of the size and offers Show all into the app", async () => {
     const hass = makeHass();
     const letters = Array.from({ length: 7 }, (item, index) => ({ title: `Brief ${index + 1}`, sender: "Schule", date: "2026-09-01", child: "Alex" }));
-    hass.states["sensor.ranzenpost_alex_unread_letters"] = { ...hass.states["sensor.ranzenpost_alex_unread_letters"], state: "7", attributes: { letters } };
+    hass.states["sensor.parentspost_alex_unread_letters"] = { ...hass.states["sensor.parentspost_alex_unread_letters"], state: "7", attributes: { letters } };
     const compact = await mountCard({ blocks: [{ key: "letters", size: "compact" }], children: ["alex"] }, hass);
     const compactRoot = compact.shadowRoot;
     expect(compactRoot.querySelectorAll(".row.compact").length).toBe(3);
@@ -183,13 +183,13 @@ describe("the card renders the chosen blocks in order", () => {
 
   it("offers no block of a module the school lacks even when configured", async () => {
     const hass = makeHass();
-    hass.states["sensor.ranzenpost_school_connection"].attributes.modules.letters = false;
+    hass.states["sensor.parentspost_school_connection"].attributes.modules.letters = false;
     const card = await mountCard({ blocks: ["letters", "holidays"], children: ["alex"] }, hass);
     expect(blocksOf(card.shadowRoot)).toEqual(["holidays"]);
   });
 
   it("carries every block text in every language", async () => {
-    const CardClass = customElements.get("ranzenpost-card");
+    const CardClass = customElements.get("parentspost-card");
     for (const language of Object.keys(CardClass.texts)) {
       for (const key of ALL_CARD_BLOCKS.concat(["chat"])) {
         expect(CardClass.texts[language][`block.${key}`], `${language}/${key}`).toBeTruthy();

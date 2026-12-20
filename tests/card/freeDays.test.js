@@ -3,7 +3,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { makeHass } from "./fakeHass.js";
 import { freezeClock, loadCard, mountCard, texts } from "./loadCard.js";
 
-const LESSONS = "calendar.ranzenpost_alex_lessons";
+const LESSONS = "calendar.parentspost_alex_lessons";
 
 beforeEach(async () => {
   freezeClock();

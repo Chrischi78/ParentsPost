@@ -4,12 +4,12 @@ import SCHEMA from "../settings-schema.json";
 import { CHILDREN, INGRESS_PATH, lessonsOf, makeHass } from "./fakeHass.js";
 import { freezeClock, loadCard, mountCard, texts } from "./loadCard.js";
 
-const LESSONS_ALEX = "calendar.ranzenpost_alex_lessons";
-const EXAMS_ALEX = "calendar.ranzenpost_alex_exams";
-const HOLIDAYS_SCHOOL = "calendar.ranzenpost_school_holidays";
-const HOLIDAY_STATE = "sensor.ranzenpost_school_next_holiday";
-const LETTERS_STATE = "sensor.ranzenpost_alex_unread_letters";
-const CHANGES_STATE = "sensor.ranzenpost_alex_changes_today";
+const LESSONS_ALEX = "calendar.parentspost_alex_lessons";
+const EXAMS_ALEX = "calendar.parentspost_alex_exams";
+const HOLIDAYS_SCHOOL = "calendar.parentspost_school_holidays";
+const HOLIDAY_STATE = "sensor.parentspost_school_next_holiday";
+const LETTERS_STATE = "sensor.parentspost_alex_unread_letters";
+const CHANGES_STATE = "sensor.parentspost_alex_changes_today";
 
 const MATHS_UID = "lesson-20260902-p1@sample";
 const SPORT_UID = "lesson-20260904-p1@sample";
@@ -100,7 +100,7 @@ function lettersCount(root) {
   return [...counts].find((node) => node.textContent.includes("Elternbriefe"));
 }
 
-const OWN_ALEX = "calendar.ranzenpost_alex_own_entries";
+const OWN_ALEX = "calendar.parentspost_alex_own_entries";
 
 const MATRIX = [
   {
@@ -449,7 +449,7 @@ const MATRIX = [
         config: TWO_BLOCKS,
         hass: () => makeHass({
           states: {
-            "sensor.ranzenpost_school_connection": {
+            "sensor.parentspost_school_connection": {
               state: "ok",
               attributes: {
                 modules: { timetable: false, letters: true, pinboard: true, absences: true, conferences: true, messenger: true },

@@ -606,7 +606,7 @@ def _diagnosis_keys():
         | set(page_diagnosis(FakePage(200, "", url=BASE)))
         | set(child_page_diagnosis(FakePage(200, "", url=BASE)))
         | set(login_shape(FakePage(200, "", url=BASE), "session", False))
-        | set(registration_shape(FakePage(200, "", url=BASE), "Ranzenpost"))
+        | set(registration_shape(FakePage(200, "", url=BASE), "ParentsPost"))
         | {"stage", "refusal"}
     )
 

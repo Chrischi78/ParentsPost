@@ -281,7 +281,7 @@ DASH_CONNECTOR =re.compile(r"\s[–—]\s")
 RANGE_DASH = re.compile(r"(?:\{\w+\}|\d+)\s*[–—]\s*(?:\{\w+\}|\d+)")
 
 DASH_ALLOWED_KEYS = {
-    "calendar.name": 'fixed product-name separator "Ranzenpost – {name}", not a sentence join',
+    "calendar.name": 'fixed product-name separator "ParentsPost – {name}", not a sentence join',
 }
 
 
@@ -320,7 +320,7 @@ def test_the_dash_sentence_tripwire_still_catches_a_planted_violation():
     number_range = {"common.imageSize": "12 – 24"}
     assert dash_sentence_offenders("de", number_range) == []
 
-    fixed_name = {"calendar.name": "Ranzenpost – {name}"}
+    fixed_name = {"calendar.name": "ParentsPost – {name}"}
     assert dash_sentence_offenders("de", fixed_name) == []
 
 

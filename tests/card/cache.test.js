@@ -3,9 +3,9 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { apiCallsFor, makeHass, ownEntriesCalls } from "./fakeHass.js";
 import { freezeClock, loadCard, mountCard } from "./loadCard.js";
 
-const LESSONS = "calendar.ranzenpost_alex_lessons";
-const EXAMS = "calendar.ranzenpost_alex_exams";
-const STAMP = "sensor.ranzenpost_alex_timetable_last_updated";
+const LESSONS = "calendar.parentspost_alex_lessons";
+const EXAMS = "calendar.parentspost_alex_exams";
+const STAMP = "sensor.parentspost_alex_timetable_last_updated";
 
 beforeEach(async () => {
   freezeClock();
@@ -29,7 +29,7 @@ describe("calendar cache", () => {
     expect(apiCallsFor(hass, EXAMS)).toHaveLength(1);
 
     await push(card, hass);
-    const twin = document.createElement("ranzenpost-card");
+    const twin = document.createElement("parentspost-card");
     twin.setConfig({ view: "today", child: "alex" });
     document.body.appendChild(twin);
     twin.hass = hass;
@@ -67,7 +67,7 @@ describe("calendar cache", () => {
   it("discovers the entities once for all cards", async () => {
     const hass = makeHass();
     await mountCard({ view: "today", child: "alex" }, hass);
-    const twin = document.createElement("ranzenpost-card");
+    const twin = document.createElement("parentspost-card");
     twin.setConfig({ view: "family" });
     document.body.appendChild(twin);
     twin.hass = hass;

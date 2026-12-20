@@ -91,7 +91,7 @@ for (const viewport of VIEWPORTS) {
 
       test("the block list gets a search field once it crosses the threshold, filters by name, RTL-friendly", async ({ page }) => {
         await gotoSettings(page, lang.key);
-        await page.evaluate(() => { window.RanzenpostBlocks.BLOCK_SEARCH_FROM = 5; });
+        await page.evaluate(() => { window.ParentsPostBlocks.BLOCK_SEARCH_FROM = 5; });
         await page.locator(".layout-setting").click();
         await page.waitForSelector(".blocks-page", { timeout: 8000 });
         const label = `${viewport.name}/${lang.key}/blocks-search`;
@@ -172,7 +172,7 @@ test.describe("the More sheet and the module switches @ 390", () => {
     await goto(page);
     await page.waitForSelector(".overview", { timeout: 10000 });
     await page.evaluate(() => {
-      RanzenpostBlocks.BAR_LIMIT = 3;
+      ParentsPostBlocks.BAR_LIMIT = 3;
       render();
     });
     const tabs = await page.locator(".tabbar .tab").evaluateAll((nodes) => nodes.map((node) => node.dataset.view));

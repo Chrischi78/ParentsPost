@@ -1,0 +1,14 @@
+{
+  "domain": "parentspost",
+  "name": "ParentsPost",
+  "after_dependencies": ["cloud", "hassio", "lovelace"],
+  "codeowners": ["@githuber110"],
+  "config_flow": true,
+  "dependencies": ["http", "webhook"],
+  "documentation": "https://github.com/chrischi78/parentspost",
+  "integration_type": "hub",
+  "iot_class": "local_polling",
+  "issue_tracker": "https://github.com/chrischi78/parentspost/issues",
+  "requirements": [],
+  "version": "2612.2.0"
+}

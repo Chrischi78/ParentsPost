@@ -2,7 +2,7 @@ import pathlib
 import struct
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
-BRAND = ROOT / "custom_components" / "ranzenpost" / "brand"
+BRAND = ROOT / "custom_components" / "parentspost" / "brand"
 PNG_SIGNATURE = b"\x89PNG\r\n\x1a\n"
 
 

@@ -67,7 +67,7 @@ describe("config editor with blocks", () => {
 
     root.querySelector("input[name=blocks][value=holidays]").focus();
     tick(root, "input[name=blocks][value=holidays]", true);
-    expect(emitted.at(-1)).toEqual({ type: "custom:ranzenpost-card", blocks: ["today", { key: "letters", size: "compact" }, "holidays"], children: ["alex"] });
+    expect(emitted.at(-1)).toEqual({ type: "custom:parentspost-card", blocks: ["today", { key: "letters", size: "compact" }, "holidays"], children: ["alex"] });
     expect(shownRows(root)).toEqual(["today", "letters", "holidays"]);
     expect(root.activeElement).toBe(root.querySelector("input[name=blocks][value=holidays]"));
 
@@ -112,7 +112,7 @@ describe("config editor with blocks", () => {
   });
 
   it("offers a field for every option the card reads, apart from the legacy view options", async () => {
-    const source = readFileSync(join(process.cwd(), "custom_components", "ranzenpost", "frontend", "ranzenpost-card.js"), "utf8");
+    const source = readFileSync(join(process.cwd(), "custom_components", "parentspost", "frontend", "parentspost-card.js"), "utf8");
     const read = new Set([...source.matchAll(/(?<![.\w])(?:this\._config|config)\.([a-z_]+)/g)].map((match) => match[1]));
     const legacy = new Set(["view", "days", "child"]);
     const editor = await mountEditor({ blocks: ["today", "letters"], children: ["alex"] });
@@ -160,7 +160,7 @@ describe("config editor with blocks", () => {
     expect(root.querySelector("select[name=size_today]").value).toBe("compact");
     change(root, "input[name=title]", "Familie");
     expect(emitted.at(-1)).toEqual({
-      type: "custom:ranzenpost-card",
+      type: "custom:parentspost-card",
       view: "family",
       days: 1,
       title: "Familie",
@@ -174,7 +174,7 @@ describe("config editor with blocks", () => {
   it("offers no block of a module the schools lack and names the gap in the helper", async () => {
     const hass = makeHass({
       states: {
-        "sensor.ranzenpost_school_connection": {
+        "sensor.parentspost_school_connection": {
           state: "ok",
           attributes: { modules: { timetable: true, letters: false, pinboard: true, absences: true, conferences: false, messenger: true } },
         },
@@ -197,10 +197,10 @@ describe("config editor with blocks", () => {
   });
 
   it("registers the card and proposes the first child with two blocks as stub config", async () => {
-    const registered = window.customCards.filter((card) => card.type === "ranzenpost-card");
+    const registered = window.customCards.filter((card) => card.type === "parentspost-card");
 
     expect(registered).toHaveLength(1);
-    expect(registered[0].name).toBe("Ranzenpost");
+    expect(registered[0].name).toBe("ParentsPost");
     expect(registered[0].preview).toBe(true);
     expect(await CardClass.getStubConfig(makeHass())).toEqual({ blocks: ["today", "next_day"], children: ["alex"] });
 
@@ -223,9 +223,9 @@ describe("config editor with blocks", () => {
         return [
           ...result,
           {
-            entity_id: "sensor.ranzenpost_robin_current_lesson",
-            unique_id: `ranzenpost_${ENTRY_ID}_${SCHOOL}:child-3_current_lesson`,
-            platform: "ranzenpost",
+            entity_id: "sensor.parentspost_robin_current_lesson",
+            unique_id: `parentspost_${ENTRY_ID}_${SCHOOL}:child-3_current_lesson`,
+            platform: "parentspost",
             device_id: "device-3",
             translation_key: "current_lesson",
           },
@@ -236,10 +236,10 @@ describe("config editor with blocks", () => {
           ...result,
           {
             id: "device-3",
-            name: "Ranzenpost Robin",
+            name: "ParentsPost Robin",
             name_by_user: null,
             via_device_id: "device-school",
-            identifiers: [["ranzenpost", `child:${ENTRY_ID}:${SCHOOL}:child-3`]],
+            identifiers: [["parentspost", `child:${ENTRY_ID}:${SCHOOL}:child-3`]],
           },
         ];
       }
@@ -283,11 +283,11 @@ describe("config editor with blocks", () => {
       const emitted = [];
       editor.addEventListener("config-changed", (event) => emitted.push(event.detail.config));
       form.dispatchEvent(new CustomEvent("value-changed", { detail: { value: { title: "Schulweg", children: ["alex", "kim"] } }, bubbles: true, composed: true }));
-      expect(emitted.at(-1)).toEqual({ type: "custom:ranzenpost-card", title: "Schulweg", blocks: ["today", "letters"], children: ["alex", "kim"] });
+      expect(emitted.at(-1)).toEqual({ type: "custom:parentspost-card", title: "Schulweg", blocks: ["today", "letters"], children: ["alex", "kim"] });
       tick(root, "input[name=blocks][value=week]", true);
       change(root, "select[name=size_letters]", "compact");
       root.querySelector('.block-row.on[data-block="week"] .order-move[data-move="up"]').click();
-      expect(emitted.at(-1)).toEqual({ type: "custom:ranzenpost-card", title: "Schulweg", blocks: ["today", "week", { key: "letters", size: "compact" }], children: ["alex", "kim"] });
+      expect(emitted.at(-1)).toEqual({ type: "custom:parentspost-card", title: "Schulweg", blocks: ["today", "week", { key: "letters", size: "compact" }], children: ["alex", "kim"] });
       expect(editor.shadowRoot.querySelector("ha-form")).toBe(form);
       expect(form.schema.map((entry) => entry.name)).toEqual(["title", "children"]);
 
@@ -305,17 +305,17 @@ describe("config editor with blocks", () => {
       ["week", 6],
       ["family", 5],
     ]) {
-      const card = document.createElement("ranzenpost-card");
+      const card = document.createElement("parentspost-card");
       card.setConfig({ view, child: "alex" });
       expect(card.getCardSize()).toBe(size);
     }
-    const blocks = document.createElement("ranzenpost-card");
+    const blocks = document.createElement("parentspost-card");
     blocks.setConfig({ blocks: ["today", "letters", "holidays"] });
     expect(blocks.getCardSize()).toBe(6);
   });
 
   it("refuses an unknown block with a translated message", () => {
-    const card = document.createElement("ranzenpost-card");
+    const card = document.createElement("parentspost-card");
     expect(() => card.setConfig({ blocks: ["today", "bogus"] })).toThrow("Unknown block “bogus”.");
     expect(() => card.setConfig({ blocks: ["chat"] })).toThrow("Unknown block “chat”.");
   });

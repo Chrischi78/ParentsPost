@@ -201,7 +201,7 @@ describe("the at-least-one rule is explained before anything is sent", () => {
   });
 });
 
-describe("the calendar is named after Ranzenpost and the child's first name", () => {
+describe("the calendar is named after ParentsPost and the child's first name", () => {
   const defaultName = base["calendar.name"].replace("{name}", "Mia");
 
   function block(window, label) {

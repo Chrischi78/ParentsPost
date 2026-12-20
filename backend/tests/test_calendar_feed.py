@@ -222,7 +222,7 @@ def test_a_stored_label_that_only_repeats_the_class_is_read_as_no_label(tmp_path
 
     assert registry.list()[0]["label"] == ""
     assert registry.find_by_token("y" * 43)["label"] == ""
-    assert "X-WR-CALNAME:Ranzenpost – Zwiebelfisch" in _build(store, registry.list()[0])
+    assert "X-WR-CALNAME:ParentsPost – Zwiebelfisch" in _build(store, registry.list()[0])
 
 
 def test_at_least_one_component_is_required(tmp_path):
@@ -647,7 +647,7 @@ def test_an_old_snapshot_produces_a_visible_notice(tmp_path):
 
     ics = _build(store, _subscription(store))
 
-    assert "Ranzenpost: keine neuen Daten" in ics
+    assert "ParentsPost: keine neuen Daten" in ics
     assert "SUMMARY:1. Stunde Deutsch (Behrens)" in ics
 
 
@@ -656,7 +656,7 @@ def test_a_missing_snapshot_says_so_instead_of_looking_empty(tmp_path):
 
     ics = _build(store, _subscription(store))
 
-    assert "Ranzenpost: noch keine Daten" in ics
+    assert "ParentsPost: noch keine Daten" in ics
 
 
 def test_a_lesson_without_a_start_time_is_not_dropped_silently(tmp_path):
@@ -730,14 +730,14 @@ def test_an_own_label_names_the_calendar(tmp_path):
     assert "NAME:Schule Zwiebelfisch" in ics
 
 
-def test_without_a_label_the_calendar_carries_ranzenpost_and_the_first_name(tmp_path):
+def test_without_a_label_the_calendar_carries_parentspost_and_the_first_name(tmp_path):
     store = _store(tmp_path)
     store.save_calendar_snapshot(_snapshot([_lesson()]))
 
     ics = _build(store, _subscription(store, label=""))
 
-    assert "X-WR-CALNAME:Ranzenpost – Zwiebelfisch" in ics
-    assert "NAME:Ranzenpost – Zwiebelfisch" in ics
+    assert "X-WR-CALNAME:ParentsPost – Zwiebelfisch" in ics
+    assert "NAME:ParentsPost – Zwiebelfisch" in ics
     assert "Quastenflosser" not in ics
 
 
@@ -747,7 +747,7 @@ def test_the_first_name_follows_the_comma_form_too(tmp_path):
 
     ics = _build(store, _subscription(store, label=""))
 
-    assert "X-WR-CALNAME:Ranzenpost – Zwiebelfisch" in ics
+    assert "X-WR-CALNAME:ParentsPost – Zwiebelfisch" in ics
 
 
 def test_the_second_child_gets_its_own_first_name(tmp_path):
@@ -756,7 +756,7 @@ def test_the_second_child_gets_its_own_first_name(tmp_path):
 
     ics = _build(store, _subscription(store, label="", child_id=SECOND_CHILD_ID))
 
-    assert f"X-WR-CALNAME:Ranzenpost – {SECOND_CHILD_NAME.split()[0]}" in ics
+    assert f"X-WR-CALNAME:ParentsPost – {SECOND_CHILD_NAME.split()[0]}" in ics
 
 
 def test_a_child_without_a_name_falls_back_to_a_translated_name(tmp_path):

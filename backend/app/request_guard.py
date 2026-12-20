@@ -8,7 +8,7 @@ from . import messages
 logger = logging.getLogger(__name__)
 
 WRITE_METHODS = frozenset({"POST", "PUT", "PATCH", "DELETE"})
-APP_HEADER = "x-ranzenpost-app"
+APP_HEADER = "x-parentspost-app"
 APP_HEADER_VALUE = "1"
 SAFE_SITES = frozenset({"same-origin", "none"})
 API_ROOT = "/api/"

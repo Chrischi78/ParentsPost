@@ -13,7 +13,7 @@ const ENTRY_LOOKAHEAD_DAYS = 14;
 const WEEK_DAY_INDEXES = [0, 1, 2, 3, 4, 5, 6];
 
 function periodRules() {
-  return window.RanzenpostPeriods;
+  return window.ParentsPostPeriods;
 }
 
 function periodsData(id) {

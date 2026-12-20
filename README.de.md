@@ -1,17 +1,19 @@
 [English](README.md) | [Deutsch](README.de.md)
 
+> **ParentsPost** ist ein Fork von [Ranzenpost](https://github.com/githuber110/ranzenpost) von githuber110 (MIT-Lizenz). Er ergänzt die Aktionen `parentspost.get_letter` und `parentspost.confirm_letter` für Automationen.
+
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.svg">
-    <img src="assets/banner-light.svg" width="1280" height="400" alt="Ranzenpost. Deine IServ-Schule in Home Assistant. Stundenplan, Elternbriefe, Pinnwand, Abwesenheiten.">
+    <img src="assets/banner-light.svg" width="1280" height="400" alt="ParentsPost. Deine IServ-Schule in Home Assistant. Stundenplan, Elternbriefe, Pinnwand, Abwesenheiten.">
   </picture>
 </p>
 
 <p align="center"><b>Der Schultag deiner Kinder in Home Assistant.</b><br>Stundenplan, Vertretungen, Elternbriefe, Pinnwand, Chat, Schultermine, Krankmeldungen, Aufgaben, News, E-Mail und Dateien aus dem <a href="https://iserv.de">IServ</a> deiner Schule, als App in der Seitenleiste, als Dashboard-Karte und als Entitäten für deine Automationen.</p>
 
 <p align="center">
-  <a href="https://github.com/githuber110/ranzenpost/actions/workflows/build.yml"><img src="https://github.com/githuber110/ranzenpost/actions/workflows/build.yml/badge.svg" alt="Build"></a>
-  <a href="https://github.com/githuber110/ranzenpost/releases"><img src="https://img.shields.io/github/v/release/githuber110/ranzenpost?label=release" alt="Release"></a>
+  <a href="https://github.com/chrischi78/parentspost/actions/workflows/build.yml"><img src="https://github.com/chrischi78/parentspost/actions/workflows/build.yml/badge.svg" alt="Build"></a>
+  <a href="https://github.com/chrischi78/parentspost/releases"><img src="https://img.shields.io/github/v/release/chrischi78/parentspost?label=release" alt="Release"></a>
   <a href="https://www.home-assistant.io"><img src="https://img.shields.io/badge/Home%20Assistant-2025.6%2B-41BDF5.svg" alt="Home Assistant 2025.6 oder neuer"></a>
   <a href="https://hacs.xyz"><img src="https://img.shields.io/badge/HACS-default-41BDF5.svg" alt="Im HACS-Standardkatalog"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue.svg" alt="MIT-Lizenz"></a>
@@ -20,7 +22,7 @@
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/hero-dark.png">
-    <img src="docs/screenshots/hero.png" width="900" alt="Die Ranzenpost-App auf einem Handy mit einer bunten Schulwoche, einer Pausenlinie und einer Schach-AG, daneben die Dashboard-Karte mit den heutigen Stunden zweier Kinder, ungelesenen Briefen und den nächsten Ferien">
+    <img src="docs/screenshots/hero.png" width="900" alt="Die ParentsPost-App auf einem Handy mit einer bunten Schulwoche, einer Pausenlinie und einer Schach-AG, daneben die Dashboard-Karte mit den heutigen Stunden zweier Kinder, ungelesenen Briefen und den nächsten Ferien">
   </picture>
 </p>
 
@@ -40,48 +42,48 @@
 </table>
 
 > [!NOTE]
-> Ranzenpost ist ein Hobbyprojekt eines Elternteils und gehört nicht zur IServ GmbH. Es entstand mit einem Elternkonto an einer Schule und liest die weiter unten genannten IServ-Module. Fehlt ein Modul deiner Schule, öffnet die Einstellungsseite dafür ein vorausgefülltes Issue.
+> ParentsPost ist ein Hobbyprojekt eines Elternteils und gehört nicht zur IServ GmbH. Es entstand mit einem Elternkonto an einer Schule und liest die weiter unten genannten IServ-Module. Fehlt ein Modul deiner Schule, öffnet die Einstellungsseite dafür ein vorausgefülltes Issue.
 
 ## Installation
 
-Du brauchst beide Teile. Die Ranzenpost-App (früher Add-on genannt) meldet sich bei IServ an und zeigt Ranzenpost in der Seitenleiste. Die Integration macht aus denselben Daten Entitäten und die Dashboard-Karte.
+Du brauchst beide Teile. Die ParentsPost-App (früher Add-on genannt) meldet sich bei IServ an und zeigt ParentsPost in der Seitenleiste. Die Integration macht aus denselben Daten Entitäten und die Dashboard-Karte.
 
 ### 1. Repository hinzufügen
 
-[![Das Ranzenpost-Repository zu deinem Home Assistant hinzufügen](https://my.home-assistant.io/badges/supervisor_add_addon_repository.svg)](https://my.home-assistant.io/redirect/supervisor_add_addon_repository/?repository_url=https%3A%2F%2Fgithub.com%2Fgithuber110%2Franzenpost)
+[![Das ParentsPost-Repository zu deinem Home Assistant hinzufügen](https://my.home-assistant.io/badges/supervisor_add_addon_repository.svg)](https://my.home-assistant.io/redirect/supervisor_add_addon_repository/?repository_url=https%3A%2F%2Fgithub.com%2Fchrischi78%2Fparentspost)
 
 Home Assistant öffnet sich und fragt, ob du das Repository hinzufügen willst.
 
 ### 2. App installieren und Einrichtung durchlaufen
 
-**Ranzenpost (IServ)** erscheint jetzt im App-Store. Öffne es, klicke **Installieren**, dann **Starten**. Öffne **Ranzenpost** in der Seitenleiste. Die Einrichtung fragt nach der Adresse deiner Schule, deinem Elternlogin und, falls deine Schule das nutzt, nach einem Code aus der Authenticator-App, die du schon hast. Dein Authenticator funktioniert weiter. Dann wählst du deine Kinder. Fertig.
+**ParentsPost (IServ)** erscheint jetzt im App-Store. Öffne es, klicke **Installieren**, dann **Starten**. Öffne **ParentsPost** in der Seitenleiste. Die Einrichtung fragt nach der Adresse deiner Schule, deinem Elternlogin und, falls deine Schule das nutzt, nach einem Code aus der Authenticator-App, die du schon hast. Dein Authenticator funktioniert weiter. Dann wählst du deine Kinder. Fertig.
 
-Verlangt deine Schule die Zwei-Faktor-Anmeldung und hat das Konto noch keine, richtet die Einrichtung sie mit dir ein: QR-Code, Schlüssel und Code. Schaltet deine Schule sie später ein, sagt Ranzenpost das und führt dich hindurch.
+Verlangt deine Schule die Zwei-Faktor-Anmeldung und hat das Konto noch keine, richtet die Einrichtung sie mit dir ein: QR-Code, Schlüssel und Code. Schaltet deine Schule sie später ein, sagt ParentsPost das und führt dich hindurch.
 
 ### 3. Integration hinzufügen
 
-[![Die Ranzenpost-Integration über HACS hinzufügen](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=githuber110&repository=ranzenpost&category=integration)
+[![Die ParentsPost-Integration über HACS hinzufügen](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=chrischi78&repository=parentspost&category=integration)
 
-Installiere **Ranzenpost** in HACS und starte Home Assistant neu. Dann **Einstellungen, Geräte & Dienste, Integration hinzufügen** und nach **Ranzenpost** suchen. Die laufende App wird von selbst gefunden. Fängst du mit der Integration an, bietet sie an, die App für dich zu installieren.
+Installiere **ParentsPost** in HACS und starte Home Assistant neu. Dann **Einstellungen, Geräte & Dienste, Integration hinzufügen** und nach **ParentsPost** suchen. Die laufende App wird von selbst gefunden. Fängst du mit der Integration an, bietet sie an, die App für dich zu installieren.
 
 ### Voraussetzungen
 
 - Home Assistant 2025.6 oder neuer, als Home Assistant OS oder Supervised. Der App-Store braucht den Supervisor.
 - Ein Rechner mit `amd64` oder `aarch64`, zum Beispiel ein Raspberry Pi 4 oder 5, ein Home Assistant Green oder Yellow oder ein x86-Rechner.
 - Ein IServ-Elternkonto an einer Schule, die die Elternmodule eingeschaltet hat.
-- Ranzenpost wurde mit Zwei-Faktor-Anmeldung gebaut und getestet. Die Anmeldung ohne Zwei-Faktor klappt auch. Eine echte Schule hat das bestätigt.
+- ParentsPost wurde mit Zwei-Faktor-Anmeldung gebaut und getestet. Die Anmeldung ohne Zwei-Faktor klappt auch. Eine echte Schule hat das bestätigt.
 - HACS für die Integration.
 
 <details>
 <summary>Von Hand installieren, aktualisieren, Home Assistant ohne Supervisor</summary>
 
-**App von Hand:** **Einstellungen, Apps**, unten rechts den **App-Store**, das Menü oben rechts, **Repositories**, `https://github.com/githuber110/ranzenpost` einfügen.
+**App von Hand:** **Einstellungen, Apps**, unten rechts den **App-Store**, das Menü oben rechts, **Repositories**, `https://github.com/chrischi78/parentspost` einfügen.
 
-**Integration von Hand:** **HACS** öffnen, nach **Ranzenpost** suchen, dann **Herunterladen**. Ranzenpost steht im HACS-Standardkatalog, ein benutzerdefiniertes Repository ist nicht mehr nötig. Wer es früher so hinzugefügt hat, muss nichts ändern.
+**Integration von Hand:** **HACS** öffnen, nach **ParentsPost** suchen, dann **Herunterladen**. ParentsPost steht im HACS-Standardkatalog, ein benutzerdefiniertes Repository ist nicht mehr nötig. Wer es früher so hinzugefügt hat, muss nichts ändern.
 
 **Ohne Supervisor:** Die Integration fragt nach Host, Port und Token der App. Das Token steht in der App unter **Einstellungen, Home Assistant**, mit einem Kopierknopf.
 
-**Aktualisieren:** Halte beide Teile auf demselben Release. Eine neue Einrichtung aktualisiert die App von selbst, in den Optionen der Integration gibt es dafür einen Schalter. Liegt ein Teil zurück, zeigt Home Assistant einen Reparaturhinweis mit einem Knopf, der das Update installiert, danach bei Bedarf einen Hinweis zum Neustart. Die App zeigt denselben Hinweis mit Knopf. Von Hand: die App unter **Einstellungen, Apps**, **App-Store**, Menü oben rechts, **Nach Updates suchen**, dann **Ranzenpost (IServ)** und **Aktualisieren**; die Integration in HACS unter **Ranzenpost**, danach Home Assistant neu starten. Einstellungen und die Verbindung zur Schule bleiben bei einem Update erhalten.
+**Aktualisieren:** Halte beide Teile auf demselben Release. Eine neue Einrichtung aktualisiert die App von selbst, in den Optionen der Integration gibt es dafür einen Schalter. Liegt ein Teil zurück, zeigt Home Assistant einen Reparaturhinweis mit einem Knopf, der das Update installiert, danach bei Bedarf einen Hinweis zum Neustart. Die App zeigt denselben Hinweis mit Knopf. Von Hand: die App unter **Einstellungen, Apps**, **App-Store**, Menü oben rechts, **Nach Updates suchen**, dann **ParentsPost (IServ)** und **Aktualisieren**; die Integration in HACS unter **ParentsPost**, danach Home Assistant neu starten. Einstellungen und die Verbindung zur Schule bleiben bei einem Update erhalten.
 
 Die Dokumentation in Home Assistant ist [`iserv_connector/DOCS.md`](iserv_connector/DOCS.md).
 
@@ -128,13 +130,13 @@ Elternbriefe, aktuell und archiviert, mit Anlagen. Verlangt ein Brief eine Leseb
 
 ### Sprechtage
 
-Aktuelle und archivierte Sprechtage, deine eigenen Termine, Lehrkräfte, Räume, freie Zeiten und Hinweise, so wie IServ sie zeigt. Termin buchen, ändern und absagen läuft in der App über die Buchung der Schule, jeweils nach einer Bestätigung. Danach liest Ranzenpost die Seite neu und zeigt das Ergebnis. Push-Nachrichten melden, wann die Buchung öffnet, wenn ein Termin abgesagt wird, drei Tage vor einem Sprechtag und kurz vor einem Termin.
+Aktuelle und archivierte Sprechtage, deine eigenen Termine, Lehrkräfte, Räume, freie Zeiten und Hinweise, so wie IServ sie zeigt. Termin buchen, ändern und absagen läuft in der App über die Buchung der Schule, jeweils nach einer Bestätigung. Danach liest ParentsPost die Seite neu und zeigt das Ergebnis. Push-Nachrichten melden, wann die Buchung öffnet, wenn ein Termin abgesagt wird, drei Tage vor einem Sprechtag und kurz vor einem Termin.
 
 ### Aufgaben und News
 
-Offene Aufgaben stehen nach Abgabedatum vorn. Erledigte und vergangene folgen. Eine Aufgabe öffnet sich mit dem, was ihre IServ-Seite zeigt: Text, Termine, Schlagwörter, Dateien, die eigene Abgabe, Rückmeldung und Musterlösungen. Ranzenpost liest diese Seite nur, wenn du die Aufgabe öffnest, nie im Hintergrund. Dateien und Text gibst du in der App ab, entfernst abgegebene Dateien und markierst eine Aufgabe als erledigt, jeweils nach einer Bestätigung. Danach liest Ranzenpost die Aufgabenseite neu und zeigt das Ergebnis.
+Offene Aufgaben stehen nach Abgabedatum vorn. Erledigte und vergangene folgen. Eine Aufgabe öffnet sich mit dem, was ihre IServ-Seite zeigt: Text, Termine, Schlagwörter, Dateien, die eigene Abgabe, Rückmeldung und Musterlösungen. ParentsPost liest diese Seite nur, wenn du die Aufgabe öffnest, nie im Hintergrund. Dateien und Text gibst du in der App ab, entfernst abgegebene Dateien und markierst eine Aufgabe als erledigt, jeweils nach einer Bestätigung. Danach liest ParentsPost die Aufgabenseite neu und zeigt das Ergebnis.
 
-Jede News steht mit Kategorie und Datum in der Liste. News lassen sich nach Kategorie filtern und durchsuchen. Archiv und Paketnews erscheinen, wenn du sie im Filter wählst, und erst dann liest Ranzenpost sie. Eine News öffnet sich in der App mit vollem Text, Dateien und Links. Dateien öffnen und speichern sich über Ranzenpost.
+Jede News steht mit Kategorie und Datum in der Liste. News lassen sich nach Kategorie filtern und durchsuchen. Archiv und Paketnews erscheinen, wenn du sie im Filter wählst, und erst dann liest ParentsPost sie. Eine News öffnet sich in der App mit vollem Text, Dateien und Links. Dateien öffnen und speichern sich über ParentsPost.
 
 ### Foren, Texte, Infobildschirme und Tafeln
 
@@ -156,9 +158,9 @@ Jede Schule und jedes Konto behält Anmeldung, Kinder, Namen und Stundenzeiten f
 
 Ein Feed je Kind, den deine Kalender-App abonniert: Stunden, Schulferien, Feiertage, markierte Arbeiten, genehmigte Abwesenheiten, eigene Einträge und die Termine der Schule, jeweils abschaltbar. Ein Konto ohne verknüpftes Profil bekommt je Schule einen Feed mit Ferien und Schulterminen und, wenn es einen eigenen Stundenplan hat, zusätzlich einen Feed mit dem Stundenplan. Als Link oder QR-Code. Der Link lässt sich jederzeit erneuern oder löschen.
 
-Der Feed läuft auf einem zweiten Port, 8100, der **standardmäßig aus** ist. Schalte ihn unter **Einstellungen, Apps, Ranzenpost (IServ), Konfiguration, Netzwerk** ein. Wer den Link hat, sieht den Stundenplan dieses Kindes, behandle den Link also wie ein Geheimnis. Der Fernzugriff von Nabu Casa leitet keine App-Ports weiter, unterwegs braucht der Feed also deinen eigenen Fernzugriff oder ein VPN.
+Der Feed läuft auf einem zweiten Port, 8100, der **standardmäßig aus** ist. Schalte ihn unter **Einstellungen, Apps, ParentsPost (IServ), Konfiguration, Netzwerk** ein. Wer den Link hat, sieht den Stundenplan dieses Kindes, behandle den Link also wie ein Geheimnis. Der Fernzugriff von Nabu Casa leitet keine App-Ports weiter, unterwegs braucht der Feed also deinen eigenen Fernzugriff oder ein VPN.
 
-Beim Anlegen wählst du, wo du den Kalender nutzt. **Nur zuhause (WLAN)** geht im Heimnetz oder per VPN und verlässt es nie. **Überall** geht auch unterwegs und in Google Kalender und Outlook.com: Die Ranzenpost-Integration stellt den Feed als Home-Assistant-Webhook bereit, über Home Assistant Cloud (Nabu Casa) oder deine eigene externe Adresse. Ohne beides gibt es nur die Nutzung zuhause. Erneuern oder Löschen des Links beendet die alte Adresse sofort.
+Beim Anlegen wählst du, wo du den Kalender nutzt. **Nur zuhause (WLAN)** geht im Heimnetz oder per VPN und verlässt es nie. **Überall** geht auch unterwegs und in Google Kalender und Outlook.com: Die ParentsPost-Integration stellt den Feed als Home-Assistant-Webhook bereit, über Home Assistant Cloud (Nabu Casa) oder deine eigene externe Adresse. Ohne beides gibt es nur die Nutzung zuhause. Erneuern oder Löschen des Links beendet die alte Adresse sofort.
 
 ### Sprachen und Designs
 
@@ -174,10 +176,10 @@ Ab 900 Pixel Breite ersetzt eine Navigationsleiste die Tab-Leiste. Ab 1280 Pixel
 
 ### Dashboard-Karte
 
-Die Integration registriert `custom:ranzenpost-card`. Füge sie über die Kartenauswahl hinzu und richte sie im visuellen Editor ein: Titel, Kinder, Bausteine und eine Größe je Baustein. Die Karte folgt Sprache und Design des Dashboards. Sie besteht aus denselben Bausteinen wie die Übersicht der App: `today`, `next_day`, `next_lesson`, `week`, `changes`, `letters`, `noticeboard`, `absences`, `conferences`, `holidays`, `school_events`, `tasks`, `news`, `forums` und `texts`. Die Karte hat zusätzlich `todos`. Angeboten werden nur Bausteine der Module, die deine Schule hat. Ein Baustein ohne Inhalt wird nicht gezeichnet, und die meisten Bausteine öffnen mit „Alle ansehen“ die App; der Ferien-Baustein hat keinen solchen Link. Bei mehreren Kindern stehen die Tagesbausteine nebeneinander und die Familienbausteine einmal. Ein Konto ohne verknüpftes Profil bekommt trotzdem Elternbriefe, Pinnwand, Elternsprechtage, Ferien, Schultermine, Aufgaben, News, Foren, Texte und To-dos seiner Schule.
+Die Integration registriert `custom:parentspost-card`. Füge sie über die Kartenauswahl hinzu und richte sie im visuellen Editor ein: Titel, Kinder, Bausteine und eine Größe je Baustein. Die Karte folgt Sprache und Design des Dashboards. Sie besteht aus denselben Bausteinen wie die Übersicht der App: `today`, `next_day`, `next_lesson`, `week`, `changes`, `letters`, `noticeboard`, `absences`, `conferences`, `holidays`, `school_events`, `tasks`, `news`, `forums` und `texts`. Die Karte hat zusätzlich `todos`. Angeboten werden nur Bausteine der Module, die deine Schule hat. Ein Baustein ohne Inhalt wird nicht gezeichnet, und die meisten Bausteine öffnen mit „Alle ansehen“ die App; der Ferien-Baustein hat keinen solchen Link. Bei mehreren Kindern stehen die Tagesbausteine nebeneinander und die Familienbausteine einmal. Ein Konto ohne verknüpftes Profil bekommt trotzdem Elternbriefe, Pinnwand, Elternsprechtage, Ferien, Schultermine, Aufgaben, News, Foren, Texte und To-dos seiner Schule.
 
 ```yaml
-type: custom:ranzenpost-card
+type: custom:parentspost-card
 title: Schule
 blocks:
   - key: today
@@ -195,7 +197,7 @@ children:
 Ein Wandtablet im Flur, ein Kind, die Woche auf einen Blick:
 
 ```yaml
-type: custom:ranzenpost-card
+type: custom:parentspost-card
 blocks:
   - next_lesson
   - key: week
@@ -207,7 +209,7 @@ children:
 Zum Ranzenpacken am Nachmittag zeigt der Heute-Baustein ab 15 Uhr den nächsten Schultag:
 
 ```yaml
-type: custom:ranzenpost-card
+type: custom:parentspost-card
 blocks:
   - key: today
     switch: "15:00"
@@ -218,7 +220,7 @@ children:
 Ohne Tagesbausteine, für ein Handy-Dashboard:
 
 ```yaml
-type: custom:ranzenpost-card
+type: custom:parentspost-card
 blocks:
   - changes
   - letters
@@ -232,14 +234,14 @@ blocks:
 
 ### Geräte, Entitäten und Automationen
 
-Die Integration legt ein Gerät pro Schule und eines pro Kind an. Entitäts-IDs tragen den Vornamen, zum Beispiel `sensor.ranzenpost_mia_next_lesson`. Entitäten gibt es nur für die Module, die deine Schule hat.
+Die Integration legt ein Gerät pro Schule und eines pro Kind an. Entitäts-IDs tragen den Vornamen, zum Beispiel `sensor.parentspost_mia_next_lesson`. Entitäten gibt es nur für die Module, die deine Schule hat.
 
 - **Pro Kind:** Kalender für Stunden, Arbeiten, Abwesenheiten und eigene Einträge. Sensoren für die aktuelle und die nächste Stunde, das Schulende, den nächsten Schultag, die Änderungen heute, die nächste Arbeit, ungelesene Briefe und Beiträge und offene Abwesenheiten. Zwei Binärsensoren, `school_day_today` und `timetable_changed_today`. Ein Ereignis, das bei Vertretung, Ausfall oder Raumwechsel feuert. Ein Konto mit eigenem Stundenplan und ohne verknüpftes Kind bekommt all das außer Briefen, Beiträgen und Abwesenheiten.
 - **Pro Schule:** Kalender für Ferien und Schultermine. Sensoren für die nächsten Ferien, den nächsten freien Tag, den nächsten Elternsprechtag, ungelesene Briefe, Beiträge und E-Mails, offene Aufgaben, News, ungelesene Forenbeiträge, Texte und die Verbindung. Offene To-dos, Druckaufträge, Kurswahlen, Videoräume und Umfragen, wenn deine Schule sie anbietet.
 
 Wähle im Automationseditor das Gerät eines Kindes für Auslöser wie **Stundenplan geändert**, **Stunde fällt aus** oder **Neuer Elternbrief** und für Bedingungen wie **Ist ein Schultag**. Ganz ohne YAML. Die Integration fragt die App alle 60 Sekunden und spricht nie selbst mit IServ.
 
-Die [Home-Assistant-Referenz](docs/home-assistant.de.md) nennt jede Entität mit ihren Attributen, alle Auslöser und Bedingungen, vier Automationen zum Übernehmen, die Optionen, Hilfe bei häufigen Problemen und wie man Ranzenpost entfernt.
+Die [Home-Assistant-Referenz](docs/home-assistant.de.md) nennt jede Entität mit ihren Attributen, alle Auslöser und Bedingungen, vier Automationen zum Übernehmen, die Optionen, Hilfe bei häufigen Problemen und wie man ParentsPost entfernt.
 
 ### Push-Nachrichten und Reparaturen
 
@@ -247,9 +249,9 @@ Die App schickt Nachrichten an die Notify-Dienste, die du auswählst, zum Beispi
 
 ## Unterstützte IServ-Module
 
-IServ liefert manche Module in einer alten und einer neuen Ausgabe. Ranzenpost liest die hier genannten Ausgaben. Die Einstellungsseite zeigt die Module, die dein Konto anbietet, und blendet die Bereiche der anderen aus. Der Name in Klammern ist die Adresse des Moduls hinter `/iserv/` auf dem Server deiner Schule; öffne sie dort, um zu prüfen, ob deine Schule das Modul hat.
+IServ liefert manche Module in einer alten und einer neuen Ausgabe. ParentsPost liest die hier genannten Ausgaben. Die Einstellungsseite zeigt die Module, die dein Konto anbietet, und blendet die Bereiche der anderen aus. Der Name in Klammern ist die Adresse des Moduls hinter `/iserv/` auf dem Server deiner Schule; öffne sie dort, um zu prüfen, ob deine Schule das Modul hat.
 
-| Modul | IServ-Ausgabe, die Ranzenpost liest | Liest | Schreibt |
+| Modul | IServ-Ausgabe, die ParentsPost liest | Liest | Schreibt |
 | --- | --- | --- | --- |
 | Stundenplan (`dsa-timetable`, `time-table`) | Der Stundenplan der Schul-App. Nennt er keine Stunden, das ältere Modul `time-table` | Stunden, Vertretungen, Ausfälle, Stundenzeiten | Nichts. Markierte Arbeiten bleiben in der App |
 | Abwesenheiten (`dieschulapp`, `absence`) | Abwesenheiten (Schul-App) oder die ältere Abwesenheitsseite | Gemeldete Abwesenheiten und ihr Status, die Regeln der Schule; auf der älteren Seite auch das Änderungsprotokoll | Krankmeldung, Beurlaubung mit Anlagen, Abmeldung, Abmeldung von der Ganztagsbetreuung; auf der älteren Seite eine Meldung mit Anlagen und ihr Zurückziehen |
@@ -270,11 +272,11 @@ IServ liefert manche Module in einer alten und einer neuen Ausgabe. Ranzenpost l
 | Verteilerlisten (`mailinglist`) | Verteilerlisten | Listen und ihre Adressen | Import aus einer Text- oder CSV-Datei, Löschen, jeweils nach einer Bestätigung |
 | Weitere Module (`print`, `course-selection`, `videoconference`, `poll`, `todo`) | Drucken, Kurswahlen, Videokonferenzen, Umfragen, To-do | Was diese Seiten der Schule zeigen: Druckaufträge und ihr Status, Wahlen und ihre Seiten, Räume mit Teilnehmenden, Umfragen, deine To-dos | Nichts. Hochladen, Wählen, einem Raum beitreten, Abstimmen und Abhaken gibt es in der App noch nicht |
 
-Klassengeld erkennt Ranzenpost, unterstützt es aber noch nicht. Es läuft als eigener Dienst hinter einer Zustimmung in IServ, und die Unterstützung steht jemandem offen, dessen Schule Klassengeld nutzt und der sie selbst bauen möchte. Siehe [Issue #5](https://github.com/githuber110/ranzenpost/issues/5).
+Klassengeld erkennt ParentsPost, unterstützt es aber noch nicht. Es läuft als eigener Dienst hinter einer Zustimmung in IServ, und die Unterstützung steht jemandem offen, dessen Schule Klassengeld nutzt und der sie selbst bauen möchte. Siehe [Issue #5](https://github.com/chrischi78/parentspost/issues/5).
 
 Office, MethodenGuide, edupool und der Eduplaces-Connector bleiben bewusst draußen. Office legt nur Dateien in einem Editor an, die anderen drei leiten zu fremden Diensten weiter, die die Inhalte selbst halten. Dort gibt es nichts aus deiner Familie zu lesen.
 
-Bietet eine Schule nur das ältere Stundenplan-Modul unter `/iserv/timetable/` an, zeigt die Einstellungsseite es als vorhanden, aber noch nicht unterstützt, statt den Stundenplan als fehlend zu melden. Module, die Ranzenpost noch nicht kennt, erscheinen in den Einstellungen unter ihrem IServ-Namen, mit einem Knopf, der ein vorausgefülltes Issue öffnet.
+Bietet eine Schule nur das ältere Stundenplan-Modul unter `/iserv/timetable/` an, zeigt die Einstellungsseite es als vorhanden, aber noch nicht unterstützt, statt den Stundenplan als fehlend zu melden. Module, die ParentsPost noch nicht kennt, erscheinen in den Einstellungen unter ihrem IServ-Namen, mit einem Knopf, der ein vorausgefülltes Issue öffnet.
 
 ## Datenschutz
 
@@ -282,14 +284,14 @@ Bietet eine Schule nur das ältere Stundenplan-Modul unter `/iserv/timetable/` a
 - Drei Ziele nach außen: der IServ-Server deiner Schule, `openholidaysapi.org` für Feriendaten und einmalig `openplzapi.org`, um die Postleitzahl der Schule einem Bundesland zuzuordnen. Diese beiden Anfragen tragen ein Bundesland und ein Jahr oder eine Postleitzahl, sonst nichts.
 - Schuladresse, Login und der eigene Zwei-Faktor-Schlüssel der App bleiben im Ordner `/data` der App. Login und Zwei-Faktor-Schlüssel liegen verschlüsselt. Mit einer **Passphrase** in den App-Optionen wird der Schlüssel beim Start daraus abgeleitet und nie auf die Platte geschrieben.
 - Gelesen werden nur Kinder, die dein Konto aufführt. Andere IDs probiert die App nie.
-- Ranzenpost schreibt nur in IServ, wenn du handelst. Senden, Buchen, Antworten, Abgeben, Hochladen, Importieren, Einstellungen ändern und endgültiges Löschen fragen vorher nach. Nichts wird in deinem Namen verschickt.
+- ParentsPost schreibt nur in IServ, wenn du handelst. Senden, Buchen, Antworten, Abgeben, Hochladen, Importieren, Einstellungen ändern und endgültiges Löschen fragen vorher nach. Nichts wird in deinem Namen verschickt.
 - **Trennen** entfernt das Zwei-Faktor-Token der App aus IServ und löscht dann die Daten der Schule lokal. Ist IServ nicht erreichbar, bleibt die Schule, bis du es erneut versuchst oder trotzdem trennst.
 - Das Repository enthält keine personenbezogenen Daten. Alle Testdaten sind erfunden.
 
 ## Hilfe bekommen
 
-1. Öffne in der App **Einstellungen, Hilfe, Problem melden** und tippe auf **Bericht speichern**. Er bündelt Versionen, den Aufbau jedes IServ-Moduls und das App-Log in `ranzenpost-report.zip`. Namen, Beträge, Adressen und Geheimnisse werden entfernt. Bei Modulen eines anderen Anbieters wie Klassengeld meldet sich der Bericht dort einmal an. Er öffnet keinen Brief und keinen einzelnen Eintrag. Nichts wird von selbst verschickt.
-2. Öffne ein [Issue](https://github.com/githuber110/ranzenpost/issues) und hänge die Datei an. Deutsch ist willkommen.
+1. Öffne in der App **Einstellungen, Hilfe, Problem melden** und tippe auf **Bericht speichern**. Er bündelt Versionen, den Aufbau jedes IServ-Moduls und das App-Log in `parentspost-report.zip`. Namen, Beträge, Adressen und Geheimnisse werden entfernt. Bei Modulen eines anderen Anbieters wie Klassengeld meldet sich der Bericht dort einmal an. Er öffnet keinen Brief und keinen einzelnen Eintrag. Nichts wird von selbst verschickt.
+2. Öffne ein [Issue](https://github.com/chrischi78/parentspost/issues) und hänge die Datei an. Deutsch ist willkommen.
 3. Bei einem Sicherheitsproblem bitte kein öffentliches Issue öffnen. Siehe [SECURITY.md](SECURITY.md).
 
 Das [Changelog](iserv_connector/CHANGELOG.md) nennt, was sich in jedem Release geändert hat.
@@ -316,6 +318,6 @@ Die Lizenztexte liegen in [`frontend/fonts/`](frontend/fonts/).
 
 ## Das Projekt unterstützen
 
-Ranzenpost entsteht abends bei einem Elternteil und bleibt kostenlos. Wenn es dir ein paar Wege auf die IServ-Webseite erspart:
+ParentsPost entsteht abends bei einem Elternteil und bleibt kostenlos. Wenn es dir ein paar Wege auf die IServ-Webseite erspart:
 
 <a href="https://buymeacoffee.com/githuber110"><img src="https://img.shields.io/badge/Buy%20me%20a%20coffee-FFDD00.svg?style=for-the-badge&logoColor=black" alt="Buy me a coffee"></a>

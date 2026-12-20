@@ -150,7 +150,7 @@
     return { bar: entries.slice(0, cap - 1).concat([MORE_KEY]), more: entries.slice(cap - 1) };
   }
 
-  window.RanzenpostBlocks = {
+  window.ParentsPostBlocks = {
     SIZE_COMPACT,
     SIZES,
     AREA_MODULES,

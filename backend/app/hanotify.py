@@ -27,7 +27,7 @@ def notify_service_list(values):
     return result
 
 
-def notify(message, service=None, title="Ranzenpost"):
+def notify(message, service=None, title="ParentsPost"):
     token = os.environ.get("SUPERVISOR_TOKEN")
     if not token:
         return False

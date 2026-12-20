@@ -9,7 +9,7 @@ from app.store import Store
 
 ROOT = Path(__file__).resolve().parents[2]
 FRONTEND_BLOCKS = ROOT / "frontend" / "blocks.js"
-CARD = ROOT / "custom_components" / "ranzenpost" / "frontend" / "ranzenpost-card.js"
+CARD = ROOT / "custom_components" / "parentspost" / "frontend" / "parentspost-card.js"
 FIXTURE = ROOT / "backend" / "tests" / "e2e_fixture_app.py"
 I18N = ROOT / "frontend" / "i18n"
 LANGUAGES = ("de", "en", "ar", "tr", "ru", "uk")

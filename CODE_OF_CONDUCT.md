@@ -1,6 +1,6 @@
 # Code of conduct
 
-Ranzenpost is made by and for parents. Be kind, stay on topic and assume good intent.
+ParentsPost is made by and for parents. Be kind, stay on topic and assume good intent.
 
 - Treat everyone with respect, whatever their experience, language or background.
 - German and English are both welcome.

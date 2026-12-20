@@ -1,6 +1,6 @@
 # Security policy
 
-Ranzenpost holds a parent's school login and a two-factor secret, so please treat anything that
+ParentsPost holds a parent's school login and a two-factor secret, so please treat anything that
 could expose them as urgent.
 
 ## Reporting a vulnerability

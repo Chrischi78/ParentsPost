@@ -5,10 +5,10 @@ import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", "..");
-const CARD = fs.readFileSync(path.join(ROOT, "custom_components", "ranzenpost", "frontend", "ranzenpost-card.js"), "utf8");
+const CARD = fs.readFileSync(path.join(ROOT, "custom_components", "parentspost", "frontend", "parentspost-card.js"), "utf8");
 const COLOUR = fs.readFileSync(path.join(ROOT, "frontend", "colour.js"), "utf8");
 const BLOCKS = fs.readFileSync(path.join(ROOT, "frontend", "blocks.js"), "utf8");
-const COLOUR_START = "const RanzenpostColour = (() => {";
+const COLOUR_START = "const ParentsPostColour = (() => {";
 const COLOUR_END = "})();";
 
 function colourModule(source) {
@@ -22,7 +22,7 @@ function colourModule(source) {
 }
 
 function colourApi(source) {
-  return vm.runInNewContext(`${colourModule(source)}\nRanzenpostColour`, {});
+  return vm.runInNewContext(`${colourModule(source)}\nParentsPostColour`, {});
 }
 
 function cardCatalogue() {
@@ -34,7 +34,7 @@ function cardCatalogue() {
 function appBlocks() {
   const context = { window: {} };
   vm.runInNewContext(BLOCKS, context);
-  return context.window.RanzenpostBlocks;
+  return context.window.ParentsPostBlocks;
 }
 
 describe("the card carries exact copies of the app's shared lists", () => {

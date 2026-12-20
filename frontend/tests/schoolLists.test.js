@@ -301,7 +301,7 @@ describe("a news item opens with its full text", () => {
     expect(parts.foot).toBeNull();
   });
 
-  test("a news attachment is fetched through Ranzenpost by item, kind and position", () => {
+  test("a news attachment is fetched through ParentsPost by item, kind and position", () => {
     const { window } = loadApp();
     seed(window);
     const files = evalWith(window, `(() => {
@@ -326,7 +326,7 @@ describe("a news item opens with its full text", () => {
       const body = window.document.createElement("div");
       body.append(...parts.body.filter(Boolean));
       expect(texts(body.querySelectorAll(".news-text p"))).toEqual(["From Monday at nine."]);
-      expect(body.querySelector(".note").textContent).toBe("Den vollständigen Text hat Ranzenpost noch nicht gelesen.");
+      expect(body.querySelector(".note").textContent).toBe("Den vollständigen Text hat ParentsPost noch nicht gelesen.");
     }
   });
 

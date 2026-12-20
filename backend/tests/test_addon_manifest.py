@@ -44,7 +44,7 @@ def test_config_yaml_carries_no_mqtt_options_and_declares_only_the_passphrase():
 
 def test_config_yaml_announces_the_integration_through_supervisor_discovery():
     text = (ADDON / "config.yaml").read_text(encoding="utf-8")
-    assert re.search(r"^discovery:\s*\[ranzenpost\]\s*$", text, re.MULTILINE), "config.yaml must declare discovery: [ranzenpost]"
+    assert re.search(r"^discovery:\s*\[parentspost\]\s*$", text, re.MULTILINE), "config.yaml must declare discovery: [parentspost]"
     assert re.search(r"^hassio_api:\s*true\s*$", text, re.MULTILINE), "the discovery call needs hassio_api: true"
 
 
@@ -61,7 +61,7 @@ def test_run_sh_exports_only_the_passphrase_from_the_options():
 
 def test_the_dockerfile_links_the_image_to_the_repository():
     text = (REPO_ROOT / "Dockerfile").read_text(encoding="utf-8")
-    assert 'LABEL org.opencontainers.image.source="https://github.com/githuber110/ranzenpost"' in text
+    assert 'LABEL org.opencontainers.image.source="https://github.com/chrischi78/parentspost"' in text
 
 
 def test_the_requirements_do_not_pull_an_mqtt_client():

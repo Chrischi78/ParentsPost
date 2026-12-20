@@ -18,7 +18,7 @@ export const LOGIN_REASON_KEYS = Object.freeze({
 });
 export const REQUEST_TIMEOUT_MS = 15000;
 export const UPLOAD_TIMEOUT_MS = 120000;
-export const APP_HEADER = "X-Ranzenpost-App";
+export const APP_HEADER = "X-ParentsPost-App";
 
 export function withAppHeader(options) {
   const opts = Object.assign({}, options || {});

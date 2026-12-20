@@ -1,0 +1,423 @@
+{
+  "config": {
+    "flow_title": "ParentsPost",
+    "create_entry": {
+      "default": "Öffne ParentsPost in der Seitenleiste und melde dich bei deiner Schule an. Geräte und Entitäten erscheinen von selbst."
+    },
+    "step": {
+      "hassio_confirm": {
+        "title": "ParentsPost-App verbinden",
+        "description": "Die App {addon} wurde gefunden. Home Assistant damit verbinden?"
+      },
+      "install_addon": {
+        "title": "ParentsPost-App installieren",
+        "description": "Die ParentsPost-App ist noch nicht installiert. Repository {repository} hinzufügen, dann die App installieren und starten? Neue App-Versionen werden dann automatisch installiert. Das lässt sich in den Optionen abschalten."
+      },
+      "addon_no_discovery": {
+        "title": "Die App hat sich noch nicht gemeldet",
+        "description": "Die App {addon} ist installiert, hat aber ihre Verbindungsdaten noch nicht gemeldet. Öffne die App, prüfe, dass sie läuft, und trage Host, Port und Token aus dem Block „Home Assistant“ in den Einstellungen ein.",
+        "data": {
+          "host": "Host",
+          "port": "Port",
+          "token": "Token"
+        },
+        "data_description": {
+          "host": "Hostname des App-Containers, steht in dessen Einstellungen.",
+          "port": "Port der Integrations-API, standardmäßig 8099.",
+          "token": "Zugangstoken aus den App-Einstellungen."
+        }
+      },
+      "manual": {
+        "title": "ParentsPost manuell verbinden",
+        "description": "Trage Host, Port und Token des laufenden ParentsPost-Containers ein. Das Token steht in den ParentsPost-Einstellungen.",
+        "data": {
+          "host": "Host",
+          "port": "Port",
+          "token": "Token"
+        },
+        "data_description": {
+          "host": "Hostname oder IP-Adresse des ParentsPost-Containers.",
+          "port": "Port der Integrations-API, standardmäßig 8099.",
+          "token": "Zugangstoken aus den ParentsPost-Einstellungen."
+        }
+      },
+      "reauth_confirm": {
+        "title": "ParentsPost-Token erneuern",
+        "description": "Das Token für {host} wurde abgelehnt. Trage das aktuelle Token aus den ParentsPost-Einstellungen ein.",
+        "data": {
+          "token": "Token"
+        }
+      },
+      "reconfigure": {
+        "title": "Verbindung ändern",
+        "description": "ParentsPost läuft gerade unter {host}. Gib den neuen Host, Port oder Token ein.",
+        "data": {
+          "host": "Host",
+          "port": "Port",
+          "token": "Token"
+        },
+        "data_description": {
+          "host": "Hostname oder IP-Adresse des ParentsPost-Containers.",
+          "port": "Port der Integrations-API, standardmäßig 8099.",
+          "token": "Zugangstoken aus den ParentsPost-Einstellungen."
+        }
+      }
+    },
+    "progress": {
+      "install_addon": "Die ParentsPost-App wird installiert. Das kann ein paar Minuten dauern.",
+      "start_addon": "Die ParentsPost-App startet.",
+      "wait_discovery": "Warte darauf, dass die App ihre Verbindungsdaten meldet."
+    },
+    "error": {
+      "cannot_connect": "Die App ist nicht erreichbar. Prüfe, ob sie läuft.",
+      "invalid_auth": "Das Token wurde abgelehnt. Kopiere es erneut aus den ParentsPost-Einstellungen.",
+      "unknown": "Die App hat unerwartet geantwortet."
+    },
+    "abort": {
+      "already_configured": "Diese ParentsPost-App ist bereits verbunden. Jeder App-Host kann einmal verbunden werden.",
+      "already_in_progress": "Eine ParentsPost-Einrichtung läuft bereits.",
+      "addon_install_failed": "Die ParentsPost-App konnte nicht installiert werden. Sieh im Supervisor-Protokoll nach.",
+      "addon_start_failed": "Die ParentsPost-App konnte nicht gestartet werden. Sieh im App-Protokoll nach.",
+      "not_parentspost_addon": "Diese Meldung gehört nicht zur ParentsPost-App.",
+      "reauth_successful": "Das Token wurde erneuert.",
+      "reconfigure_successful": "Die Verbindung ist geändert."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "ParentsPost-Optionen",
+        "description": "Wie oft die Integration die App abfragt und welche Profile Entitäten bekommen.",
+        "data": {
+          "scan_interval": "Abfrageintervall",
+          "children": "Profile",
+          "auto_update": "App automatisch aktualisieren"
+        },
+        "data_description": {
+          "scan_interval": "Sekunden zwischen zwei Anfragen an die App, mindestens 30.",
+          "children": "Leer lassen, um Entitäten für alle Profile anzulegen.",
+          "auto_update": "Home Assistant installiert neue Versionen der ParentsPost-App von selbst."
+        }
+      }
+    },
+    "error": {
+      "auto_update_failed": "Home Assistant konnte die automatischen App-Updates nicht ändern. Bitte versuche es noch einmal."
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "school_day_today": {
+        "name": "Schultag heute"
+      },
+      "timetable_changed_today": {
+        "name": "Stundenplan heute geändert"
+      }
+    },
+    "calendar": {
+      "lessons": {
+        "name": "Stunden"
+      },
+      "exams": {
+        "name": "Arbeiten"
+      },
+      "absences": {
+        "name": "Abwesenheiten"
+      },
+      "own_entries": {
+        "name": "Eigene Einträge"
+      },
+      "holidays": {
+        "name": "Ferien"
+      },
+      "school_events": {
+        "name": "Schultermine"
+      }
+    },
+    "event": {
+      "timetable_changed": {
+        "name": "Stundenplanänderung",
+        "state_attributes": {
+          "event_type": {
+            "state": {
+              "substitution": "Vertretung",
+              "cancellation": "Ausfall",
+              "room_change": "Raumwechsel",
+              "new_lesson": "Neue Stunde"
+            }
+          }
+        }
+      }
+    },
+    "sensor": {
+      "current_lesson": {
+        "name": "Aktuelle Stunde"
+      },
+      "next_lesson": {
+        "name": "Nächste Stunde"
+      },
+      "school_end_today": {
+        "name": "Schulschluss heute"
+      },
+      "next_school_day": {
+        "name": "Nächster Schultag"
+      },
+      "changes_today": {
+        "name": "Änderungen heute"
+      },
+      "next_exam": {
+        "name": "Nächste Arbeit"
+      },
+      "exams_upcoming": {
+        "name": "Anstehende Arbeiten"
+      },
+      "unread_letters": {
+        "name": "Ungelesene Elternbriefe"
+      },
+      "unread_posts": {
+        "name": "Ungelesene Pinnwandbeiträge"
+      },
+      "unread_mail": {
+        "name": "Ungelesene E-Mails"
+      },
+      "open_tasks": {
+        "name": "Offene Aufgaben"
+      },
+      "news": {
+        "name": "News"
+      },
+      "unread_forum_posts": {
+        "name": "Ungelesene Forenbeiträge"
+      },
+      "texts": {
+        "name": "Texte"
+      },
+      "open_todos": {
+        "name": "Offene To-dos"
+      },
+      "print_jobs": {
+        "name": "Druckaufträge"
+      },
+      "course_selections": {
+        "name": "Kurswahlen"
+      },
+      "video_rooms": {
+        "name": "Videoräume"
+      },
+      "polls": {
+        "name": "Umfragen"
+      },
+      "open_absences": {
+        "name": "Offene Abwesenheiten"
+      },
+      "next_absence": {
+        "name": "Nächste Abwesenheit"
+      },
+      "timetable_last_updated": {
+        "name": "Stundenplan zuletzt aktualisiert"
+      },
+      "next_holiday": {
+        "name": "Nächste Schulferien"
+      },
+      "next_free_day": {
+        "name": "Nächster freier Tag"
+      },
+      "next_conference": {
+        "name": "Nächster Elternsprechtag"
+      },
+      "connection": {
+        "name": "Verbindung",
+        "state": {
+          "ok": "Verbunden",
+          "error": "Fehler",
+          "unconfigured": "Nicht eingerichtet",
+          "unreachable": "Nicht erreichbar",
+          "auth_failed": "Anmeldung erforderlich"
+        }
+      }
+    }
+  },
+  "device_automation": {
+    "trigger_type": {
+      "timetable_changed": "Stundenplan geändert",
+      "lesson_cancelled": "Stunde fällt aus",
+      "substitution": "Vertretung",
+      "new_letter": "Neuer Elternbrief",
+      "new_noticeboard_post": "Neuer Pinnwandbeitrag",
+      "absence_status_changed": "Status einer Abwesenheit geändert",
+      "school_unreachable": "Schule nicht erreichbar",
+      "school_reachable": "Schule wieder erreichbar",
+      "login_needed": "Anmeldung erforderlich",
+      "school_new_letter": "Neuer Elternbrief",
+      "school_new_noticeboard_post": "Neuer Pinnwandbeitrag",
+      "school_new_task": "Neue Aufgabe",
+      "school_new_news": "Neue News",
+      "school_new_forum_post": "Neuer Forenbeitrag",
+      "school_new_text": "Neuer Text"
+    },
+    "condition_type": {
+      "is_school_day": "Ist ein Schultag",
+      "lesson_running": "Eine Stunde läuft"
+    }
+  },
+  "issues": {
+    "login_needed": {
+      "title": "Anmeldung für {school} erforderlich",
+      "description": "ParentsPost konnte sich bei {school} nicht mehr anmelden. Öffne ParentsPost in der Seitenleiste, gehe zu den Einstellungen, wähle diese Schule aus und melde dich erneut an."
+    },
+    "login_twofactor_setup": {
+      "title": "Zwei-Faktor für {school} erforderlich",
+      "description": "IServ verlangt jetzt Zwei-Faktor für diesen Zugang bei {school}. Öffne ParentsPost in der Seitenleiste und schließe die Einrichtung ab."
+    },
+    "login_unknown_account": {
+      "title": "Account bei {school} unbekannt",
+      "description": "IServ bei {school} kennt den gespeicherten Accountnamen nicht mehr. Öffne ParentsPost in der Seitenleiste und verbinde die Schule neu."
+    },
+    "login_default_password": {
+      "title": "Standardpasswort bei {school} gesperrt",
+      "description": "IServ bei {school} lässt das Standardpasswort nicht aus dem Internet zu. Ändere das Passwort im Schulnetz oder im Browser und verbinde danach ParentsPost neu."
+    },
+    "login_locked": {
+      "title": "Zugang bei {school} gesperrt",
+      "description": "IServ bei {school} hat den Zugang vorübergehend gesperrt. Nicht erneut anmelden, das verlängert die Sperre. Etwas warten oder die Schule fragen, danach ParentsPost öffnen."
+    },
+    "login_code_refused": {
+      "title": "Code bei {school} abgelehnt",
+      "description": "IServ bei {school} lehnt den Bestätigungscode der App immer wieder ab. Der Zugang der App muss neu eingerichtet werden. Öffne ParentsPost in der Seitenleiste und richte die Schule ganz neu ein."
+    },
+    "addon_too_old": {
+      "title": "ParentsPost-App aktualisieren",
+      "fix_flow": {
+        "step": {
+          "confirm": {
+            "title": "ParentsPost-App aktualisieren",
+            "description": "Die ParentsPost-App läuft in Version {addon_version}, diese Integration ({integration_version}) braucht mindestens {required_version}. Bestätige, dann aktualisiert Home Assistant die App jetzt. Das dauert ein bis zwei Minuten. Von Hand: Einstellungen → Apps → App-Store, im Menü „Nach Updates suchen“, dann ParentsPost → „Aktualisieren“."
+          }
+        },
+        "progress": {
+          "update_app": "Home Assistant aktualisiert die ParentsPost-App. Das kann ein paar Minuten dauern."
+        },
+        "abort": {
+          "no_supervisor": "Dieses Home Assistant hat keinen App-Store. Aktualisiere die ParentsPost-App dort, wo sie läuft, zum Beispiel mit einem neuen Container-Image.",
+          "no_addon": "Die ParentsPost-App dieser Verbindung wurde nicht gefunden. Aktualisiere sie von Hand: Einstellungen → Apps → ParentsPost → „Aktualisieren“.",
+          "no_newer_version": "Der App-Store bietet noch keine neuere ParentsPost-App an. Versuche es in ein paar Minuten noch einmal. Eine von Hand kopierte App bekommt keine Updates aus dem Store.",
+          "update_failed": "Das App-Update hat nicht geklappt. Den Grund zeigt Einstellungen → System → Protokolle → Supervisor. Von Hand: Einstellungen → Apps → ParentsPost → „Aktualisieren“."
+        }
+      }
+    },
+    "app_update_needed": {
+      "title": "ParentsPost-App aktualisieren",
+      "fix_flow": {
+        "step": {
+          "confirm": {
+            "title": "ParentsPost-App aktualisieren",
+            "description": "Die ParentsPost-App läuft in Version {addon_version}, die Integration ist schon bei {integration_version}. Neue Funktionen gehen erst, wenn beide dieselbe Version haben. Bestätige, dann aktualisiert Home Assistant die App jetzt. Das dauert ein bis zwei Minuten. Von Hand: Einstellungen → Apps → App-Store, im Menü „Nach Updates suchen“, dann ParentsPost → „Aktualisieren“."
+          }
+        },
+        "progress": {
+          "update_app": "Home Assistant aktualisiert die ParentsPost-App. Das kann ein paar Minuten dauern."
+        },
+        "abort": {
+          "no_supervisor": "Dieses Home Assistant hat keinen App-Store. Aktualisiere die ParentsPost-App dort, wo sie läuft, zum Beispiel mit einem neuen Container-Image.",
+          "no_addon": "Die ParentsPost-App dieser Verbindung wurde nicht gefunden. Aktualisiere sie von Hand: Einstellungen → Apps → ParentsPost → „Aktualisieren“.",
+          "no_newer_version": "Der App-Store bietet noch keine neuere ParentsPost-App an. Versuche es in ein paar Minuten noch einmal. Eine von Hand kopierte App bekommt keine Updates aus dem Store.",
+          "update_failed": "Das App-Update hat nicht geklappt. Den Grund zeigt Einstellungen → System → Protokolle → Supervisor. Von Hand: Einstellungen → Apps → ParentsPost → „Aktualisieren“."
+        }
+      }
+    },
+    "integration_too_old": {
+      "title": "ParentsPost-Integration aktualisieren",
+      "fix_flow": {
+        "step": {
+          "confirm": {
+            "title": "ParentsPost-Integration aktualisieren",
+            "description": "Die ParentsPost-App läuft in Version {addon_version}, diese Integration ist noch bei {integration_version}. Bestätige, dann installiert HACS das Update jetzt. Danach fragt Home Assistant nach einem Neustart. Bis dahin können Daten fehlen."
+          }
+        },
+        "progress": {
+          "install_integration": "HACS installiert das Update der ParentsPost-Integration."
+        },
+        "abort": {
+          "no_hacs": "HACS oder sein ParentsPost-Update wurde nicht gefunden. Aktualisiere von Hand: Öffne HACS, öffne ParentsPost und installiere das Update. Starte danach Home Assistant neu: Einstellungen → Menü oben rechts → „Home Assistant neu starten“.",
+          "no_newer_version": "HACS bietet noch keine neuere ParentsPost-Integration an. Versuche es später noch einmal oder öffne HACS, öffne ParentsPost und sieh dort nach dem Update.",
+          "update_failed": "HACS konnte das Update nicht installieren. Versuche es von Hand: Öffne HACS, öffne ParentsPost und installiere das Update. Starte danach Home Assistant neu."
+        }
+      }
+    },
+    "restart_required": {
+      "title": "Home Assistant neu starten, um das ParentsPost-Update abzuschließen",
+      "fix_flow": {
+        "step": {
+          "confirm": {
+            "title": "Home Assistant neu starten",
+            "description": "Die ParentsPost-Integration {installed_version} ist installiert, Home Assistant nutzt aber noch {loaded_version}. Bestätige diesen Schritt, um Home Assistant jetzt neu zu starten. Später geht es auch über Einstellungen → Menü oben rechts → „Home Assistant neu starten“."
+          }
+        }
+      }
+    },
+    "no_school_yet": {
+      "title": "Noch keine Schule angemeldet",
+      "description": "Öffne ParentsPost in der Seitenleiste und melde dich bei deiner Schule an. Geräte und Entitäten erscheinen von selbst."
+    }
+  },
+  "exceptions": {
+    "calendar_unavailable": {
+      "message": "Der Kalender ließ sich nicht aus der ParentsPost-App lesen. Bitte später erneut versuchen."
+    },
+    "app_unreachable": {
+      "message": "Die ParentsPost-App hat nicht geantwortet: {error}"
+    },
+    "app_token_rejected": {
+      "message": "Die ParentsPost-App hat das Zugangstoken abgelehnt."
+    },
+    "wrong_device_condition": {
+      "message": "{type} ist keine Bedingung dieses Geräts."
+    },
+    "wrong_device_trigger": {
+      "message": "{type} ist kein Auslöser dieses Geräts."
+    },
+    "letter_id_invalid": {
+      "message": "Die Brief-ID {id} ist ungültig, sie muss wie letter_id:recipient_id aussehen."
+    },
+    "school_not_found": {
+      "message": "Kein geladener ParentsPost-Eintrag kennt die Schule {school}."
+    }
+  },
+  "services": {
+    "get_letter": {
+      "name": "Elternbrief lesen",
+      "description": "Holt den vollständigen Text eines Elternbriefs aus IServ, z. B. nach dem Ereignis für einen neuen Brief. Beim Öffnen gilt der Brief in IServ als gelesen.",
+      "fields": {
+        "school_id": {
+          "name": "Schule",
+          "description": "Schul-ID aus dem Ereignis (school_id)."
+        },
+        "id": {
+          "name": "Brief",
+          "description": "Brief-ID aus dem Ereignis (id), letter_id:recipient_id."
+        },
+        "entry_id": {
+          "name": "ParentsPost-Eintrag",
+          "description": "Nur nötig bei mehreren ParentsPost-Einträgen."
+        }
+      }
+    },
+    "confirm_letter": {
+      "name": "Lesebestätigung senden",
+      "description": "Sendet die Lesebestätigung eines Elternbriefs an die Schule. Briefe, die eine Auswahl oder eine Textantwort verlangen, lassen sich so nicht bestätigen.",
+      "fields": {
+        "school_id": {
+          "name": "Schule",
+          "description": "Schul-ID aus dem Ereignis (school_id)."
+        },
+        "id": {
+          "name": "Brief",
+          "description": "Brief-ID aus dem Ereignis (id), letter_id:recipient_id."
+        },
+        "entry_id": {
+          "name": "ParentsPost-Eintrag",
+          "description": "Nur nötig bei mehreren ParentsPost-Einträgen."
+        }
+      }
+    }
+  }
+}

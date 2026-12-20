@@ -4,7 +4,7 @@ import { evalWith, loadApp } from "./loadApp.js";
 const TOKEN = "abcdefghijklmnopqrstuvwxyz0123456789ABCDEFG";
 const NEW_TOKEN = "ZYXWVUTSRQPONMLKJIHGFEDCBA9876543210zyxwvut";
 const INSTALL_URL =
-  "https://my.home-assistant.io/redirect/hacs_repository/?owner=githuber110&repository=ranzenpost&category=integration";
+  "https://my.home-assistant.io/redirect/hacs_repository/?owner=chrischi78&repository=parentspost&category=integration";
 
 function status(overrides = {}) {
   return { connected: true, last_request: "2026-09-02T08:10:00+02:00", token: TOKEN, port: 8099, ...overrides };

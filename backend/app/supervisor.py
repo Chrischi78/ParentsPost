@@ -30,11 +30,11 @@ RESTART_FAILED_KEY = "api.calendar.error.restartFailed"
 RESTART_PATH = "/addons/self/restart"
 INGRESS_PANEL_PREFIX = "/hassio/ingress/"
 DISCOVERY_PATH = "/discovery"
-DISCOVERY_SERVICE = "ranzenpost"
+DISCOVERY_SERVICE = "parentspost"
 DISCOVERY_PORT = 8099
 DISCOVERY_RETRY_SECONDS = 60
 DISCOVERY_MAX_ATTEMPTS = 5
-DISCOVERY_FALLBACK_HOST = "local-ranzenpost"
+DISCOVERY_FALLBACK_HOST = "local-parentspost"
 RESTART_PENDING_KEY = "calendar_restart_pending"
 RESTART_DELAY_SECONDS = 0.5
 

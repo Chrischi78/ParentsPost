@@ -1,8 +1,8 @@
 blank_issues_enabled: true
 contact_links:
   - name: Question or idea
-    url: https://github.com/githuber110/ranzenpost/discussions
+    url: https://github.com/chrischi78/parentspost/discussions
     about: Ask about setup, share an idea or show your dashboard in the discussions.
   - name: Security problem
-    url: https://github.com/githuber110/ranzenpost/security/advisories/new
+    url: https://github.com/chrischi78/parentspost/security/advisories/new
     about: Please report vulnerabilities privately, not as an issue.

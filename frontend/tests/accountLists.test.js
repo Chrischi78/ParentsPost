@@ -197,7 +197,7 @@ describe("marking forums read when the outcome is open", () => {
   });
 });
 
-describe("a list Ranzenpost cannot read yet", () => {
+describe("a list ParentsPost cannot read yet", () => {
   test("shows a calm note with the problem report hint, not an error, and leaves the overview block out", () => {
     const { window } = loadApp();
     seed(window);

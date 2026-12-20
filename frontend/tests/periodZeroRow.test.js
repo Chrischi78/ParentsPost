@@ -68,7 +68,7 @@ describe("period rules keep period 0", () => {
   test("regularPeriods lists period 0 and still skips added lessons", () => {
     const context = { window: {} };
     vm.runInNewContext(periodsSource, context);
-    const P = context.window.RanzenpostPeriods;
+    const P = context.window.ParentsPostPeriods;
     const found = P.regularPeriods([
       { date: "2026-10-16", period: 0 },
       { date: "2026-10-16", period: 1 },

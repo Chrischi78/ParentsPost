@@ -3,6 +3,15 @@
 Version scheme: `YYMM.N.P`, following Home Assistant. YYMM is year and month, N counts feature releases, P counts
 fixes. Test builds carry a `b` suffix, for example `2609.2.1b0`, and sort below the release.
 
+## 2612.2.0
+
+### New
+
+- ParentsPost is a fork of Ranzenpost by githuber110 (MIT licence), renamed to ParentsPost.
+- Two actions for automations: `parentspost.get_letter` returns the full text of a parent letter, its attachments and
+  whether it asks for a read confirmation. `parentspost.confirm_letter` sends the read confirmation. Both take the
+  `school_id` and the `id` of the "new letter" event. Opening a letter this way marks it read in IServ.
+
 ## 2612.1.0
 
 ### New
@@ -50,7 +59,7 @@ fixes. Test builds carry a `b` suffix, for example `2609.2.1b0`, and sort below 
 ### New
 
 - Some schools keep two timetables in IServ, the new one and the outdated one, and enter substitutions in only one of them.
-  The settings let you choose for each such school which one Ranzenpost reads. Once you choose the outdated one, Ranzenpost
+  The settings let you choose for each such school which one ParentsPost reads. Once you choose the outdated one, ParentsPost
   stays with it until you change it. The choice shows how many changes each timetable holds this week, and the timetable
   offers to switch when only the other one has changes. If the chosen outdated timetable is gone or cannot be read, the app
   shows the new one and says so. If the school cannot be reached, the last state stays as before.
@@ -142,7 +151,7 @@ fixes. Test builds carry a `b` suffix, for example `2609.2.1b0`, and sort below 
   Home Assistant have a new attribute `moved`.
 - The Today block of the app overview can switch to the next school day, after the last lesson or from a set time.
 - The connection to the app can be changed in Home Assistant without deleting anything. Open the three dots of the
-  Ranzenpost entry and pick Reconfigure.
+  ParentsPost entry and pick Reconfigure.
 - Home Assistant can restart a hung app on its own. Turn on Watchdog on the app page.
 - The dashboard card follows the language, the date and time format and the number format set in Home Assistant.
 
@@ -197,7 +206,7 @@ fixes. Test builds carry a `b` suffix, for example `2609.2.1b0`, and sort below 
 
 ### Changed
 
-- Ranzenpost is in the HACS default store. Search for Ranzenpost in HACS to install it.
+- ParentsPost is in the HACS default store. Search for ParentsPost in HACS to install it.
 - New cards start with the blocks Today and Next school day.
 - The family view of the card shows the next school day instead of the next calendar day.
 - The problem report shows the visible text of each explored page with names masked, and skips the mail rules when
@@ -219,17 +228,17 @@ fixes. Test builds carry a `b` suffix, for example `2609.2.1b0`, and sort below 
 - Tasks from IServ in their own view: open and past tasks with text, files, feedback and model solutions, read when
   you open a task. Hand in files or text, remove a handed-in file and mark a task done, each after a confirmation.
 - News from IServ with full text, files and images. Archive and package news come through the filter, with search.
-- IServ email inside Ranzenpost: folders, search, reading, replying, forwarding, drafts, attachments, read receipts,
+- IServ email inside ParentsPost: folders, search, reading, replying, forwarding, drafts, attachments, read receipts,
   tags, sender addresses, recipient and group search, and an event from a mail. Out-of-office note, forwarding,
   filter rules and signatures are edited in the app through IServ's own settings forms.
 - Parent-teacher conferences inside the app: teachers, rooms, free slots and your bookings. Book, change and cancel a
   slot after a confirmation. Push messages when booking opens, when a booking is cancelled, three days before and
   shortly before.
-- Letters that ask for a choice are answered in Ranzenpost, and a sent answer can be changed.
+- Letters that ask for a choice are answered in ParentsPost, and a sent answer can be changed.
 - Schools that still use IServ's older absence page can report absences with attachments, read the change log,
   export the list and withdraw entries in the app.
 - When a school requires two-factor sign-in and the account has none yet, the setup sets it up with you: QR code,
-  key and code. Old Ranzenpost entries left in IServ can be removed from the setup.
+  key and code. Old ParentsPost entries left in IServ can be removed from the setup.
 - School events include every calendar the account sees in IServ, plugin calendars such as an exam plan and the
   account's personal calendar included.
 - Task and news blocks on the overview and the card. Home Assistant sensors and triggers for new tasks and news.
@@ -248,10 +257,10 @@ fixes. Test builds carry a `b` suffix, for example `2609.2.1b0`, and sort below 
 
 ### Changed
 
-- Ranzenpost no longer sends you to IServ. Everything that opened IServ before now happens in the app.
+- ParentsPost no longer sends you to IServ. Everything that opened IServ before now happens in the app.
 - Pages the school refuses or does not have are asked for again once a day, after sign-in or when you check the
   modules again. Each page is read once per refresh.
-- Disconnecting keeps the school until its Ranzenpost entry in IServ is removed. You can try again or disconnect
+- Disconnecting keeps the school until its ParentsPost entry in IServ is removed. You can try again or disconnect
   anyway.
 - The problem report records the structure of more IServ pages: calendar sources, task and news pages, mail settings,
   forms and the lesson slot numbers. It explores forums, course selection, polls, files, to-do, texts, whiteboards,
@@ -293,7 +302,7 @@ fixes. Test builds carry a `b` suffix, for example `2609.2.1b0`, and sort below 
 - The card shows the school's blocks without a linked profile. Cards still set to the today, week or family view show
   the school's letters, noticeboard and holidays instead of "no profiles". The holidays block stays for a school
   without a timetable, as in the app.
-- Unread IServ e-mails show on the overview with a link to IServ, and as a sensor on the school device. Ranzenpost
+- Unread IServ e-mails show on the overview with a link to IServ, and as a sensor on the school device. ParentsPost
   only reads the count and never opens a mail.
 - Calendar subscriptions work without a linked profile, as a school feed with holidays and school events.
   Subscriptions for a profile can add the school events.
@@ -344,7 +353,7 @@ fixes. Test builds carry a `b` suffix, for example `2609.2.1b0`, and sort below 
   that is installed but not loaded yet offers a restart of Home Assistant.
 - The app shows under Settings and on the help page which side still needs its update. The problem report names the
   integration version.
-- Settings offer an "Open in IServ" link for Klassengeld, which Ranzenpost recognises but does not support. It no longer
+- Settings offer an "Open in IServ" link for Klassengeld, which ParentsPost recognises but does not support. It no longer
   appears in the request to report unknown modules.
 
 ### Changed
@@ -356,7 +365,7 @@ fixes. Test builds carry a `b` suffix, for example `2609.2.1b0`, and sort below 
 
 ### Fixed
 
-- When a school does not release the timetable to your account, Ranzenpost says so calmly instead of showing an error,
+- When a school does not release the timetable to your account, ParentsPost says so calmly instead of showing an error,
   and the log no longer fills with warnings.
 
 ## 2609.4.0
@@ -404,7 +413,7 @@ fixes. Test builds carry a `b` suffix, for example `2609.2.1b0`, and sort below 
 - Absences show an error instead of no children when the school app does not answer. One bad date no longer breaks the
   list.
 - The diagnostics download no longer carries child names in its keys.
-- Removing one Ranzenpost entry keeps the dashboard card for the others.
+- Removing one ParentsPost entry keeps the dashboard card for the others.
 - Notices name the given name of a child written "Surname, Given name".
 - A refused password change shows the school's message.
 - Switching weeks or children quickly no longer shows an older timetable.
@@ -475,10 +484,10 @@ fixes. Test builds carry a `b` suffix, for example `2609.2.1b0`, and sort below 
 
 ### Fixed
 
-- `sensor.ranzenpost_<child>_next_school_day` now includes today while its first lesson has not started yet, so a
+- `sensor.parentspost_<child>_next_school_day` now includes today while its first lesson has not started yet, so a
   time trigger with an offset on that sensor fires again instead of skipping straight to the day after.
 - The timetable no longer stays empty at schools that keep their plan in the older IServ timetable module. When the
-  Schul-App timetable lists no lessons, Ranzenpost reads the older module and remembers that for the school.
+  Schul-App timetable lists no lessons, ParentsPost reads the older module and remembers that for the school.
 - The problem report now reads the older timetable module the way the app does. Chat room ids no longer show in the
   report or the log.
 - HACS shows the integration with its icon and recognises the licence.
@@ -487,16 +496,16 @@ fixes. Test builds carry a `b` suffix, for example `2609.2.1b0`, and sort below 
 
 ## 2609.02.00
 
-Ranzenpost now reaches into Home Assistant, handles several schools and knows your school's lesson times.
+ParentsPost now reaches into Home Assistant, handles several schools and knows your school's lesson times.
 
 ### Highlights
 
 - **Home Assistant integration and dashboard card.** Install the integration through HACS. It finds the add-on or
   offers to install it. You get one device per school and one per child, with calendars for lessons, exams, absences
   and holidays, sensors, and a timetable change event. Automations get device triggers and conditions such as
-  "lesson cancelled", "new letter" or "is a school day". The card `custom:ranzenpost-card` is built from the app's
+  "lesson cancelled", "new letter" or "is a school day". The card `custom:parentspost-card` is built from the app's
   blocks, such as today, next lesson, week, letters and holidays, in a visual editor, and it registers itself.
-  ![The app next to the dashboard card](https://raw.githubusercontent.com/githuber110/ranzenpost/v2609.02.00/docs/screenshots/hero.png)
+  ![The app next to the dashboard card](https://raw.githubusercontent.com/chrischi78/parentspost/v2609.02.00/docs/screenshots/hero.png)
 - **Several schools in one app.** Add further schools or IServ accounts, each with its own login, children and
   settings. Letters, posts and chats merge into one feed with a school chip on every row. Children are sorted by name
   across schools. A school whose login fails is flagged on its own while the others keep working.
@@ -510,7 +519,7 @@ Ranzenpost now reaches into Home Assistant, handles several schools and knows yo
   Assistant.
 - **Tablets and laptops.** A navigation rail replaces the tab bar. Letters, posts, absences, chats and settings open
   beside their list, and the timetable shows every child side by side.
-  ![The timetable at desktop width](https://raw.githubusercontent.com/githuber110/ranzenpost/v2609.02.00/docs/screenshots/desktop-timetable.png)
+  ![The timetable at desktop width](https://raw.githubusercontent.com/chrischi78/parentspost/v2609.02.00/docs/screenshots/desktop-timetable.png)
 
 ### Also new
 
@@ -520,7 +529,7 @@ Ranzenpost now reaches into Home Assistant, handles several schools and knows yo
 - A read confirmation with a message field lets you write to the school. You see the message before anything is sent.
 - A help page with a troubleshooting report for a GitHub issue: versions, module states and the log, with names,
   addresses and secrets removed. The app sends nothing on its own.
-- The settings list the IServ modules your account offers. Modules Ranzenpost does not know yet lead to a prefilled
+- The settings list the IServ modules your account offers. Modules ParentsPost does not know yet lead to a prefilled
   GitHub issue. The older timetable module shows as present but not supported yet.
 
 ### Changed
@@ -530,22 +539,22 @@ Ranzenpost now reaches into Home Assistant, handles several schools and knows yo
 - A new overview starts with six blocks. An overview you already arranged stays as it is.
 - Only the modules your account offers appear, in the app and in Home Assistant.
 - Calendar events carry the subject's colour, code and name. Cancelled lessons are struck through.
-- When IServ sends only a subject's long name, Ranzenpost derives a short code you can edit.
+- When IServ sends only a subject's long name, ParentsPost derives a short code you can edit.
 - Times follow your language's format everywhere, lesson times included.
 - Outage and recovery pushes have their own switch.
-- Ranzenpost asks the school only about children the account lists, and sends absences only for entries the school
+- ParentsPost asks the school only about children the account lists, and sends absences only for entries the school
   offers.
 - The log names every error of a check with its cause and every push with its reason. It holds no content and no
   names.
 
 ### Sign-in and outages
 
-Ranzenpost signs in less often when something is wrong, so the school is less likely to lock the account.
+ParentsPost signs in less often when something is wrong, so the school is less likely to lock the account.
 
 - Each case has its own message instead of "wrong password" or "unreachable": a locked account, an outage or
   maintenance, a request to slow down, two-factor made mandatory later, an unknown account, a blocked default
   password, a sign-in without a session, and a refused two-factor code.
-- After a refused password or a lock, Ranzenpost waits 30 minutes, then longer up to 12 hours. A new password is tried
+- After a refused password or a lock, ParentsPost waits 30 minutes, then longer up to 12 hours. A new password is tried
   at once. The wait starts over after a day without a new lock.
 - A refused two-factor code leads to a new setup instead of a password prompt. If it keeps failing, you get one push
   and one Home Assistant repair, and nothing more after that.

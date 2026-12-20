@@ -2,7 +2,7 @@ import { readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
-const FIXTURES = join(dirname(fileURLToPath(import.meta.url)), "..", "components", "ranzenpost", "fixtures");
+const FIXTURES = join(dirname(fileURLToPath(import.meta.url)), "..", "components", "parentspost", "fixtures");
 export const FROZEN_NOW = "2026-09-02T07:15:00Z";
 export const ENTRY_ID = "0123456789abcdef0123456789abcdef";
 export const SCHOOL = "a1b2c3d4";
@@ -131,7 +131,7 @@ function lessonState(lesson) {
 }
 
 function childStates(child, state) {
-  const prefix = `ranzenpost_${child.entitySlug}`;
+  const prefix = `parentspost_${child.entitySlug}`;
   const stamp = state.timetable_last_updated;
   return {
     [`sensor.${prefix}_current_lesson`]: { state: lessonState(state.now_lesson), attributes: state.now_lesson || {} },
@@ -178,10 +178,10 @@ function childStates(child, state) {
 }
 
 function schoolPrefix(school, many) {
-  return many && school.slug ? `ranzenpost_school_${school.slug}` : "ranzenpost_school";
+  return many && school.slug ? `parentspost_school_${school.slug}` : "parentspost_school";
 }
 
-export const INGRESS_PATH = "/hassio/ingress/ranzenpost";
+export const INGRESS_PATH = "/hassio/ingress/parentspost";
 
 export const OPEN_TASKS = [
   { title: "Read chapter three and summarise it in a long sentence that has to wrap", sender: "", date: "2026-09-04", child: "" },
@@ -246,9 +246,9 @@ function registryEntries(children, schools, without = [], ownEntries = false, sc
       for (const key of keys) {
         if (without.includes(key) || (child.id.includes(":own:") && OWN_PROFILE_MISSING.includes(key))) continue;
         entries.push({
-          entity_id: `${platform}.ranzenpost_${child.entitySlug}_${key}`,
-          unique_id: `ranzenpost_${ENTRY_ID}_${child.id}_${key}`,
-          platform: "ranzenpost",
+          entity_id: `${platform}.parentspost_${child.entitySlug}_${key}`,
+          unique_id: `parentspost_${ENTRY_ID}_${child.id}_${key}`,
+          platform: "parentspost",
           device_id: child.deviceId,
           translation_key: key,
         });
@@ -262,8 +262,8 @@ function registryEntries(children, schools, without = [], ownEntries = false, sc
       for (const key of keys) {
         entries.push({
           entity_id: `${platform}.${schoolPrefix(school, many)}_${key}`,
-          unique_id: `ranzenpost_${ENTRY_ID}_school_${school.id}_${key}`,
-          platform: "ranzenpost",
+          unique_id: `parentspost_${ENTRY_ID}_school_${school.id}_${key}`,
+          platform: "parentspost",
           device_id: school.deviceId,
           translation_key: key,
         });
@@ -286,27 +286,27 @@ function devices(children, schools) {
   return [
     ...children.map((child) => ({
       id: child.deviceId,
-      name: shared(child) ? `Ranzenpost ${child.name} (${byId.get(child.school).name})` : `Ranzenpost ${child.name}`,
+      name: shared(child) ? `ParentsPost ${child.name} (${byId.get(child.school).name})` : `ParentsPost ${child.name}`,
       name_by_user: null,
       via_device_id: byId.get(child.school).deviceId,
-      identifiers: [["ranzenpost", `child:${ENTRY_ID}:${child.id}`]],
+      identifiers: [["parentspost", `child:${ENTRY_ID}:${child.id}`]],
     })),
     ...schools.map((school) => ({
       id: school.deviceId,
-      name: `Ranzenpost ${school.name}`,
+      name: `ParentsPost ${school.name}`,
       name_by_user: null,
-      identifiers: [["ranzenpost", `school:${ENTRY_ID}:${school.id}`]],
+      identifiers: [["parentspost", `school:${ENTRY_ID}:${school.id}`]],
     })),
   ];
 }
 
 export function ownEntriesKey(child) {
-  return `calendar.ranzenpost_${child.entitySlug}_own_entries`;
+  return `calendar.parentspost_${child.entitySlug}_own_entries`;
 }
 
 function ownEntriesOf(overrides, children, message) {
   const child = children.find((item) => item.deviceId === message.device_id);
-  if (!child) throw Object.assign(new Error("no Ranzenpost child with this device"), { code: "not_found" });
+  if (!child) throw Object.assign(new Error("no ParentsPost child with this device"), { code: "not_found" });
   if (!/^\d{4}-\d{2}-\d{2}$/.test(message.start) || !/^\d{4}-\d{2}-\d{2}$/.test(message.end) || message.end < message.start) {
     throw Object.assign(new Error("bad range"), { code: "bad_range" });
   }
@@ -319,7 +319,7 @@ function ownEntriesOf(overrides, children, message) {
 }
 
 export function ownEntriesCalls(hass) {
-  return hass.calls.ws.filter((call) => call.type === "ranzenpost/own_entries");
+  return hass.calls.ws.filter((call) => call.type === "parentspost/own_entries");
 }
 
 function childrenFor(overrides) {
@@ -358,7 +358,7 @@ export function makeHass(overrides = {}) {
       calls.ws.push(message);
       if (message.type === "config/entity_registry/list") return registryEntries(children, schools, overrides.withoutKeys || [], !!overrides.ownEntries, !!overrides.schoolEvents, !!overrides.schoolLists);
       if (message.type === "config/device_registry/list") return devices(children, schools);
-      if (message.type === "ranzenpost/own_entries") return ownEntriesOf(overrides, children, message);
+      if (message.type === "parentspost/own_entries") return ownEntriesOf(overrides, children, message);
       throw new Error(`unexpected websocket call ${message.type}`);
     },
     async callApi(method, path) {
@@ -368,7 +368,7 @@ export function makeHass(overrides = {}) {
       const entityId = match[1];
       const start = new Date(decodeURIComponent(match[2])).getTime();
       const end = new Date(decodeURIComponent(match[3])).getTime();
-      const parts = /^calendar\.ranzenpost_([a-z0-9_]+)_(lessons|exams|absences|holidays|own_entries|school_events)$/.exec(entityId);
+      const parts = /^calendar\.parentspost_([a-z0-9_]+)_(lessons|exams|absences|holidays|own_entries|school_events)$/.exec(entityId);
       if (!parts) throw new Error(`unknown calendar ${entityId}`);
       const child = children.find((item) => item.entitySlug === parts[1]);
       const events = eventsOfWithOverrides(overrides, entityId, parts[2], child ? child.id : "");

@@ -1,4 +1,4 @@
-const RanzenpostColour = (() => {
+const ParentsPostColour = (() => {
   const PALETTE = [
     ["white", "#ffffff", "#ffffff", "#8a9793", "#e3e8e6", "#6f7c79"],
     ["yellow", "#ffe100", "#ffe100", "#8a7a00", "#e6cf00", "#6e6300"],

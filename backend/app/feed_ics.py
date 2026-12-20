@@ -1,6 +1,6 @@
 import re
 
-PRODID = "-//Ranzenpost//IServ Calendar//EN"
+PRODID = "-//ParentsPost//IServ Calendar//EN"
 TIMEZONE_ID = "Europe/Berlin"
 MAX_LINE_OCTETS = 75
 REFRESH_INTERVAL = "PT15M"

@@ -2,11 +2,11 @@ import { vi } from "vitest";
 
 import { FROZEN_NOW } from "./fakeHass.js";
 
-const CARD_FILE = "../../custom_components/ranzenpost/frontend/ranzenpost-card.js";
+const CARD_FILE = "../../custom_components/parentspost/frontend/parentspost-card.js";
 
 export async function loadCard() {
   await import(CARD_FILE);
-  const CardClass = customElements.get("ranzenpost-card");
+  const CardClass = customElements.get("parentspost-card");
   if (!CardClass) throw new Error("the card did not register itself");
   CardClass.resetCaches();
   return CardClass;
@@ -19,7 +19,7 @@ export function freezeClock(iso = FROZEN_NOW) {
 export async function mountCard(config, hass, dir = "ltr") {
   document.body.innerHTML = "";
   document.documentElement.dir = dir;
-  const card = document.createElement("ranzenpost-card");
+  const card = document.createElement("parentspost-card");
   card.setConfig(config);
   document.body.appendChild(card);
   card.hass = hass;

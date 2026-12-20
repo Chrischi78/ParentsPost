@@ -92,7 +92,7 @@ describe("the page loads its scripts in a fixed order", () => {
         [...readShipped(name).matchAll(/^export function (\w+Globals)\(/gm)].map((match) => ({ name, factory: match[1] }))
       );
     expect(offered.map((entry) => entry.name)).toEqual(expect.arrayContaining(["lib/shell.js", "lib/store.js", "lib/selection.js"]));
-    const installed = [...bridge.matchAll(/^window\.(Ranzenpost\w+) = (\w+Globals)\(\);$/gm)].map((match) => [match[1], match[2]]);
+    const installed = [...bridge.matchAll(/^window\.(ParentsPost\w+) = (\w+Globals)\(\);$/gm)].map((match) => [match[1], match[2]]);
     expect(installed.map(([, factory]) => factory).sort()).toEqual(offered.map((entry) => entry.factory).sort());
     for (const { name, factory } of offered) {
       expect(bridge, factory).toContain(`import { ${factory} } from "./${name.slice("lib/".length)}";`);

@@ -26,7 +26,7 @@ describe("every request of the app names itself to the server", () => {
     await api.requestJson("api/marks/m1", { method: "DELETE" }, "x");
     await api.postJsonSafe("api/notify-test", {}, "x");
     await api.getFile("api/files/file");
-    expect(seen.map((entry) => entry.options.headers["X-Ranzenpost-App"])).toEqual(["1", "1", "1", "1", "1", "1"]);
+    expect(seen.map((entry) => entry.options.headers["X-ParentsPost-App"])).toEqual(["1", "1", "1", "1", "1", "1"]);
     expect(seen[1].options.headers["Content-Type"]).toBe("application/json");
   });
 
@@ -41,6 +41,6 @@ describe("every request of the app names itself to the server", () => {
     await new Promise((resolve) => setTimeout(resolve, 0));
     const wizard = seen.filter((entry) => entry.url.includes("api/wizard"));
     expect(wizard.length).toBeGreaterThan(0);
-    for (const entry of wizard) expect(entry.options.headers["X-Ranzenpost-App"]).toBe("1");
+    for (const entry of wizard) expect(entry.options.headers["X-ParentsPost-App"]).toBe("1");
   });
 });

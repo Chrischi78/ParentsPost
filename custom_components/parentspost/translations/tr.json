@@ -1,0 +1,423 @@
+{
+  "config": {
+    "flow_title": "ParentsPost",
+    "create_entry": {
+      "default": "Kenar çubuğundan ParentsPost'u açın ve okulunuza giriş yapın. Cihazlar ve varlıklar kendiliğinden görünür."
+    },
+    "step": {
+      "hassio_confirm": {
+        "title": "ParentsPost uygulamasını bağla",
+        "description": "{addon} uygulaması bulundu. Home Assistant buna bağlansın mı?"
+      },
+      "install_addon": {
+        "title": "ParentsPost uygulamasını kur",
+        "description": "ParentsPost uygulaması henüz kurulu değil. {repository} deposu eklensin, ardından uygulama kurulup başlatılsın mı? Yeni uygulama sürümleri sonra otomatik olarak kurulur. Bunu seçeneklerden kapatabilirsiniz."
+      },
+      "addon_no_discovery": {
+        "title": "Uygulama kendini bildirmedi",
+        "description": "{addon} uygulaması kurulu ancak bağlantı bilgilerini henüz bildirmedi. Uygulamayı açın, çalıştığını kontrol edin ve ayarlarındaki Home Assistant bölümünden ana bilgisayar, port ve belirteci girin.",
+        "data": {
+          "host": "Ana bilgisayar",
+          "port": "Port",
+          "token": "Belirteç"
+        },
+        "data_description": {
+          "host": "Uygulama kapsayıcısının ana bilgisayar adı, genellikle ayarlarında gösterilir.",
+          "port": "Entegrasyon API portu, varsayılan 8099.",
+          "token": "Uygulama ayarlarında gösterilen erişim belirteci."
+        }
+      },
+      "manual": {
+        "title": "ParentsPost'u elle bağla",
+        "description": "Çalışan ParentsPost kapsayıcısının ana bilgisayarını, portunu ve belirtecini girin. Belirteç ParentsPost ayarlarında gösterilir.",
+        "data": {
+          "host": "Ana bilgisayar",
+          "port": "Port",
+          "token": "Belirteç"
+        },
+        "data_description": {
+          "host": "ParentsPost kapsayıcısının ana bilgisayar adı veya IP adresi.",
+          "port": "Entegrasyon API portu, varsayılan 8099.",
+          "token": "ParentsPost ayarlarında gösterilen erişim belirteci."
+        }
+      },
+      "reauth_confirm": {
+        "title": "ParentsPost belirtecini yenile",
+        "description": "{host} için belirteç reddedildi. ParentsPost ayarlarındaki güncel belirteci girin.",
+        "data": {
+          "token": "Belirteç"
+        }
+      },
+      "reconfigure": {
+        "title": "Bağlantıyı değiştir",
+        "description": "ParentsPost şu anda {host} üzerinde çalışıyor. Yeni host, port veya token gir.",
+        "data": {
+          "host": "Ana bilgisayar",
+          "port": "Port",
+          "token": "Belirteç"
+        },
+        "data_description": {
+          "host": "ParentsPost kapsayıcısının ana bilgisayar adı veya IP adresi.",
+          "port": "Entegrasyon API portu, varsayılan 8099.",
+          "token": "ParentsPost ayarlarında gösterilen erişim belirteci."
+        }
+      }
+    },
+    "progress": {
+      "install_addon": "ParentsPost uygulaması kuruluyor. Bu birkaç dakika sürebilir.",
+      "start_addon": "ParentsPost uygulaması başlatılıyor.",
+      "wait_discovery": "Uygulamanın bağlantı bilgilerini bildirmesi bekleniyor."
+    },
+    "error": {
+      "cannot_connect": "Uygulamaya ulaşılamadı. Çalıştığını kontrol edin.",
+      "invalid_auth": "Belirteç reddedildi. ParentsPost ayarlarından yeniden kopyalayın.",
+      "unknown": "Uygulama beklenmedik bir yanıt verdi."
+    },
+    "abort": {
+      "already_configured": "Bu ParentsPost uygulaması zaten bağlı. Her uygulama ana bilgisayarı bir kez bağlanabilir.",
+      "already_in_progress": "Bir ParentsPost kurulumu zaten sürüyor.",
+      "addon_install_failed": "ParentsPost uygulaması kurulamadı. Supervisor günlüğünü kontrol edin.",
+      "addon_start_failed": "ParentsPost uygulaması başlatılamadı. Uygulama günlüğünü kontrol edin.",
+      "not_parentspost_addon": "Bu keşif mesajı ParentsPost uygulamasına ait değil.",
+      "reauth_successful": "Belirteç yenilendi.",
+      "reconfigure_successful": "Bağlantı değiştirildi."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "ParentsPost seçenekleri",
+        "description": "Entegrasyonun uygulamayı ne sıklıkla sorgulayacağı ve hangi profiller için varlık oluşturulacağı.",
+        "data": {
+          "scan_interval": "Sorgulama aralığı",
+          "children": "Profiller",
+          "auto_update": "Uygulamayı otomatik güncelle"
+        },
+        "data_description": {
+          "scan_interval": "Uygulamaya iki istek arasındaki saniye, en az 30.",
+          "children": "Tüm profiller için varlık oluşturmak üzere boş bırakın.",
+          "auto_update": "Home Assistant, ParentsPost uygulamasının yeni sürümlerini kendiliğinden kurar."
+        }
+      }
+    },
+    "error": {
+      "auto_update_failed": "Home Assistant otomatik uygulama güncellemelerini değiştiremedi. Lütfen tekrar deneyin."
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "school_day_today": {
+        "name": "Bugün okul günü"
+      },
+      "timetable_changed_today": {
+        "name": "Ders programı bugün değişti"
+      }
+    },
+    "calendar": {
+      "lessons": {
+        "name": "Dersler"
+      },
+      "exams": {
+        "name": "Sınavlar"
+      },
+      "absences": {
+        "name": "Devamsızlıklar"
+      },
+      "own_entries": {
+        "name": "Kendi kayıtlar"
+      },
+      "holidays": {
+        "name": "Tatiller"
+      },
+      "school_events": {
+        "name": "Okul etkinlikleri"
+      }
+    },
+    "event": {
+      "timetable_changed": {
+        "name": "Ders programı değişikliği",
+        "state_attributes": {
+          "event_type": {
+            "state": {
+              "substitution": "Vekil öğretmen",
+              "cancellation": "İptal",
+              "room_change": "Derslik değişikliği",
+              "new_lesson": "Yeni ders"
+            }
+          }
+        }
+      }
+    },
+    "sensor": {
+      "current_lesson": {
+        "name": "Şu anki ders"
+      },
+      "next_lesson": {
+        "name": "Sonraki ders"
+      },
+      "school_end_today": {
+        "name": "Bugün okul bitişi"
+      },
+      "next_school_day": {
+        "name": "Sonraki okul günü"
+      },
+      "changes_today": {
+        "name": "Bugünkü değişiklikler"
+      },
+      "next_exam": {
+        "name": "Sonraki sınav"
+      },
+      "exams_upcoming": {
+        "name": "Yaklaşan sınavlar"
+      },
+      "unread_letters": {
+        "name": "Okunmamış veli mektupları"
+      },
+      "unread_posts": {
+        "name": "Okunmamış pano gönderileri"
+      },
+      "unread_mail": {
+        "name": "Okunmamış e-postalar"
+      },
+      "open_tasks": {
+        "name": "Açık görevler"
+      },
+      "news": {
+        "name": "Haberler"
+      },
+      "unread_forum_posts": {
+        "name": "Okunmamış forum gönderileri"
+      },
+      "texts": {
+        "name": "Metinler"
+      },
+      "open_todos": {
+        "name": "Açık yapılacaklar"
+      },
+      "print_jobs": {
+        "name": "Yazdırma işleri"
+      },
+      "course_selections": {
+        "name": "Ders seçimleri"
+      },
+      "video_rooms": {
+        "name": "Video odaları"
+      },
+      "polls": {
+        "name": "Anketler"
+      },
+      "open_absences": {
+        "name": "Açık devamsızlıklar"
+      },
+      "next_absence": {
+        "name": "Sonraki devamsızlık"
+      },
+      "timetable_last_updated": {
+        "name": "Ders programı son güncelleme"
+      },
+      "next_holiday": {
+        "name": "Sonraki okul tatili"
+      },
+      "next_free_day": {
+        "name": "Sonraki boş gün"
+      },
+      "next_conference": {
+        "name": "Sonraki veli görüşme günü"
+      },
+      "connection": {
+        "name": "Bağlantı",
+        "state": {
+          "ok": "Bağlı",
+          "error": "Hata",
+          "unconfigured": "Kurulmadı",
+          "unreachable": "Erişilemiyor",
+          "auth_failed": "Giriş gerekli"
+        }
+      }
+    }
+  },
+  "device_automation": {
+    "trigger_type": {
+      "timetable_changed": "Ders programı değişti",
+      "lesson_cancelled": "Ders iptal edildi",
+      "substitution": "Vekil öğretmen",
+      "new_letter": "Yeni veli mektubu",
+      "new_noticeboard_post": "Yeni pano gönderisi",
+      "absence_status_changed": "Devamsızlık durumu değişti",
+      "school_unreachable": "Okula erişilemiyor",
+      "school_reachable": "Okula yeniden erişilebiliyor",
+      "login_needed": "Giriş gerekli",
+      "school_new_letter": "Yeni veli mektubu",
+      "school_new_noticeboard_post": "Yeni pano gönderisi",
+      "school_new_task": "Yeni görev",
+      "school_new_news": "Yeni haber",
+      "school_new_forum_post": "Yeni forum gönderisi",
+      "school_new_text": "Yeni metin"
+    },
+    "condition_type": {
+      "is_school_day": "Okul günü",
+      "lesson_running": "Bir ders sürüyor"
+    }
+  },
+  "issues": {
+    "login_needed": {
+      "title": "{school} için giriş gerekli",
+      "description": "ParentsPost artık {school} okuluna giriş yapamıyor. Kenar çubuğundan ParentsPost'u aç, ayarlara git, bu okulu seç ve tekrar giriş yap."
+    },
+    "login_twofactor_setup": {
+      "title": "{school} için iki faktör gerekli",
+      "description": "IServ artık {school} okulundaki bu hesap için iki faktör istiyor. Kenar çubuğundan ParentsPost'u açın ve kurulumu tamamlayın."
+    },
+    "login_unknown_account": {
+      "title": "{school} hesabı tanımıyor",
+      "description": "{school} okulundaki IServ kayıtlı hesap adını artık tanımıyor. Kenar çubuğundan ParentsPost'u açın ve okulu yeniden bağlayın."
+    },
+    "login_default_password": {
+      "title": "{school} varsayılan şifreyi engelliyor",
+      "description": "{school} okulundaki IServ varsayılan şifreyi internetten kabul etmiyor. Şifreyi okul ağında ya da tarayıcıda değiştirin, sonra ParentsPost'ta yeniden bağlanın."
+    },
+    "login_locked": {
+      "title": "{school} hesabı kilitli",
+      "description": "{school} IServ hesabı geçici olarak kilitledi. Tekrar giriş yapma, bu kilidi uzatır. Biraz bekle ya da okula sor, sonra ParentsPost'u aç."
+    },
+    "login_code_refused": {
+      "title": "{school} kodu reddetti",
+      "description": "{school} okulundaki IServ uygulamanın doğrulama kodunu tekrar tekrar reddediyor. Uygulamanın erişimi yeniden kurulmalı. Kenar çubuğundan ParentsPost'u açın ve okulu baştan kurun."
+    },
+    "addon_too_old": {
+      "title": "ParentsPost uygulamasını güncelleyin",
+      "fix_flow": {
+        "step": {
+          "confirm": {
+            "title": "ParentsPost uygulamasını güncelleyin",
+            "description": "ParentsPost uygulaması {addon_version} sürümünde çalışıyor, ancak bu entegrasyon ({integration_version}) en az {required_version} sürümünü gerektiriyor. Onaylayın, Home Assistant uygulamayı hemen güncellesin. Bu bir iki dakika sürer. Elle: Ayarlar → Uygulamalar → Uygulama mağazası, menüden “Güncellemeleri kontrol et”, sonra ParentsPost → “Güncelle”."
+          }
+        },
+        "progress": {
+          "update_app": "Home Assistant, ParentsPost uygulamasını güncelliyor. Bu birkaç dakika sürebilir."
+        },
+        "abort": {
+          "no_supervisor": "Bu Home Assistant'ın uygulama mağazası yok. ParentsPost uygulamasını çalıştığı yerde güncelleyin, örneğin yeni bir container imajıyla.",
+          "no_addon": "Bu bağlantının ParentsPost uygulaması bulunamadı. Elle güncelleyin: Ayarlar → Uygulamalar → ParentsPost → “Güncelle”.",
+          "no_newer_version": "Uygulama mağazası henüz daha yeni bir ParentsPost uygulaması sunmuyor. Birkaç dakika sonra tekrar deneyin. Elle kopyalanan bir uygulama mağazadan güncelleme almaz.",
+          "update_failed": "Uygulama güncellemesi başarısız oldu. Nedenini Ayarlar → Sistem → Günlükler → Supervisor gösterir. Elle: Ayarlar → Uygulamalar → ParentsPost → “Güncelle”."
+        }
+      }
+    },
+    "app_update_needed": {
+      "title": "ParentsPost uygulamasını güncelleyin",
+      "fix_flow": {
+        "step": {
+          "confirm": {
+            "title": "ParentsPost uygulamasını güncelleyin",
+            "description": "ParentsPost uygulaması {addon_version} sürümünde çalışıyor, entegrasyon ise zaten {integration_version} sürümünde. Yeni işlevler ancak ikisi aynı sürümde olduğunda çalışır. Onaylayın, Home Assistant uygulamayı hemen güncellesin. Bu bir iki dakika sürer. Elle: Ayarlar → Uygulamalar → Uygulama mağazası, menüden “Güncellemeleri kontrol et”, sonra ParentsPost → “Güncelle”."
+          }
+        },
+        "progress": {
+          "update_app": "Home Assistant, ParentsPost uygulamasını güncelliyor. Bu birkaç dakika sürebilir."
+        },
+        "abort": {
+          "no_supervisor": "Bu Home Assistant'ın uygulama mağazası yok. ParentsPost uygulamasını çalıştığı yerde güncelleyin, örneğin yeni bir container imajıyla.",
+          "no_addon": "Bu bağlantının ParentsPost uygulaması bulunamadı. Elle güncelleyin: Ayarlar → Uygulamalar → ParentsPost → “Güncelle”.",
+          "no_newer_version": "Uygulama mağazası henüz daha yeni bir ParentsPost uygulaması sunmuyor. Birkaç dakika sonra tekrar deneyin. Elle kopyalanan bir uygulama mağazadan güncelleme almaz.",
+          "update_failed": "Uygulama güncellemesi başarısız oldu. Nedenini Ayarlar → Sistem → Günlükler → Supervisor gösterir. Elle: Ayarlar → Uygulamalar → ParentsPost → “Güncelle”."
+        }
+      }
+    },
+    "integration_too_old": {
+      "title": "ParentsPost entegrasyonunu güncelleyin",
+      "fix_flow": {
+        "step": {
+          "confirm": {
+            "title": "ParentsPost entegrasyonunu güncelleyin",
+            "description": "ParentsPost uygulaması {addon_version} sürümünde çalışıyor, bu entegrasyon ise hâlâ {integration_version} sürümünde. Onaylayın, HACS güncellemeyi hemen kursun. Ardından Home Assistant yeniden başlatma ister. O zamana kadar bazı veriler eksik olabilir."
+          }
+        },
+        "progress": {
+          "install_integration": "HACS, ParentsPost entegrasyonu güncellemesini kuruyor."
+        },
+        "abort": {
+          "no_hacs": "HACS veya ParentsPost güncellemesi bulunamadı. Elle güncelleyin: HACS'ı açın, ParentsPost'u açın ve güncellemeyi kurun. Ardından Home Assistant'ı yeniden başlatın: Ayarlar → sağ üstteki menü → “Home Assistant'ı Yeniden Başlat”.",
+          "no_newer_version": "HACS henüz daha yeni bir ParentsPost entegrasyonu sunmuyor. Daha sonra tekrar deneyin veya HACS'ta ParentsPost'u açıp güncellemeye orada bakın.",
+          "update_failed": "HACS güncellemeyi kuramadı. Elle deneyin: HACS'ı açın, ParentsPost'u açın ve güncellemeyi kurun. Ardından Home Assistant'ı yeniden başlatın."
+        }
+      }
+    },
+    "restart_required": {
+      "title": "ParentsPost güncellemesini tamamlamak için Home Assistant'ı yeniden başlatın",
+      "fix_flow": {
+        "step": {
+          "confirm": {
+            "title": "Home Assistant'ı Yeniden Başlat",
+            "description": "ParentsPost entegrasyonu {installed_version} kurulu, ancak Home Assistant hâlâ {loaded_version} sürümünü kullanıyor. Home Assistant'ı şimdi yeniden başlatmak için bu adımı onaylayın. Daha sonra da yapabilirsiniz: Ayarlar → sağ üstteki menü → “Home Assistant'ı Yeniden Başlat”."
+          }
+        }
+      }
+    },
+    "no_school_yet": {
+      "title": "Henüz giriş yapılmış okul yok",
+      "description": "Kenar çubuğundan ParentsPost'u açın ve okulunuza giriş yapın. Cihazlar ve varlıklar kendiliğinden görünür."
+    }
+  },
+  "exceptions": {
+    "calendar_unavailable": {
+      "message": "Takvim ParentsPost uygulamasından okunamadı. Lütfen daha sonra tekrar deneyin."
+    },
+    "app_unreachable": {
+      "message": "ParentsPost uygulaması yanıt vermedi: {error}"
+    },
+    "app_token_rejected": {
+      "message": "ParentsPost uygulaması erişim anahtarını reddetti."
+    },
+    "wrong_device_condition": {
+      "message": "{type} bu cihazın bir koşulu değil."
+    },
+    "wrong_device_trigger": {
+      "message": "{type} bu cihazın bir tetikleyicisi değil."
+    },
+    "letter_id_invalid": {
+      "message": "The letter id {id} is not valid, it must look like letter_id:recipient_id."
+    },
+    "school_not_found": {
+      "message": "No loaded ParentsPost entry knows the school {school}."
+    }
+  },
+  "services": {
+    "get_letter": {
+      "name": "Read parent letter",
+      "description": "Fetches the full text of a parent letter from IServ, e.g. after the event for a new letter. Opening the letter marks it read in IServ.",
+      "fields": {
+        "school_id": {
+          "name": "School",
+          "description": "School id from the event (school_id)."
+        },
+        "id": {
+          "name": "Letter",
+          "description": "Letter id from the event (id), letter_id:recipient_id."
+        },
+        "entry_id": {
+          "name": "ParentsPost entry",
+          "description": "Only needed with more than one ParentsPost entry."
+        }
+      }
+    },
+    "confirm_letter": {
+      "name": "Send read confirmation",
+      "description": "Sends the read confirmation of a parent letter to the school. Letters that ask for a choice or a text answer cannot be confirmed this way.",
+      "fields": {
+        "school_id": {
+          "name": "School",
+          "description": "School id from the event (school_id)."
+        },
+        "id": {
+          "name": "Letter",
+          "description": "Letter id from the event (id), letter_id:recipient_id."
+        },
+        "entry_id": {
+          "name": "ParentsPost entry",
+          "description": "Only needed with more than one ParentsPost entry."
+        }
+      }
+    }
+  }
+}

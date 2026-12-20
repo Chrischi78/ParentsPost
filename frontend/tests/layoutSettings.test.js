@@ -168,7 +168,7 @@ describe("settings › Layout › Overview", () => {
   test("at or above the threshold a search field filters shown and hidden blocks by their translated name", () => {
     const { window } = loadApp();
     seed(window, 'state.config.overview_blocks = [{ key: "today", size: "normal" }, { key: "letters", size: "normal" }];');
-    window.RanzenpostBlocks.BLOCK_SEARCH_FROM = 5;
+    window.ParentsPostBlocks.BLOCK_SEARCH_FROM = 5;
     window.eval('state.view = "settings"; state.settingsPage = "layout"; render();');
     const page = window.document;
     const input = page.querySelector(".search-field .search-input");
@@ -187,7 +187,7 @@ describe("settings › Layout › Overview", () => {
   test("a search with no matches shows the empty-result text in both groups", () => {
     const { window } = loadApp();
     seed(window);
-    window.RanzenpostBlocks.BLOCK_SEARCH_FROM = 5;
+    window.ParentsPostBlocks.BLOCK_SEARCH_FROM = 5;
     window.eval('state.view = "settings"; state.settingsPage = "layout"; render();');
     const page = window.document;
     const input = page.querySelector(".search-field .search-input");
@@ -205,7 +205,7 @@ describe("settings › Layout › Overview", () => {
 
   test("every offered block has its six texts in the base bundle", () => {
     const { window } = loadApp();
-    for (const key of window.eval("RanzenpostBlocks.blockKeys()")) {
+    for (const key of window.eval("ParentsPostBlocks.blockKeys()")) {
       for (const part of ["title", "explain", "when", "compact", "normal", "target"]) {
         expect(window.eval(`hasMessage("blocks.${key}.${part}")`), `${key}.${part}`).toBe(true);
       }
@@ -382,7 +382,7 @@ describe("the More tab and its sheet", () => {
   test("a lower bar limit folds more areas under More", () => {
     const { window } = loadApp();
     seed(window);
-    window.RanzenpostBlocks.BAR_LIMIT = 3;
+    window.ParentsPostBlocks.BAR_LIMIT = 3;
     const bar = window.eval("tabbar()");
     expect(bar.querySelectorAll(".tab").length).toBe(3);
     expect(window.eval("navigationLayout().more")).toEqual(["absence", "post", "messenger", "conferences"]);
@@ -394,6 +394,6 @@ describe("block search threshold", () => {
     expect(shippedScriptText()).not.toContain("e2e_block_search_threshold");
     expect(shippedScriptText()).not.toMatch(/\be2e_\w+/);
     const { window } = loadApp();
-    expect(window.RanzenpostBlocks.BLOCK_SEARCH_FROM).toBe(20);
+    expect(window.ParentsPostBlocks.BLOCK_SEARCH_FROM).toBe(20);
   });
 });

@@ -6,8 +6,8 @@ test.describe("links from the dashboard card", () => {
   test.use({ viewport: { width: 1024, height: 800 } });
 
   test("open the timetable when the app runs inside a Home Assistant panel", async ({ page }) => {
-    await page.route("**/app/local_ranzenpost**", (route) => route.fulfill({ contentType: "text/html", body: PANEL }));
-    await page.goto("/app/local_ranzenpost?view=timetable");
+    await page.route("**/app/local_parentspost**", (route) => route.fulfill({ contentType: "text/html", body: PANEL }));
+    await page.goto("/app/local_parentspost?view=timetable");
     await expect(page.frameLocator("#ingress").locator("#app")).toHaveAttribute("data-view", "timetable", { timeout: 15000 });
   });
 

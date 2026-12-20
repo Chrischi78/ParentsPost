@@ -1,4 +1,4 @@
-# Ranzenpost (IServ)
+# ParentsPost (IServ)
 
 Your children's school day from IServ in Home Assistant: the timetable with substitutions,
 parent letters, noticeboards, absences, chat, school events, tasks, news, email and files, as an app
@@ -56,31 +56,31 @@ in the sidebar, a dashboard card and entities for automations.
   public holidays, marked exams, approved absences, own entries and school events, then subscribe
   your calendar app to the generated link. An account without a linked profile gets one per school with
   holidays and school events and, if it has its own timetable, one for that timetable.
-- **Help**: **Settings → Help → Report a problem → Save report** writes `ranzenpost-report.zip`
+- **Help**: **Settings → Help → Report a problem → Save report** writes `parentspost-report.zip`
   with versions, the structure of each IServ module and the log. Names, amounts and secrets are
   removed. For modules run by another provider, such as Klassengeld, the report signs in there once.
   It opens no letter and no single entry. Attach the file to a GitHub issue.
 
 ## Which IServ modules are supported
 
-Ranzenpost reads the timetable ("Stunden- und Vertretungsplan"), parent letters, noticeboards,
+ParentsPost reads the timetable ("Stunden- und Vertretungsplan"), parent letters, noticeboards,
 absences, parent-teacher conferences, the messenger, the school calendar, tasks, news, forums, texts,
 info screens, the mailbox, files, the address book and mailing lists. It also shows print jobs, course
 selections, video rooms, polls and to-dos in a read-only area called More modules. If the Schul-App timetable lists no
-lessons and the school has no lesson slots there, Ranzenpost reads the older timetable module at
+lessons and the school has no lesson slots there, ParentsPost reads the older timetable module at
 `/iserv/time-table/` instead and remembers that for the school. A school that offers both timetables gets a setting
 "Timetable from" to read the outdated one, for schools that enter substitutions only there. A week in which IServ lists no
 lessons shows a short note instead of an empty grid. A school with only the older
 "Stundenplan" module at `/iserv/timetable/` sees it listed as present but not supported yet.
 
-Ranzenpost writes letter confirmations, letter replies and archiving, absence reports,
+ParentsPost writes letter confirmations, letter replies and archiving, absence reports,
 messenger messages, conference bookings, task hand-ins, emails, mailbox settings, file uploads and
 mailing list changes. What sends, books, hands in, uploads or deletes asks you first. After every login it checks which of these modules your account
 offers and hides the rest. Modules it does not support yet are named in the settings by their
 official IServ name, with a button that opens a prefilled GitHub issue. The full map of modules,
-what parents can do in each according to the IServ documentation, and what Ranzenpost reads and
+what parents can do in each according to the IServ documentation, and what ParentsPost reads and
 writes is in
-[docs/iserv-modules.md](https://github.com/githuber110/ranzenpost/blob/master/docs/iserv-modules.md).
+[docs/iserv-modules.md](https://github.com/chrischi78/parentspost/blob/master/docs/iserv-modules.md).
 
 ## Setup
 
@@ -109,7 +109,7 @@ school, the app asks which one.
 
 1. In Home Assistant: **Settings → Apps → App store → ⋮ → Repositories** and add this
    repository's URL.
-2. Install **Ranzenpost (IServ)** and open it. Setup runs entirely in the app's own UI.
+2. Install **ParentsPost (IServ)** and open it. Setup runs entirely in the app's own UI.
 
 The app image is published per release; the version in `config.yaml` and the pushed image tag are
 verified against each other in CI.
@@ -119,8 +119,8 @@ verified against each other in CI.
 Keep the app and the integration on the same release.
 
 - App: **Settings → Apps → App store** (the **Install app** button) **→ ⋮ → Check for updates**, then
-  **Ranzenpost (IServ) → Update**.
-- Integration: open **Ranzenpost** in HACS and install the update, then restart Home Assistant and
+  **ParentsPost (IServ) → Update**.
+- Integration: open **ParentsPost** in HACS and install the update, then restart Home Assistant and
   reload the browser page. HACS can take hours to show a new update, and up to two days for a custom
   repository. The repair for the integration appears once HACS offers the update.
 
@@ -146,7 +146,7 @@ is always sent. A test button confirms the service works.
 ## Home Assistant integration
 
 The app serves a small read-only API on its own port (8099, the same one Ingress uses) for the
-Ranzenpost integration, which turns the data into devices and entities in Home Assistant. The API
+ParentsPost integration, which turns the data into devices and entities in Home Assistant. The API
 needs a bearer token that the app creates on its first start and keeps in `/data/integration_token`
 (owner-only file permissions). On every start and after every rotation the app announces itself
 to the Supervisor (discovery), so the integration finds the host, port and token without any typing.
@@ -159,14 +159,14 @@ and the install link for the integration. Calls through the Ingress proxy cannot
 or missing token answers 401, and ten failed attempts a minute from one source are answered 429.
 Every other route on that port only answers the Supervisor's Ingress proxy.
 
-Install the integration itself through HACS: search for **Ranzenpost** in HACS, which lists it in its
+Install the integration itself through HACS: search for **ParentsPost** in HACS, which lists it in its
 default store, or use the button in the main
-[README](https://github.com/githuber110/ranzenpost#3-add-the-integration), then
-**Settings → Devices & services → Add integration → Ranzenpost**. With a Supervisor it is found and
+[README](https://github.com/chrischi78/parentspost#3-add-the-integration), then
+**Settings → Devices & services → Add integration → ParentsPost**. With a Supervisor it is found and
 set up automatically; otherwise enter the host, port and token shown above by hand.
 
 The integration creates one device per school and one per child. Entity IDs use the child's first
-name, for example `sensor.ranzenpost_mia_next_lesson`. Every entity carries its facts as
+name, for example `sensor.parentspost_mia_next_lesson`. Every entity carries its facts as
 attributes, so an automation or a template can read them without a second call.
 
 - **Per child:** calendars for lessons, exams, absences and own entries. Sensors for the current and
@@ -179,10 +179,10 @@ attributes, so an automation or a template can read them without a second call.
   and polls when your school offers them.
 
 Every entity with its attributes, the values and units, the triggers, four automation recipes, the
-options, help for common problems and how to remove Ranzenpost are
+options, help for common problems and how to remove ParentsPost are
 in the
-[Home Assistant reference](https://github.com/githuber110/ranzenpost/blob/master/docs/home-assistant.md).
-The exact JSON shapes behind the entities are in `custom_components/ranzenpost/contract.json`.
+[Home Assistant reference](https://github.com/chrischi78/parentspost/blob/master/docs/home-assistant.md).
+The exact JSON shapes behind the entities are in `custom_components/parentspost/contract.json`.
 
 Automations can use device triggers without YAML. A child's device offers **Timetable changed**,
 **Lesson cancelled**, **Substitution**, **New letter**, **New noticeboard post** and **Absence status
@@ -193,7 +193,7 @@ school's login needs you, a repair names the school and clears once the login wo
 
 ## Dashboard card
 
-The integration registers `custom:ranzenpost-card`. Add it from the card picker and set it up in the
+The integration registers `custom:parentspost-card`. Add it from the card picker and set it up in the
 visual editor: a title, the children, the blocks (`today`, `next_day`, `next_lesson`, `week`, `changes`,
 `letters`, `noticeboard`, `absences`, `conferences`, `holidays`, `school_events`, `tasks`, `news`,
 `forums`, `texts`, `todos`) and a size per block, `compact` or `normal`. The `today` block also takes `switch`:
@@ -214,7 +214,7 @@ Arabic the rail and the pane mirror to the other side.
 
 Calendar feeds are served by a second, token-protected port (8100) so they can be reached directly
 by calendar apps, separate from the app's own Ingress UI. It is **off by default**. To turn it on:
-Home Assistant → **Settings → Apps → Ranzenpost (IServ) → Configuration → Network**, then
+Home Assistant → **Settings → Apps → ParentsPost (IServ) → Configuration → Network**, then
 enable **"Show disabled ports"** and map port 8100.
 
 A subscription link on this port shows what its calendar contains, a child's timetable or a
@@ -223,7 +223,7 @@ Nabu Casa remote access does **not** forward app ports: reaching port 8100 from 
 network needs your own home network access or a VPN.
 
 Google Calendar and Outlook.com fetch subscriptions from the internet and never reach port 8100.
-For them, choose **Everywhere** when you create the calendar. The Ranzenpost integration then
+For them, choose **Everywhere** when you create the calendar. The ParentsPost integration then
 serves that feed as a Home Assistant webhook: through Home Assistant Cloud (Nabu Casa) when you
 have a subscription, otherwise under your external URL from Settings → System → Network. Anyone
 with that address sees the feed without a password. Renewing or deleting the link ends it.

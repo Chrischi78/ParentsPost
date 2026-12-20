@@ -18,7 +18,7 @@ BOM = b"\xef\xbb\xbf"
 
 @pytest.fixture(scope="module")
 def package(tmp_path_factory):
-    return build_addon.build(tmp_path_factory.mktemp("addon") / "ranzenpost")
+    return build_addon.build(tmp_path_factory.mktemp("addon") / "parentspost")
 
 
 def test_every_file_the_dockerfile_copies_is_in_the_package(package):
@@ -119,7 +119,7 @@ def test_the_version_is_the_same_everywhere_the_package_states_it(package):
     version = match.group(1)
     assert json.loads((ROOT / "package.json").read_text(encoding="utf-8"))["version"] == version
     client = (ROOT / "backend" / "app" / "iserv" / "client.py").read_text(encoding="utf-8")
-    assert f"ranzenpost/{version}" in client, (
+    assert f"parentspost/{version}" in client, (
         "the version the app tells IServ about is not the version this package claims to be"
     )
 

@@ -127,7 +127,7 @@ function topLevelAwaits(source) {
   return lines;
 }
 
-function destructuredNames(source, keyword, from = "window\\.RanzenpostI18n") {
+function destructuredNames(source, keyword, from = "window\\.ParentsPostI18n") {
   const pattern = new RegExp(`\\b${keyword}\\s*\\{([^}]*)\\}\\s*=\\s*${from};`, "g");
   return [...source.matchAll(pattern)].flatMap((match) =>
     match[1].split(",").map((name) => name.trim()).filter(Boolean)
@@ -254,23 +254,23 @@ describe("the lib folder stays free of the browser", () => {
     expect(topLevelAwaits("const awaited = 1;")).toEqual([]);
   });
 
-  test("window.RanzenpostI18n is written by the globals bridge alone", () => {
-    const writers = scriptNames().filter((name) => /\bRanzenpostI18n\s*=[^=]/.test(readShipped(name)));
+  test("window.ParentsPostI18n is written by the globals bridge alone", () => {
+    const writers = scriptNames().filter((name) => /\bParentsPostI18n\s*=[^=]/.test(readShipped(name)));
     expect(writers).toEqual([GLOBALS_MODULE]);
   });
 
-  test("window.RanzenpostApi is written by the globals bridge alone", () => {
-    const writers = scriptNames().filter((name) => /\bRanzenpostApi\s*=[^=]/.test(readShipped(name)));
+  test("window.ParentsPostApi is written by the globals bridge alone", () => {
+    const writers = scriptNames().filter((name) => /\bParentsPostApi\s*=[^=]/.test(readShipped(name)));
     expect(writers).toEqual([GLOBALS_MODULE]);
   });
 
-  test("window.RanzenpostFormat is written by the globals bridge alone", () => {
-    const writers = scriptNames().filter((name) => /\bRanzenpostFormat\s*=[^=]/.test(readShipped(name)));
+  test("window.ParentsPostFormat is written by the globals bridge alone", () => {
+    const writers = scriptNames().filter((name) => /\bParentsPostFormat\s*=[^=]/.test(readShipped(name)));
     expect(writers).toEqual([GLOBALS_MODULE]);
   });
 
   test("app.js binds every format global and nothing that is not there", () => {
-    const bound = destructuredNames(appSourceText(), "const", "window\\.RanzenpostFormat");
+    const bound = destructuredNames(appSourceText(), "const", "window\\.ParentsPostFormat");
     expect([...bound].sort()).toEqual(Object.keys(formatGlobals()).sort());
   });
 
@@ -311,24 +311,24 @@ describe("the lib folder stays free of the browser", () => {
     expect(sunday).toBe(window.eval("dateFormatter({ weekday: 'short' }).format(new Date(2026, 9, 4))"));
   });
 
-  test("window.RanzenpostDom is written by the globals bridge alone", () => {
-    const writers = scriptNames().filter((name) => /\bRanzenpostDom\s*=[^=]/.test(readShipped(name)));
+  test("window.ParentsPostDom is written by the globals bridge alone", () => {
+    const writers = scriptNames().filter((name) => /\bParentsPostDom\s*=[^=]/.test(readShipped(name)));
     expect(writers).toEqual([GLOBALS_MODULE]);
   });
 
-  test("window.RanzenpostShell is written by the globals bridge alone", () => {
-    const writers = scriptNames().filter((name) => /\bRanzenpostShell\s*=[^=]/.test(readShipped(name)));
+  test("window.ParentsPostShell is written by the globals bridge alone", () => {
+    const writers = scriptNames().filter((name) => /\bParentsPostShell\s*=[^=]/.test(readShipped(name)));
     expect(writers).toEqual([GLOBALS_MODULE]);
   });
 
-  test("window.RanzenpostStore is written by the globals bridge alone", () => {
-    const writers = scriptNames().filter((name) => /\bRanzenpostStore\s*=[^=]/.test(readShipped(name)));
+  test("window.ParentsPostStore is written by the globals bridge alone", () => {
+    const writers = scriptNames().filter((name) => /\bParentsPostStore\s*=[^=]/.test(readShipped(name)));
     expect(writers).toEqual([GLOBALS_MODULE]);
     expect(Object.keys(storeGlobals())).toEqual(["createStore"]);
   });
 
-  test("window.RanzenpostSelection is written by the globals bridge alone", () => {
-    const writers = scriptNames().filter((name) => /\bRanzenpostSelection\s*=[^=]/.test(readShipped(name)));
+  test("window.ParentsPostSelection is written by the globals bridge alone", () => {
+    const writers = scriptNames().filter((name) => /\bParentsPostSelection\s*=[^=]/.test(readShipped(name)));
     expect(writers).toEqual([GLOBALS_MODULE]);
     expect(Object.keys(selectionGlobals())).toEqual(["createSelection"]);
     expect([...MODULE_SELECTION_KEYS]).toEqual(SELECTION_KEYS);
@@ -336,7 +336,7 @@ describe("the lib folder stays free of the browser", () => {
 
   test("app.js builds the selection once over store slots, binds both areas and keeps them off window", () => {
     const source = appSourceText();
-    const bound = destructuredNames(source, "const", "window\\.RanzenpostSelection");
+    const bound = destructuredNames(source, "const", "window\\.ParentsPostSelection");
     expect([...bound].sort()).toEqual(Object.keys(selectionGlobals()).sort());
     expect(source.match(/\bcreateSelection\(/g)).toEqual(["createSelection("]);
     expect(destructuredNames(source, "const", "selection")).toEqual(["letters: letterSelection", "pinboard: pinboardSelection"]);
@@ -372,7 +372,7 @@ describe("the lib folder stays free of the browser", () => {
 
   test("app.js builds one store around the state object right after it and keeps it off window", () => {
     const source = appSourceText();
-    const bound = destructuredNames(source, "const", "window\\.RanzenpostStore");
+    const bound = destructuredNames(source, "const", "window\\.ParentsPostStore");
     expect([...bound].sort()).toEqual(Object.keys(storeGlobals()).sort());
     expect(source.match(/\bcreateStore\(/g)).toEqual(["createStore("]);
     expect(source).toMatch(/\nconst state = \{\n[^]*?\n\};\nconst stateStore = createStore\(state, \{\n  reportError: [^\n]+\n\}\);\n/);
@@ -416,7 +416,7 @@ describe("the lib folder stays free of the browser", () => {
 
   test("app.js binds every shell global and builds the toast once over state.toast", () => {
     const source = appSourceText();
-    const bound = destructuredNames(source, "const", "window\\.RanzenpostShell");
+    const bound = destructuredNames(source, "const", "window\\.ParentsPostShell");
     expect([...bound].sort()).toEqual(Object.keys(shellGlobals()).sort());
     expect(source.match(/\bcreateToast\(/g)).toEqual(["createToast("]);
     expect(destructuredNames(source, "const", "toasts")).toEqual(TOAST_FUNCTIONS);
@@ -673,7 +673,7 @@ describe("the lib folder stays free of the browser", () => {
 
   test("app.js binds every DOM kit global and builds the kit once on its own document", () => {
     const source = appSourceText();
-    const bound = destructuredNames(source, "const", "window\\.RanzenpostDom");
+    const bound = destructuredNames(source, "const", "window\\.ParentsPostDom");
     expect([...bound].sort()).toEqual(Object.keys(domGlobals()).sort());
     expect(source.match(/\bcreateDom\(/g)).toEqual(["createDom("]);
     expect(source).toMatch(/\bcreateDom\(\{ page: document \}\)/);
@@ -687,7 +687,7 @@ describe("the lib folder stays free of the browser", () => {
   });
 
   test("app.js binds every request global and nothing that is not there", () => {
-    const bound = destructuredNames(appSourceText(), "const", "window\\.RanzenpostApi");
+    const bound = destructuredNames(appSourceText(), "const", "window\\.ParentsPostApi");
     expect([...bound].sort()).toEqual(Object.keys(apiGlobals()).sort());
   });
 
@@ -758,7 +758,7 @@ describe("the lib folder stays free of the browser", () => {
 
   test("after boot the other scripts find the same translation functions on window", () => {
     const { window } = loadApp();
-    const globals = window.RanzenpostI18n;
+    const globals = window.ParentsPostI18n;
     const functions = destructuredNames(appSourceText(), "var");
     for (const name of functions) expect(window[name], name).toBe(globals[name]);
     expect(window.eval("LANGUAGES")).toBe(globals.LANGUAGES);

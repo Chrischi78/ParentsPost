@@ -41,7 +41,7 @@ def test_fails_on_a_version_the_changelog_does_not_have():
 def _german_only_labels():
     german = json.loads((REPO_ROOT / "frontend" / "i18n" / "de.json").read_text(encoding="utf-8"))
     english = json.loads((REPO_ROOT / "frontend" / "i18n" / "en.json").read_text(encoding="utf-8"))
-    card = (REPO_ROOT / "custom_components" / "ranzenpost" / "frontend" / "ranzenpost-card.js").read_text(encoding="utf-8")
+    card = (REPO_ROOT / "custom_components" / "parentspost" / "frontend" / "parentspost-card.js").read_text(encoding="utf-8")
     card_german = card[card.index("    de: {") : card.index("    en: {")]
     labels = {value for key, value in german.items() if value != english.get(key)}
     labels |= set(re.findall(r'"block\.\w+": "([^"]+)"', card_german))

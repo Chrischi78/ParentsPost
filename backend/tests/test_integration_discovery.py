@@ -42,7 +42,7 @@ def _install(monkeypatch, info=None, post=None):
         if isinstance(info, Exception):
             raise info
         response = FakeResponse()
-        response.json = lambda: info if info is not None else {"data": {"hostname": "local-ranzenpost"}}
+        response.json = lambda: info if info is not None else {"data": {"hostname": "local-parentspost"}}
         return response
 
     def fake_post(url, headers=None, json=None, timeout=None):
@@ -75,7 +75,7 @@ def test_the_announcement_posts_the_service_the_host_the_port_and_the_token(monk
             "http://supervisor/discovery",
             {
                 "service": supervisor.DISCOVERY_SERVICE,
-                "config": {"host": "local-ranzenpost", "port": 8099, "token": TOKEN},
+                "config": {"host": "local-parentspost", "port": 8099, "token": TOKEN},
             },
         )
     ]
@@ -88,7 +88,7 @@ def test_the_announcement_carries_the_supervisor_token(monkeypatch):
 
     def fake_get(url, headers=None, timeout=None):
         response = FakeResponse()
-        response.json = lambda: {"data": {"hostname": "local-ranzenpost"}}
+        response.json = lambda: {"data": {"hostname": "local-parentspost"}}
         return response
 
     def fake_post(url, headers=None, json=None, timeout=None):
@@ -194,11 +194,11 @@ def test_a_rejected_announcement_counts_as_a_failure(monkeypatch):
 
 def test_a_missing_hostname_falls_back_to_the_slug_based_name(monkeypatch):
     monkeypatch.setenv("SUPERVISOR_TOKEN", "supervisor-token")
-    calls = _install(monkeypatch, info={"data": {"slug": "abc123_ranzenpost"}})
+    calls = _install(monkeypatch, info={"data": {"slug": "abc123_parentspost"}})
 
     supervisor.announce_discovery(TOKEN, schedule=Timers())
 
-    assert _posts(calls)[0][2]["config"]["host"] == "abc123-ranzenpost"
+    assert _posts(calls)[0][2]["config"]["host"] == "abc123-parentspost"
 
 
 def test_an_unreachable_addon_info_still_tries_to_announce_with_the_default_host(monkeypatch):
@@ -241,9 +241,9 @@ def test_the_config_declares_the_service_name_the_announcement_uses():
 
 
 @pytest.mark.parametrize("value,expected", [
-    ({"data": {"hostname": "local-ranzenpost"}}, "local-ranzenpost"),
-    ({"hostname": "a0d7b954-ranzenpost"}, "a0d7b954-ranzenpost"),
-    ({"data": {"slug": "local_ranzenpost"}}, "local-ranzenpost"),
+    ({"data": {"hostname": "local-parentspost"}}, "local-parentspost"),
+    ({"hostname": "a0d7b954-parentspost"}, "a0d7b954-parentspost"),
+    ({"data": {"slug": "local_parentspost"}}, "local-parentspost"),
     ({"data": {}}, supervisor.DISCOVERY_FALLBACK_HOST),
     (None, supervisor.DISCOVERY_FALLBACK_HOST),
 ])

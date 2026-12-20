@@ -1,0 +1,423 @@
+{
+  "config": {
+    "flow_title": "ParentsPost",
+    "create_entry": {
+      "default": "Open ParentsPost in the sidebar and sign in to your school. Devices and entities appear on their own."
+    },
+    "step": {
+      "hassio_confirm": {
+        "title": "Connect the ParentsPost app",
+        "description": "The app {addon} was found. Connect Home Assistant to it?"
+      },
+      "install_addon": {
+        "title": "Install the ParentsPost app",
+        "description": "The ParentsPost app is not installed yet. Add the repository {repository}, then install and start the app? New app versions are then installed automatically. You can switch that off in the options."
+      },
+      "addon_no_discovery": {
+        "title": "The app has not announced itself",
+        "description": "The app {addon} is installed but has not announced its connection details yet. Open the app, check that it is running, and enter the host, port and token from its Home Assistant settings block.",
+        "data": {
+          "host": "Host",
+          "port": "Port",
+          "token": "Token"
+        },
+        "data_description": {
+          "host": "Host name of the app container, usually shown in its settings.",
+          "port": "Port of the integration API, 8099 by default.",
+          "token": "Access token shown in the app settings."
+        }
+      },
+      "manual": {
+        "title": "Connect ParentsPost manually",
+        "description": "Enter the host, port and token of the running ParentsPost container. The token is shown in the ParentsPost settings.",
+        "data": {
+          "host": "Host",
+          "port": "Port",
+          "token": "Token"
+        },
+        "data_description": {
+          "host": "Host name or IP address of the ParentsPost container.",
+          "port": "Port of the integration API, 8099 by default.",
+          "token": "Access token shown in the ParentsPost settings."
+        }
+      },
+      "reauth_confirm": {
+        "title": "Renew the ParentsPost token",
+        "description": "The token for {host} was rejected. Enter the current token from the ParentsPost settings.",
+        "data": {
+          "token": "Token"
+        }
+      },
+      "reconfigure": {
+        "title": "Change the connection",
+        "description": "ParentsPost runs at {host} now. Enter the new host, port or token.",
+        "data": {
+          "host": "Host",
+          "port": "Port",
+          "token": "Token"
+        },
+        "data_description": {
+          "host": "Host name or IP address of the ParentsPost container.",
+          "port": "Port of the integration API, 8099 by default.",
+          "token": "Access token shown in the ParentsPost settings."
+        }
+      }
+    },
+    "progress": {
+      "install_addon": "The ParentsPost app is being installed. This can take a few minutes.",
+      "start_addon": "The ParentsPost app is starting.",
+      "wait_discovery": "Waiting for the app to announce its connection details."
+    },
+    "error": {
+      "cannot_connect": "The app could not be reached. Check that it is running.",
+      "invalid_auth": "The token was rejected. Copy it again from the ParentsPost settings.",
+      "unknown": "The app answered in an unexpected way."
+    },
+    "abort": {
+      "already_configured": "This ParentsPost app is already connected. Every app host can be connected once.",
+      "already_in_progress": "A ParentsPost setup is already in progress.",
+      "addon_install_failed": "The ParentsPost app could not be installed. Check the Supervisor log.",
+      "addon_start_failed": "The ParentsPost app could not be started. Check the app log.",
+      "not_parentspost_addon": "This discovery message does not belong to the ParentsPost app.",
+      "reauth_successful": "The token was renewed.",
+      "reconfigure_successful": "The connection is changed."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "ParentsPost options",
+        "description": "How often the integration asks the app, and which profiles get entities.",
+        "data": {
+          "scan_interval": "Polling interval",
+          "children": "Profiles",
+          "auto_update": "Update the app automatically"
+        },
+        "data_description": {
+          "scan_interval": "Seconds between two requests to the app, at least 30.",
+          "children": "Leave empty to create entities for every profile.",
+          "auto_update": "Home Assistant installs new versions of the ParentsPost app on its own."
+        }
+      }
+    },
+    "error": {
+      "auto_update_failed": "Home Assistant could not change the automatic app updates. Please try again."
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "school_day_today": {
+        "name": "School day today"
+      },
+      "timetable_changed_today": {
+        "name": "Timetable changed today"
+      }
+    },
+    "calendar": {
+      "lessons": {
+        "name": "Lessons"
+      },
+      "exams": {
+        "name": "Exams"
+      },
+      "absences": {
+        "name": "Absences"
+      },
+      "own_entries": {
+        "name": "Own entries"
+      },
+      "holidays": {
+        "name": "Holidays"
+      },
+      "school_events": {
+        "name": "School events"
+      }
+    },
+    "event": {
+      "timetable_changed": {
+        "name": "Timetable change",
+        "state_attributes": {
+          "event_type": {
+            "state": {
+              "substitution": "Substitution",
+              "cancellation": "Cancellation",
+              "room_change": "Room change",
+              "new_lesson": "New lesson"
+            }
+          }
+        }
+      }
+    },
+    "sensor": {
+      "current_lesson": {
+        "name": "Current lesson"
+      },
+      "next_lesson": {
+        "name": "Next lesson"
+      },
+      "school_end_today": {
+        "name": "School ends today"
+      },
+      "next_school_day": {
+        "name": "Next school day"
+      },
+      "changes_today": {
+        "name": "Changes today"
+      },
+      "next_exam": {
+        "name": "Next exam"
+      },
+      "exams_upcoming": {
+        "name": "Upcoming exams"
+      },
+      "unread_letters": {
+        "name": "Unread letters"
+      },
+      "unread_posts": {
+        "name": "Unread posts"
+      },
+      "unread_mail": {
+        "name": "Unread e-mails"
+      },
+      "open_tasks": {
+        "name": "Open tasks"
+      },
+      "news": {
+        "name": "News"
+      },
+      "unread_forum_posts": {
+        "name": "Unread forum posts"
+      },
+      "texts": {
+        "name": "Texts"
+      },
+      "open_todos": {
+        "name": "Open to-dos"
+      },
+      "print_jobs": {
+        "name": "Print jobs"
+      },
+      "course_selections": {
+        "name": "Course selections"
+      },
+      "video_rooms": {
+        "name": "Video rooms"
+      },
+      "polls": {
+        "name": "Polls"
+      },
+      "open_absences": {
+        "name": "Open absences"
+      },
+      "next_absence": {
+        "name": "Next absence"
+      },
+      "timetable_last_updated": {
+        "name": "Timetable last updated"
+      },
+      "next_holiday": {
+        "name": "Next school holidays"
+      },
+      "next_free_day": {
+        "name": "Next free day"
+      },
+      "next_conference": {
+        "name": "Next parent-teacher conference"
+      },
+      "connection": {
+        "name": "Connection",
+        "state": {
+          "ok": "Connected",
+          "error": "Error",
+          "unconfigured": "Not set up",
+          "unreachable": "Unreachable",
+          "auth_failed": "Login needed"
+        }
+      }
+    }
+  },
+  "device_automation": {
+    "trigger_type": {
+      "timetable_changed": "Timetable changed",
+      "lesson_cancelled": "Lesson cancelled",
+      "substitution": "Substitution",
+      "new_letter": "New letter",
+      "new_noticeboard_post": "New noticeboard post",
+      "absence_status_changed": "Absence status changed",
+      "school_unreachable": "School unreachable",
+      "school_reachable": "School reachable again",
+      "login_needed": "Login needed",
+      "school_new_letter": "New letter",
+      "school_new_noticeboard_post": "New noticeboard post",
+      "school_new_task": "New task",
+      "school_new_news": "New news item",
+      "school_new_forum_post": "New forum post",
+      "school_new_text": "New text"
+    },
+    "condition_type": {
+      "is_school_day": "Is a school day",
+      "lesson_running": "A lesson is running"
+    }
+  },
+  "issues": {
+    "login_needed": {
+      "title": "Sign-in needed for {school}",
+      "description": "ParentsPost could not sign in to {school} anymore. Open ParentsPost in the sidebar, go to settings, select this school and sign in again."
+    },
+    "login_twofactor_setup": {
+      "title": "Two-factor needed for {school}",
+      "description": "IServ now requires two-factor for this account at {school}. Open ParentsPost in the sidebar and finish the setup."
+    },
+    "login_unknown_account": {
+      "title": "Account unknown at {school}",
+      "description": "IServ at {school} no longer knows the saved account name. Open ParentsPost in the sidebar and connect the school again."
+    },
+    "login_default_password": {
+      "title": "Default password blocked at {school}",
+      "description": "IServ at {school} does not accept the default password from the internet. Change the password inside the school network or in the browser, then reconnect in ParentsPost."
+    },
+    "login_locked": {
+      "title": "Account locked at {school}",
+      "description": "IServ at {school} has locked the account for now. Do not sign in again, that makes the lock last longer. Wait a while or ask the school, then open ParentsPost."
+    },
+    "login_code_refused": {
+      "title": "Code refused at {school}",
+      "description": "IServ at {school} keeps turning down the app's confirmation code. The app's access has to be set up again. Open ParentsPost in the sidebar and set up the school from scratch."
+    },
+    "addon_too_old": {
+      "title": "Update the ParentsPost app",
+      "fix_flow": {
+        "step": {
+          "confirm": {
+            "title": "Update the ParentsPost app",
+            "description": "The ParentsPost app runs version {addon_version}, but this integration ({integration_version}) needs at least {required_version}. Confirm, and Home Assistant updates the app now. This takes a minute or two. By hand: Settings → Apps → App store, menu Check for updates, then ParentsPost → Update."
+          }
+        },
+        "progress": {
+          "update_app": "Home Assistant is updating the ParentsPost app. This can take a few minutes."
+        },
+        "abort": {
+          "no_supervisor": "This Home Assistant has no app store. Update the ParentsPost app where it runs, for example with a new container image.",
+          "no_addon": "The ParentsPost app of this connection was not found. Update it by hand: Settings → Apps → ParentsPost → Update.",
+          "no_newer_version": "The app store does not offer a newer ParentsPost app yet. Try again in a few minutes. An app copied in by hand gets no updates from the store.",
+          "update_failed": "The app update did not work. Settings → System → Logs → Supervisor shows why. By hand: Settings → Apps → ParentsPost → Update."
+        }
+      }
+    },
+    "app_update_needed": {
+      "title": "Update the ParentsPost app",
+      "fix_flow": {
+        "step": {
+          "confirm": {
+            "title": "Update the ParentsPost app",
+            "description": "The ParentsPost app runs version {addon_version}, the integration is already at {integration_version}. New functions only work once both have the same version. Confirm, and Home Assistant updates the app now. This takes a minute or two. By hand: Settings → Apps → App store, menu Check for updates, then ParentsPost → Update."
+          }
+        },
+        "progress": {
+          "update_app": "Home Assistant is updating the ParentsPost app. This can take a few minutes."
+        },
+        "abort": {
+          "no_supervisor": "This Home Assistant has no app store. Update the ParentsPost app where it runs, for example with a new container image.",
+          "no_addon": "The ParentsPost app of this connection was not found. Update it by hand: Settings → Apps → ParentsPost → Update.",
+          "no_newer_version": "The app store does not offer a newer ParentsPost app yet. Try again in a few minutes. An app copied in by hand gets no updates from the store.",
+          "update_failed": "The app update did not work. Settings → System → Logs → Supervisor shows why. By hand: Settings → Apps → ParentsPost → Update."
+        }
+      }
+    },
+    "integration_too_old": {
+      "title": "Update the ParentsPost integration",
+      "fix_flow": {
+        "step": {
+          "confirm": {
+            "title": "Update the ParentsPost integration",
+            "description": "The ParentsPost app runs version {addon_version}, this integration is still at {integration_version}. Confirm, and HACS installs the update now. Afterwards Home Assistant asks for a restart. Until then some data may be missing."
+          }
+        },
+        "progress": {
+          "install_integration": "HACS is installing the ParentsPost integration update."
+        },
+        "abort": {
+          "no_hacs": "HACS or its ParentsPost update was not found. Update by hand: open HACS, open ParentsPost and install the update. Then restart Home Assistant: Settings → menu at the top right → Restart Home Assistant.",
+          "no_newer_version": "HACS does not offer a newer ParentsPost integration yet. Try again later, or open HACS, open ParentsPost and look for the update there.",
+          "update_failed": "HACS could not install the update. Try it by hand: open HACS, open ParentsPost and install the update. Then restart Home Assistant."
+        }
+      }
+    },
+    "restart_required": {
+      "title": "Restart Home Assistant to finish the ParentsPost update",
+      "fix_flow": {
+        "step": {
+          "confirm": {
+            "title": "Restart Home Assistant",
+            "description": "The ParentsPost integration {installed_version} is installed, but Home Assistant still runs {loaded_version}. Confirm this step to restart Home Assistant now. You can also restart later: Settings → menu at the top right → Restart Home Assistant."
+          }
+        }
+      }
+    },
+    "no_school_yet": {
+      "title": "No school signed in yet",
+      "description": "Open ParentsPost in the sidebar and sign in to your school. Devices and entities appear on their own."
+    }
+  },
+  "exceptions": {
+    "calendar_unavailable": {
+      "message": "The calendar could not be read from the ParentsPost app. Try again later."
+    },
+    "app_unreachable": {
+      "message": "The ParentsPost app did not answer: {error}"
+    },
+    "app_token_rejected": {
+      "message": "The ParentsPost app rejected the access token."
+    },
+    "wrong_device_condition": {
+      "message": "{type} is not a condition of this device."
+    },
+    "wrong_device_trigger": {
+      "message": "{type} is not a trigger of this device."
+    },
+    "letter_id_invalid": {
+      "message": "The letter id {id} is not valid, it must look like letter_id:recipient_id."
+    },
+    "school_not_found": {
+      "message": "No loaded ParentsPost entry knows the school {school}."
+    }
+  },
+  "services": {
+    "get_letter": {
+      "name": "Read parent letter",
+      "description": "Fetches the full text of a parent letter from IServ, e.g. after the event for a new letter. Opening the letter marks it read in IServ.",
+      "fields": {
+        "school_id": {
+          "name": "School",
+          "description": "School id from the event (school_id)."
+        },
+        "id": {
+          "name": "Letter",
+          "description": "Letter id from the event (id), letter_id:recipient_id."
+        },
+        "entry_id": {
+          "name": "ParentsPost entry",
+          "description": "Only needed with more than one ParentsPost entry."
+        }
+      }
+    },
+    "confirm_letter": {
+      "name": "Send read confirmation",
+      "description": "Sends the read confirmation of a parent letter to the school. Letters that ask for a choice or a text answer cannot be confirmed this way.",
+      "fields": {
+        "school_id": {
+          "name": "School",
+          "description": "School id from the event (school_id)."
+        },
+        "id": {
+          "name": "Letter",
+          "description": "Letter id from the event (id), letter_id:recipient_id."
+        },
+        "entry_id": {
+          "name": "ParentsPost entry",
+          "description": "Only needed with more than one ParentsPost entry."
+        }
+      }
+    }
+  }
+}

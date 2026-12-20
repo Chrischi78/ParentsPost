@@ -1,6 +1,6 @@
-# IServ modules and what Ranzenpost does with them
+# IServ modules and what ParentsPost does with them
 
-This page maps the IServ modules from the official user documentation to what Ranzenpost reads and
+This page maps the IServ modules from the official user documentation to what ParentsPost reads and
 writes. It is the source for the module registry in `backend/app/modules.py` and for the module
 section of the README. Everything marked "unverified" could not be confirmed from the documentation
 or from the code. Facts about a real instance come from one live school and carry no school
@@ -41,11 +41,11 @@ The quick start and the brochure agree on these points.
 
 ## Module table
 
-Status values: supported (Ranzenpost reads or writes it), detected only (Ranzenpost names it in
+Status values: supported (ParentsPost reads or writes it), detected only (ParentsPost names it in
 the settings hint when the start page links it, nothing more), not supported (no code path and no
 name yet), unverified (the documents do not settle the question).
 
-| Module (official German name) | Slug | Edition | Parent functions per docs | Ranzenpost reads | Ranzenpost writes | Status | Source page |
+| Module (official German name) | Slug | Edition | Parent functions per docs | ParentsPost reads | ParentsPost writes | Status | Source page |
 |---|---|---|---|---|---|---|---|
 | Stundenplan (veraltet) | `timetable` | obsolete | Parents see the timetable and substitutions of their children when the child has the right "Eigenen Stundenplan einsehen". A child selector lists all children. | Child list from the selector on `/iserv/time-table/`, the week as JSON from `/iserv/time-table/data`. Used when the child carries no course ids from the Schul-App record, when the Schul-App lists no lessons and no slots, or when the school's timetable setting chooses it. Compared once an hour with the Schul-App week to show both change counts. | Nothing. | supported | <https://doku.iserv.de/modules/timetable/> |
 | Stunden- und Vertretungsplan (neu) | `dsa-timetable` | new | Parents and students see timetable and substitutions when the module settings allow it. The quick start says the app shows the child's substitution plan. The brochure says push messages inform parents about changes and that a school can switch this off. | Children, classes and course ids from `users/me`, the week from `current-timetable/`, lesson slots and the guardian setting from the Schul-App API `/iserv/dieschulapp/api/1.0/`. Observed start page segment: `dsa-timetable`, label "Stundenplan". | Nothing. | supported | <https://doku.iserv.de/modules/dsa-timetable/> |
@@ -78,7 +78,7 @@ name yet), unverified (the documents do not settle the question).
 The other 29 slugs of the index are in the catalogue as well, with their official name and an
 English label, so the settings hint can name them. None of them is read or written.
 
-## Which edition each Ranzenpost source belongs to
+## Which edition each ParentsPost source belongs to
 
 - `/iserv/time-table/` with its child selector and the JSON at `/iserv/time-table/data` is the
   obsolete module `timetable`. The documentation of that module describes the child selector for
@@ -105,7 +105,7 @@ English label, so the settings hint can name them. None of them is read or writt
 
 ## How module detection works
 
-After every login Ranzenpost reads the start page `/iserv/` and sends one light request per
+After every login ParentsPost reads the start page `/iserv/` and sends one light request per
 supported module (`backend/app/modules.py`, `PROBES`). A probe counts as missing when it answers
 403 or 404, lands on the login page or lands back on `/iserv/`. A probe counts as available when it
 answers 200 on its own path. Any other answer keeps the last stored state, or the start page links
@@ -129,14 +129,14 @@ screen with the settings entry and the hint.
 ## Promising for parents, not supported yet
 
 - Klassenbuch (`dsa-classregister`): parents may see the absences of their children under
-  "Statistik" when the school enables it. Ranzenpost shows the absences it reported itself, not
+  "Statistik" when the school enables it. ParentsPost shows the absences it reported itself, not
   the ones the school recorded.
 - Klausurplan (`exam-plan`): students see exams of the next 14 days on the start page. The
-  documentation does not mention parents. Ranzenpost has its own exam marks on the timetable.
+  documentation does not mention parents. ParentsPost has its own exam marks on the timetable.
 - Klassengeld (`klassengeld`): the brochure says parents pay class money through a payment request
   sent as a parent letter. Nothing in the documentation describes a parent view beyond the letter.
   Problem reports from three schools show the menu link leading through IServ sign-in to an IServ
-  consent page for a separate Klassengeld service. Ranzenpost stops there and does not support the
+  consent page for a separate Klassengeld service. ParentsPost stops there and does not support the
   module until a contributor with access builds it.
 - Pläne (`plan`): plan files such as substitution plans. Parents are mentioned only as readers
   without login. A school that publishes its substitution plan this way is not covered.

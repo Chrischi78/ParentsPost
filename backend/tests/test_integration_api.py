@@ -592,7 +592,7 @@ def test_lesson_events_carry_the_feed_texts_and_the_cancelled_flag(tmp_path):
     assert timed[0]["location"] == "R1"
     assert timed[0]["color"] == mapping.subject_base(store.connection(SCHOOL)["subjects"]["D"]["color"])
     assert mapping.is_hex_color(timed[0]["color"])
-    assert timed[0]["uid"].endswith("@ranzenpost.local")
+    assert timed[0]["uid"].endswith("@parentspost.local")
     assert "Deutsch" in timed[0]["summary"]
     assert "Datum" in timed[0]["description"]
     assert set(timed[0]) == {"uid", "summary", "description", "location", "start", "end", "all_day", "cancelled", "color", "subject_code", "subject", "name", "kind", "teacher", "substitution", "moved", "shared_with"}
@@ -1055,9 +1055,9 @@ def test_info_reports_the_modules_the_user_switched_off(tmp_path):
 def test_the_ingress_path_comes_from_the_supervisor_slug(monkeypatch):
     from app import supervisor
 
-    monkeypatch.setattr(supervisor, "_addon_info", lambda: {"slug": "ranzenpost", "ingress": True})
-    assert supervisor.ingress_path() == "/hassio/ingress/ranzenpost"
-    monkeypatch.setattr(supervisor, "_addon_info", lambda: {"slug": "ranzenpost", "ingress": False})
+    monkeypatch.setattr(supervisor, "_addon_info", lambda: {"slug": "parentspost", "ingress": True})
+    assert supervisor.ingress_path() == "/hassio/ingress/parentspost"
+    monkeypatch.setattr(supervisor, "_addon_info", lambda: {"slug": "parentspost", "ingress": False})
     assert supervisor.ingress_path() == ""
     monkeypatch.setattr(supervisor, "_addon_info", lambda: None)
     assert supervisor.ingress_path() == ""

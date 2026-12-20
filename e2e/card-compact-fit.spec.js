@@ -30,7 +30,7 @@ async function serveRepository(page) {
 
 async function clippedTitles(page) {
   return page.evaluate(() => {
-    const root = document.querySelector("ranzenpost-card").shadowRoot;
+    const root = document.querySelector("parentspost-card").shadowRoot;
     return [...root.querySelectorAll(".row-title, .row-meta, .tag")]
       .filter((node) => node.getClientRects().length)
       .filter((node) => node.scrollWidth > node.clientWidth + 1 && getComputedStyle(node).textOverflow !== "ellipsis")
@@ -48,7 +48,7 @@ for (const width of WIDTHS) {
         await page.goto(`${ORIGIN}/scripts/card-harness.html?${layout}&lang=${lang}${lang === "ar" ? "&dir=rtl" : ""}`);
         await page.waitForSelector("body[data-ready='true']", { timeout: 15000 });
         await page.evaluate(() => document.fonts.ready);
-        expect(await page.locator("ranzenpost-card .row").count()).toBeGreaterThan(0);
+        expect(await page.locator("parentspost-card .row").count()).toBeGreaterThan(0);
         expect(await clippedTitles(page)).toEqual([]);
       });
     }

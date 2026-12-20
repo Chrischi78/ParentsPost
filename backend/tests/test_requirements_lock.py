@@ -114,7 +114,7 @@ def test_the_addon_package_carries_the_lock_file(tmp_path_factory):
     sys.path.insert(0, str(ROOT / "scripts"))
     import build_addon
 
-    package = build_addon.build(tmp_path_factory.mktemp("addon") / "ranzenpost")
+    package = build_addon.build(tmp_path_factory.mktemp("addon") / "parentspost")
     assert (package / "backend" / "requirements.lock.txt").exists(), (
         "the Dockerfile in the packaged add-on copies backend/requirements.lock.txt, "
         "so the package has to carry it"

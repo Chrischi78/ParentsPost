@@ -155,7 +155,7 @@ def _note_fetch(registry, subscription):
 
 
 def create_calendar_app(store, registry, holiday_calendar=None, builder=None, limiter=None, rate_log=None):
-    app = FastAPI(title="Ranzenpost Calendar", docs_url=None, redoc_url=None, openapi_url=None)
+    app = FastAPI(title="ParentsPost Calendar", docs_url=None, redoc_url=None, openapi_url=None)
     holiday_source = holiday_calendar or holidays.HolidayCalendar(store)
     build = builder or feed.build_feed
     guard = limiter or RateLimiter()

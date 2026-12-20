@@ -1,4 +1,4 @@
-# Contributing to Ranzenpost
+# Contributing to ParentsPost
 
 Thanks for helping. Bug reports, translations and pull requests are all welcome.
 
@@ -46,7 +46,7 @@ need Home Assistant's test harness, which only runs on Linux:
 
 ```bash
 pip install -r requirements-integration-dev.txt
-pytest tests/components/ranzenpost -q -p no:cacheprovider
+pytest tests/components/parentspost -q -p no:cacheprovider
 npm run test:card
 ```
 
@@ -73,12 +73,12 @@ run at all. For a single card file use `npm run test:card:focused -- tests/card/
   - `fonts/` and `vendor/`: bundled fonts and pdf.js, with their licences.
 - `e2e/`: Playwright specs; the fixture IServ server they run against is
   `backend/tests/e2e_fixture_app.py`.
-- `docs/iserv-modules.md`: the map of IServ modules, what parents can do in each and what Ranzenpost
+- `docs/iserv-modules.md`: the map of IServ modules, what parents can do in each and what ParentsPost
   reads and writes.
 - `docs/screenshots/`: the images used in the README. `node scripts/capture_screenshots.js`
   regenerates all of them from the fixture server in English, light and dark.
-- `custom_components/ranzenpost/`: the Home Assistant integration (devices, entities, config
-  flow, the dashboard card it serves) and `tests/components/ranzenpost/` for its tests.
+- `custom_components/parentspost/`: the Home Assistant integration (devices, entities, config
+  flow, the dashboard card it serves) and `tests/components/parentspost/` for its tests.
 - `tests/card/`: vitest suite for the dashboard card, run with `npm run test:card`.
 - `assets/`: the banner and the source art of the icons.
 - `hacs.json` and `repository.yaml`: the entries for HACS and the Home Assistant app store.
@@ -92,7 +92,7 @@ run at all. For a single card file use `npm run test:card:focused -- tests/card/
   the UI reads every string through `t(key, vars)`, the API answers with a `message_key`. A new
   string needs all six languages (de, en, ar, tr, ru, uk) or the parity test goes red. The
   dashboard card is the one exception: it keeps its own `TEXTS` table in
-  `custom_components/ranzenpost/frontend/ranzenpost-card.js`, checked by its own parity test in
+  `custom_components/parentspost/frontend/parentspost-card.js`, checked by its own parity test in
   `tests/card/i18n.test.js`.
 - CSS uses logical properties only (`margin-inline-start`, `text-align: start`, …) so the Arabic
   layout mirrors correctly. Direction-dependent icons get a class and a `[dir="rtl"]` rule.
@@ -162,7 +162,7 @@ file, keep the `{placeholders}` exactly as they are, and run `npm test`.
 Versions follow `YYMM.N.P` like Home Assistant: year and month, then the feature release and the fix number,
 without leading zeros (`2609.2.1`). Test builds carry a `b` suffix (`2609.2.1b0`); Home Assistant and HACS sort
 them below the release. `iserv_connector/config.yaml`, `package.json` and
-`custom_components/ranzenpost/manifest.json` always carry the same version; a test guards that.
+`custom_components/parentspost/manifest.json` always carry the same version; a test guards that.
 
 A release is a tag `vYYMM.N.P`, e.g. `v2609.2.1`. CI checks the tag against
 `config.yaml`, builds and pushes the image, then creates the GitHub release from that version's

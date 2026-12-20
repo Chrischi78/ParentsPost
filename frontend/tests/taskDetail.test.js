@@ -96,7 +96,7 @@ describe("a task opens with what IServ shows on its page", () => {
     expect(node.textContent).not.toContain("noch nicht");
   });
 
-  test("files go through Ranzenpost by task, kind and position", async () => {
+  test("files go through ParentsPost by task, kind and position", async () => {
     const { window } = loadApp();
     seed(window);
     stubFetch(window, () => answer(detail()), []);
@@ -168,14 +168,14 @@ describe("a task opens with what IServ shows on its page", () => {
     expect(buttons.every((button) => button.classList.contains("ghost"))).toBe(true);
   });
 
-  test("a form Ranzenpost does not recognise is named without sending anyone to IServ", () => {
+  test("a form ParentsPost does not recognise is named without sending anyone to IServ", () => {
     const { window } = loadApp();
     seed(window);
     evalWith(window, "keepTaskDetail(testArgs[0], testArgs[1]); state.taskOpen = { key: taskKey(testArgs[0]), loading: false, failed: '', busy: '', outcome: null };", task(), detail({ actions: {}, unrecognised: 1 }));
     const parts = evalWith(window, "taskDetailParts(testArgs[0])", task());
     const body = window.document.createElement("div");
     body.append(...parts.body.filter(Boolean));
-    expect(body.querySelector(".task-unrecognised").textContent).toBe("Die Seite enthält ein Formular, das Ranzenpost noch nicht erkennt. Der Problembericht hält seinen Aufbau fest.");
+    expect(body.querySelector(".task-unrecognised").textContent).toBe("Die Seite enthält ein Formular, das ParentsPost noch nicht erkennt. Der Problembericht hält seinen Aufbau fest.");
   });
 
   test("a page without any hand-in form says that IServ offers none", () => {

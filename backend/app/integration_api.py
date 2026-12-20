@@ -1,5 +1,7 @@
+import html
 import logging
 import os
+import re
 import threading
 import time
 from hmac import compare_digest
@@ -23,13 +25,26 @@ ROUTE_SCHOOL = PREFIX + "/school"
 ROUTE_CHANGES = PREFIX + "/changes"
 ROUTE_FEED = PREFIX + "/feed"
 ROUTE_FEEDS = PREFIX + "/feeds"
-ROUTES = (ROUTE_INFO, ROUTE_STATE, ROUTE_EVENTS, ROUTE_SCHOOL, ROUTE_CHANGES, ROUTE_FEED, ROUTE_FEEDS)
+ROUTE_LETTER = PREFIX + "/letter"
+ROUTE_LETTER_CONFIRM = PREFIX + "/letter/confirm"
+ROUTES = (
+    ROUTE_INFO,
+    ROUTE_STATE,
+    ROUTE_EVENTS,
+    ROUTE_SCHOOL,
+    ROUTE_CHANGES,
+    ROUTE_FEED,
+    ROUTE_FEEDS,
+    ROUTE_LETTER,
+    ROUTE_LETTER_CONFIRM,
+)
+LETTER_TEXT_LIMIT = 20000
 MAX_FEED_REPORTS = 100
 INTEGRATION_PORT = 8099
 BEARER = "bearer"
 INGRESS_HEADER = "x-ingress-path"
-VERSION_HEADER = "x-ranzenpost-integration"
-INSTALLED_HEADER = "x-ranzenpost-integration-installed"
+VERSION_HEADER = "x-parentspost-integration"
+INSTALLED_HEADER = "x-parentspost-integration-installed"
 FAILED_ATTEMPT_LIMIT = 10
 FAILED_ATTEMPT_WINDOW_SECONDS = 60
 PORT_STATE_TTL_SECONDS = 60
@@ -60,6 +75,10 @@ ERROR_BAD_RANGE = "bad_range"
 ERROR_BAD_PURPOSE = "bad_purpose"
 ERROR_UNKNOWN_FEED = "unknown_feed"
 ERROR_BAD_FEEDS = "bad_feeds"
+ERROR_BAD_LETTER = "bad_letter"
+ERROR_LETTER_FAILED = "letter_failed"
+BAD_LETTER_KEY = "api.integration.badLetter"
+LETTER_FAILED_KEY = "api.integration.letterFailed"
 
 
 class IntegrationAccess:
@@ -216,6 +235,48 @@ def register_ingress_guard(app, active):
         return await call_next(request)
 
 
+_BLOCK_TAGS = re.compile(r"(?i)<\s*(br|/p|/div|/li|/h[1-6]|/tr)\b[^>]*>")
+_LIST_ITEM = re.compile(r"(?i)<\s*li\b[^>]*>")
+_ANY_TAG = re.compile(r"<[^>]+>")
+
+
+def letter_plain_text(body_html):
+    """Turn the HTML body of a parent letter into readable plain text for automations."""
+    text = _LIST_ITEM.sub("\n- ", str(body_html or ""))
+    text = _BLOCK_TAGS.sub("\n", text)
+    text = html.unescape(_ANY_TAG.sub(" ", text))
+    lines = [" ".join(line.split()) for line in text.splitlines()]
+    compact = "\n".join(line for line in lines if line)
+    return compact[:LETTER_TEXT_LIMIT]
+
+
+def _letter_parts(key):
+    letter_id, _, recipient_id = str(key or "").strip().partition(":")
+    if not letter_id or not recipient_id:
+        return None
+    return letter_id, recipient_id
+
+
+def _letter_summary(detail):
+    detail = detail if isinstance(detail, dict) else {}
+    confirmation = detail.get("confirmation") if isinstance(detail.get("confirmation"), dict) else None
+    return {
+        "title": str(detail.get("title") or ""),
+        "text": letter_plain_text(detail.get("body_html")),
+        "attachments": [
+            str(item.get("filename") or "")
+            for item in detail.get("attachments") or []
+            if isinstance(item, dict) and item.get("filename")
+        ],
+        "confirmation": {
+            "required": confirmation is not None and bool(confirmation.get("open")),
+            "done": bool(confirmation.get("done")) if confirmation else False,
+            "type": str(confirmation.get("type") or "") if confirmation else "",
+            "needs_choice": bool(confirmation.get("choice")) if confirmation else False,
+        },
+    }
+
+
 def _parse_range(start, end, today):
     default_start, default_end = integration.default_event_range(today)
     first = holidays.parse_day(start) if start else default_start
@@ -364,6 +425,45 @@ def register_integration_routes(app, service, store, holiday_calendar, access, r
             len(states) - ready,
         )
         return {"stored": len(states)}
+
+    @app.get(ROUTE_LETTER)
+    def letter(request: Request, school: str = "", id: str = ""):
+        refusal = denied(request)
+        if refusal is not None:
+            return refusal
+        if not _known_school(school):
+            return _refusal(404, ERROR_UNKNOWN_SCHOOL, UNKNOWN_SCHOOL_KEY)
+        parts = _letter_parts(id)
+        if parts is None:
+            return _refusal(400, ERROR_BAD_LETTER, BAD_LETTER_KEY)
+        try:
+            detail = service.letter_detail(school, parts[0], parts[1])
+        except Exception as error:
+            logger.warning("Home Assistant asked for a letter that could not be read: %s", type(error).__name__)
+            return _refusal(502, ERROR_LETTER_FAILED, LETTER_FAILED_KEY)
+        logger.info("Home Assistant read a parent letter")
+        return _letter_summary(detail)
+
+    @app.post(ROUTE_LETTER_CONFIRM)
+    def letter_confirm(request: Request, body: Any = Body(default=None)):
+        refusal = denied(request)
+        if refusal is not None:
+            return refusal
+        body = body if isinstance(body, dict) else {}
+        school = str(body.get("school") or "")
+        if not _known_school(school):
+            return _refusal(404, ERROR_UNKNOWN_SCHOOL, UNKNOWN_SCHOOL_KEY)
+        parts = _letter_parts(body.get("id"))
+        if parts is None:
+            return _refusal(400, ERROR_BAD_LETTER, BAD_LETTER_KEY)
+        try:
+            outcome = service.confirm_letter(school, parts[0], parts[1], None, None)
+        except Exception as error:
+            logger.warning("a read confirmation from Home Assistant failed: %s", type(error).__name__)
+            return _refusal(502, ERROR_LETTER_FAILED, LETTER_FAILED_KEY)
+        outcome = outcome if isinstance(outcome, dict) else {"ok": False}
+        logger.info("Home Assistant sent a read confirmation: %s", "ok" if outcome.get("ok") else "refused")
+        return outcome
 
 
 def register_status_routes(app, access):

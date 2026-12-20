@@ -148,7 +148,7 @@ describe("the settings tell which side still needs its update", () => {
   });
 });
 
-const NEWER = { state: "newer", latest: "2609.5.0", slug: "abc123_ranzenpost" };
+const NEWER = { state: "newer", latest: "2609.5.0", slug: "abc123_parentspost" };
 
 describe("a newer app in the Home Assistant store", () => {
   test("the settings name the waiting version with one button to the app page", async () => {
@@ -161,7 +161,7 @@ describe("a newer app in the Home Assistant store", () => {
     expect(hint.querySelector(".update-text").textContent).toBe(label(window, "settings.update.store.text", { app: "2609.4.1", latest: "2609.5.0" }));
     const links = hint.querySelectorAll("button, a");
     expect(links.length).toBe(1);
-    expect(links[0].getAttribute("href")).toBe("/hassio/addon/abc123_ranzenpost/info");
+    expect(links[0].getAttribute("href")).toBe("/hassio/addon/abc123_parentspost/info");
     expect(links[0].getAttribute("target")).toBe("_top");
   });
 
@@ -172,7 +172,7 @@ describe("a newer app in the Home Assistant store", () => {
     expect(view.querySelectorAll(".update-hint").length).toBe(1);
     expect(steps(view.querySelector(".update-hint"))).toEqual(["update-app"]);
     expect(view.querySelectorAll(".update-hint a").length).toBe(1);
-    expect(view.querySelector(".update-hint a").getAttribute("href")).toBe("https://my.home-assistant.io/redirect/supervisor_addon/?addon=abc123_ranzenpost");
+    expect(view.querySelector(".update-hint a").getAttribute("href")).toBe("https://my.home-assistant.io/redirect/supervisor_addon/?addon=abc123_parentspost");
   });
 
   test("an unreadable slug falls back to the updates page", async () => {
@@ -183,7 +183,7 @@ describe("a newer app in the Home Assistant store", () => {
   });
 
   test("an unknown or current check shows nothing", async () => {
-    for (const check of [{ state: "unknown", latest: "", slug: "" }, { state: "current", latest: "", slug: "x_ranzenpost" }, null]) {
+    for (const check of [{ state: "unknown", latest: "", slug: "" }, { state: "current", latest: "", slug: "x_parentspost" }, null]) {
       const { window } = await setup(status({ app_update: check }));
       expect(window.eval("settingsView()").querySelector(".update-hint")).toBeNull();
       expect(window.eval("appUpdateBanner()")).toBeNull();
@@ -237,7 +237,7 @@ describe("a newer app in the Home Assistant store", () => {
   });
 
   test("the problem report stays as before without a newer app", async () => {
-    for (const check of [{ state: "current", latest: "", slug: "x_ranzenpost" }, { state: "unknown", latest: "", slug: "" }]) {
+    for (const check of [{ state: "current", latest: "", slug: "x_parentspost" }, { state: "unknown", latest: "", slug: "" }]) {
       const { window } = await setup(status({ app_update: check }));
       const help = window.eval("helpPageView()");
       expect(help.querySelector(".help-update-first")).toBeNull();
@@ -256,7 +256,7 @@ describe("the update texts in every language", () => {
       const bundle = JSON.parse(readFileSync(join(here, "..", "i18n", `${language}.json`), "utf8"));
       expect(bundle["settings.update.app.text"], language).toContain("{app}");
       expect(bundle["settings.update.app.text"], language).toContain("{integration}");
-      expect(bundle["settings.update.app.text"], language).toContain("Ranzenpost");
+      expect(bundle["settings.update.app.text"], language).toContain("ParentsPost");
       expect(bundle["settings.update.integration.text"], language).toContain("HACS");
       expect(bundle["settings.update.restart.text"], language).toContain("{installed}");
       expect(bundle["settings.update.restart.text"], language).toContain("Home Assistant");

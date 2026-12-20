@@ -82,7 +82,7 @@ describe("day keys and rejected locale tags", () => {
 describe("messages before Home Assistant hands over its settings", () => {
   it("speaks the language of the page when the configuration is wrong", async () => {
     document.documentElement.setAttribute("lang", "de");
-    const card = document.createElement("ranzenpost-card");
+    const card = document.createElement("parentspost-card");
 
     expect(() => card.setConfig({ blocks: ["bogus"] })).toThrow("Unbekannter Baustein „bogus“.");
   });

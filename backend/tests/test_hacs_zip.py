@@ -18,10 +18,10 @@ def test_the_zip_holds_the_integration_files_at_its_root_without_caches(tmp_path
     stray = cache / "stray.cpython-312.pyc"
     stray.write_bytes(b"x")
     try:
-        names = zipfile.ZipFile(build(tmp_path / "ranzenpost.zip")).namelist()
+        names = zipfile.ZipFile(build(tmp_path / "parentspost.zip")).namelist()
     finally:
         stray.unlink()
-    assert "manifest.json" in names and "__init__.py" in names and "frontend/ranzenpost-card.js" in names
+    assert "manifest.json" in names and "__init__.py" in names and "frontend/parentspost-card.js" in names
     assert not any("__pycache__" in name or name.endswith(".pyc") for name in names)
     assert not any(name.startswith("custom_components/") for name in names)
 

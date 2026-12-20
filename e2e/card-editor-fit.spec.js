@@ -23,9 +23,9 @@ async function serveRepository(page) {
 
 async function mountEditor(page) {
   await page.evaluate(async () => {
-    const card = document.querySelector("ranzenpost-card");
+    const card = document.querySelector("parentspost-card");
     card.remove();
-    const editor = customElements.get("ranzenpost-card").getConfigElement();
+    const editor = customElements.get("parentspost-card").getConfigElement();
     editor.setConfig({ blocks: ["today", { key: "letters", size: "compact" }, "holidays"], children: ["alex"] });
     document.body.appendChild(editor);
     editor.hass = card.hass;
@@ -35,7 +35,7 @@ async function mountEditor(page) {
 
 async function layoutFaults(page) {
   return page.evaluate(() => {
-    const root = document.querySelector("ranzenpost-card-editor").shadowRoot;
+    const root = document.querySelector("parentspost-card-editor").shadowRoot;
     const faults = [];
     const width = document.documentElement.clientWidth;
     for (const node of root.querySelectorAll("*")) {
@@ -75,7 +75,7 @@ for (const width of WIDTHS) {
       await page.goto(`${ORIGIN}/scripts/card-harness.html?blocks=today&lang=${lang}${lang === "ar" ? "&dir=rtl" : ""}`);
       await page.waitForSelector("body[data-ready='true']", { timeout: 15000 });
       await mountEditor(page);
-      const editor = page.locator("ranzenpost-card-editor");
+      const editor = page.locator("parentspost-card-editor");
       await expect(editor.locator(".block-row.on")).toHaveCount(3);
       await expect(editor.locator(".children")).toBeVisible();
       expect(await layoutFaults(page)).toEqual([]);

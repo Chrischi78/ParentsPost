@@ -63,7 +63,7 @@ from .versions import pending_updates
 logger = logging.getLogger(__name__)
 
 SCHOOL_TIMEZONE = "Europe/Berlin"
-TITLE = "# Ranzenpost report"
+TITLE = "# ParentsPost report"
 STATUS_SUPPORTED = "supported"
 STATUS_MISSING = "missing"
 STATUS_UNKNOWN = "unknown"
@@ -130,7 +130,7 @@ BARE_HOST = re.compile(r"(?i)\b(?:[a-z0-9-]{1,63}\.){1,10}(?:" + "|".join(HOST_S
 MODULE_NAME = re.compile(r"[^a-z0-9_-]")
 MIN_PHONE = 6
 REPORT_LOG_TAIL = 200
-BUNDLE_NAME = "ranzenpost-report.zip"
+BUNDLE_NAME = "parentspost-report.zip"
 REPORT_FILE = "report.md"
 LOG_FILE = "log.txt"
 REPORT_CACHE_SECONDS = 600
@@ -958,7 +958,7 @@ def report_parts(service, structure=True, log_lines=None, clock=time.time, versi
     iserv_version = next((version for version in iserv_versions if version), "") or "unknown"
     lines = [TITLE, "", "## Versions"]
     lines.append("- Generated: %s" % _stamp(now))
-    lines.append("- Ranzenpost: %s" % app_version)
+    lines.append("- ParentsPost: %s" % app_version)
     activity = _integration_activity(service, versions, now)
     lines.extend(integration_lines(app_version, *_integration_versions(service, versions), *activity))
     lines.append(app_update.report_line(_app_update(versions) or {}))

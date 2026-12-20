@@ -16,7 +16,7 @@ function holidayHass(start, end, name = "Test holidays") {
   const hass = makeHass();
   const inner = hass.callApi.bind(hass);
   hass.callApi = async (method, path) => {
-    if (path.startsWith("calendars/calendar.ranzenpost_school_holidays?")) {
+    if (path.startsWith("calendars/calendar.parentspost_school_holidays?")) {
       return [{ summary: name, uid: "holiday-test", start: { date: start }, end: { date: end }, cancelled: false, color: "" }];
     }
     return inner(method, path);
@@ -70,7 +70,7 @@ describe("week view", () => {
     expect(tile.getAttribute("aria-label")).toBe("Parallele Kurse: 3");
     expect(card.shadowRoot.querySelector(".tt-stack")).toBeNull();
 
-    customElements.get("ranzenpost-card").resetCaches();
+    customElements.get("parentspost-card").resetCaches();
     const two = makeHass({ events: { lessons: [lesson("a@s", "BI", "Biology"), lesson("b@s", "CH", "Chemistry")] } });
     const pair = await mountCard({ view: "week", child: "alex" }, two);
     expect(pair.shadowRoot.querySelectorAll(".tt-stack .tt-cell")).toHaveLength(2);
@@ -194,15 +194,15 @@ describe("week view", () => {
     const hass = makeHass();
     await mountCard({ view: "week", child: "alex" }, hass);
 
-    const lessons = apiCallsFor(hass, "calendar.ranzenpost_alex_lessons");
-    const exams = apiCallsFor(hass, "calendar.ranzenpost_alex_exams");
-    const holidays = apiCallsFor(hass, "calendar.ranzenpost_school_holidays");
+    const lessons = apiCallsFor(hass, "calendar.parentspost_alex_lessons");
+    const exams = apiCallsFor(hass, "calendar.parentspost_alex_exams");
+    const holidays = apiCallsFor(hass, "calendar.parentspost_school_holidays");
     expect(lessons).toHaveLength(1);
     expect(exams).toHaveLength(1);
     expect(holidays).toHaveLength(1);
     expect(lessons[0].method).toBe("GET");
     expect(decodeURIComponent(lessons[0].path)).toBe(
-      "calendars/calendar.ranzenpost_alex_lessons?start=2026-08-30T22:00:00.000Z&end=2026-09-04T22:00:00.000Z"
+      "calendars/calendar.parentspost_alex_lessons?start=2026-08-30T22:00:00.000Z&end=2026-09-04T22:00:00.000Z"
     );
   });
 

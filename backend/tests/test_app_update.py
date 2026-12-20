@@ -28,12 +28,12 @@ class Clock:
 @pytest.mark.parametrize(
     ("info", "state", "latest"),
     [
-        ({"version": APP, "latest": LATEST, "slug": "abc_ranzenpost"}, "newer", LATEST),
-        ({"version": LATEST, "latest": LATEST, "slug": "abc_ranzenpost"}, "current", ""),
-        ({"version": LATEST, "latest": APP, "slug": "abc_ranzenpost"}, "current", ""),
-        ({"version": APP, "latest": "", "slug": "abc_ranzenpost"}, "unknown", ""),
-        ({"version": "", "latest": LATEST, "slug": "abc_ranzenpost"}, "unknown", ""),
-        ({"version": APP, "latest": "latest<script>", "slug": "abc_ranzenpost"}, "unknown", ""),
+        ({"version": APP, "latest": LATEST, "slug": "abc_parentspost"}, "newer", LATEST),
+        ({"version": LATEST, "latest": LATEST, "slug": "abc_parentspost"}, "current", ""),
+        ({"version": LATEST, "latest": APP, "slug": "abc_parentspost"}, "current", ""),
+        ({"version": APP, "latest": "", "slug": "abc_parentspost"}, "unknown", ""),
+        ({"version": "", "latest": LATEST, "slug": "abc_parentspost"}, "unknown", ""),
+        ({"version": APP, "latest": "latest<script>", "slug": "abc_parentspost"}, "unknown", ""),
         (None, "unknown", ""),
         ("garbage", "unknown", ""),
     ],
@@ -53,9 +53,9 @@ def test_without_a_supervisor_the_check_is_unknown_and_never_calls_out(monkeypat
 
 def test_the_supervisor_names_the_newer_app_version(monkeypatch):
     monkeypatch.setenv("SUPERVISOR_TOKEN", "test-token")
-    calls = _install(monkeypatch, info={"data": {"slug": "abc_ranzenpost", "version": APP, "version_latest": LATEST}})
+    calls = _install(monkeypatch, info={"data": {"slug": "abc_parentspost", "version": APP, "version_latest": LATEST}})
 
-    assert app_update.status() == {"state": "newer", "latest": LATEST, "slug": "abc_ranzenpost"}
+    assert app_update.status() == {"state": "newer", "latest": LATEST, "slug": "abc_parentspost"}
     assert [url for _, url, _ in calls] == ["http://supervisor/addons/self/info"]
 
 
@@ -99,12 +99,12 @@ def test_the_answer_is_kept_for_an_hour_and_a_failure_retried_sooner():
 
 
 def test_the_status_route_tells_the_app_about_a_newer_version(tmp_path, monkeypatch):
-    monkeypatch.setattr(supervisor, "self_update_info", lambda: {"version": APP, "latest": LATEST, "slug": "abc_ranzenpost"})
+    monkeypatch.setattr(supervisor, "self_update_info", lambda: {"version": APP, "latest": LATEST, "slug": "abc_parentspost"})
     client, _, _ = _app(tmp_path)
 
     body = client.get("/api/integration-status", headers=INGRESS).json()
 
-    assert body["app_update"] == {"state": "newer", "latest": LATEST, "slug": "abc_ranzenpost"}
+    assert body["app_update"] == {"state": "newer", "latest": LATEST, "slug": "abc_parentspost"}
 
 
 def test_the_status_route_without_a_supervisor_says_unknown(tmp_path, monkeypatch):
@@ -117,8 +117,8 @@ def test_the_status_route_without_a_supervisor_says_unknown(tmp_path, monkeypatc
 @pytest.mark.parametrize(
     ("result", "line"),
     [
-        ({"state": "newer", "latest": LATEST, "slug": "abc_ranzenpost"}, "- Newer app available: " + LATEST),
-        ({"state": "current", "latest": "", "slug": "abc_ranzenpost"}, "- App update check: up to date"),
+        ({"state": "newer", "latest": LATEST, "slug": "abc_parentspost"}, "- Newer app available: " + LATEST),
+        ({"state": "current", "latest": "", "slug": "abc_parentspost"}, "- App update check: up to date"),
         ({"state": "unknown", "latest": "", "slug": ""}, "- App update check: unknown"),
     ],
 )

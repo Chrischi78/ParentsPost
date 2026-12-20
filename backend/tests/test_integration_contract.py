@@ -25,7 +25,7 @@ from tests.test_integration_api import (
     _today_snapshot,
 )
 
-CONTRACT = Path(__file__).resolve().parents[2] / "custom_components" / "ranzenpost" / "contract.json"
+CONTRACT = Path(__file__).resolve().parents[2] / "custom_components" / "parentspost" / "contract.json"
 ROUTES = (
     "/api/integration/info",
     "/api/integration/state",
@@ -34,6 +34,8 @@ ROUTES = (
     "/api/integration/changes",
     "/api/integration/feed",
     "/api/integration/feeds",
+    "/api/integration/letter",
+    "/api/integration/letter/confirm",
 )
 
 

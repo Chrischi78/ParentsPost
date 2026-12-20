@@ -10,7 +10,7 @@ from app.subscriptions import SubscriptionRegistry
 from tests.test_calendar_feed import FakeHolidayCalendar
 from tests.test_integration_api import CHILD_ID, INGRESS, PREFIX, Clock, FakeService, _auth, _store
 
-WEBHOOK = re.compile(r"^ranzenpost_[0-9a-f]{32}$")
+WEBHOOK = re.compile(r"^parentspost_[0-9a-f]{32}$")
 CLOUD_URL = "https://hooks.nabu.casa/abc123"
 EXTERNAL_URL = "https://home.example.test:8123/api/webhook/x"
 
@@ -53,7 +53,7 @@ def test_a_new_subscription_is_not_reachable_from_outside(tmp_path):
 
     assert (view["online"], view["online_state"], view["online_url"]) == (False, "off", "")
     assert registry.online_feeds() == []
-    assert registry.find_online(view["id"], "ranzenpost_" + "0" * 32) is None
+    assert registry.find_online(view["id"], "parentspost_" + "0" * 32) is None
 
 
 def test_going_online_waits_for_home_assistant_with_a_fresh_webhook(tmp_path):
@@ -146,7 +146,7 @@ def test_a_report_for_a_subscription_that_is_not_online_is_ignored(tmp_path):
     view = _created(registry)
 
     stored = registry.record_online_reports(
-        [{"id": view["id"], "webhook_id": "ranzenpost_" + "0" * 32, "cloud_url": CLOUD_URL, "external_url": ""}]
+        [{"id": view["id"], "webhook_id": "parentspost_" + "0" * 32, "cloud_url": CLOUD_URL, "external_url": ""}]
     )
 
     assert stored == []
@@ -243,13 +243,13 @@ def test_the_feed_route_refuses_a_subscription_that_is_not_online(tmp_path):
     client, store, registry = _app(tmp_path)
     view = _created(registry)
 
-    response = client.get(PREFIX + "/feed", params={"id": view["id"], "webhook": "ranzenpost_" + "0" * 32}, headers=_auth(store))
+    response = client.get(PREFIX + "/feed", params={"id": view["id"], "webhook": "parentspost_" + "0" * 32}, headers=_auth(store))
 
     assert response.status_code == 404
     assert response.json()["error"] == "unknown_feed"
 
 
-@pytest.mark.parametrize("webhook", ["", "ranzenpost_" + "0" * 32, "ranzenpost_"])
+@pytest.mark.parametrize("webhook", ["", "parentspost_" + "0" * 32, "parentspost_"])
 def test_the_feed_route_needs_the_current_webhook_id(tmp_path, webhook):
     client, store, registry = _app(tmp_path)
     view = _online(registry)
@@ -366,7 +366,7 @@ def test_other_requests_of_the_integration_do_not_count_as_offered(tmp_path):
     client, store, registry = _app(tmp_path, clock=clock)
     view = _online(registry)
     clock.epoch += subscriptions.STALL_GRACE_SECONDS * 3
-    client.get(PREFIX + "/feed", params={"id": view["id"], "webhook": "ranzenpost_" + "0" * 32}, headers=_auth(store))
+    client.get(PREFIX + "/feed", params={"id": view["id"], "webhook": "parentspost_" + "0" * 32}, headers=_auth(store))
     clock.epoch += subscriptions.STALL_GRACE_SECONDS * 3
 
     assert _shown_state(client)["online_state"] == "pending"
