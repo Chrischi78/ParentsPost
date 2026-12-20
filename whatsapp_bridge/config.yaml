@@ -1,5 +1,5 @@
 name: WhatsApp-Brücke (WAHA)
-version: "2026.12.0"
+version: "2026.12.1"
 slug: whatsapp_bridge
 description: Liest ausgewählte WhatsApp-Gruppen über WAHA (GOWS-Engine, ohne Browser) mit und gibt neue Nachrichten per Webhook an Home Assistant weiter.
 url: https://github.com/chrischi78/parentspost
