@@ -1,0 +1,12 @@
+configuration:
+  api_key:
+    name: API key
+    description: A long random key of your own choice (at least 16 characters). The dashboard asks for it when first opened.
+  dashboard_password:
+    name: Dashboard password
+    description: Password for the WAHA dashboard (user admin), at least 12 characters.
+  webhook_url:
+    name: Webhook URL
+    description: Home Assistant webhook that receives new messages.
+network:
+  3000/tcp: WAHA dashboard and API (pairing by QR code)

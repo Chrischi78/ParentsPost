@@ -1,0 +1,12 @@
+configuration:
+  api_key:
+    name: API-Schlüssel
+    description: Selbst gewählter, langer Zufallsschlüssel (mind. 16 Zeichen). Das Dashboard fragt beim ersten Öffnen danach.
+  dashboard_password:
+    name: Dashboard-Passwort
+    description: Passwort für das WAHA-Dashboard (Benutzer admin), mind. 12 Zeichen.
+  webhook_url:
+    name: Webhook-Adresse
+    description: Home-Assistant-Webhook, an den neue Nachrichten gehen. Wird bei der Einrichtung eingetragen.
+network:
+  3000/tcp: WAHA-Dashboard und API (Kopplung per QR-Code)

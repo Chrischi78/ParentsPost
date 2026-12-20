@@ -1,0 +1,26 @@
+name: WhatsApp-Brücke (WAHA)
+version: "2026.12.0"
+slug: whatsapp_bridge
+description: Liest ausgewählte WhatsApp-Gruppen über WAHA (GOWS-Engine, ohne Browser) mit und gibt neue Nachrichten per Webhook an Home Assistant weiter.
+url: https://github.com/chrischi78/parentspost
+arch:
+  - aarch64
+  - amd64
+init: false
+startup: application
+boot: auto
+watchdog: tcp://[HOST]:[PORT:3000]
+ports:
+  3000/tcp: 3000
+ports_description:
+  3000/tcp: WAHA-Dashboard und API (Kopplung per QR-Code)
+backup_exclude:
+  - "**/media/*"
+options:
+  api_key: ""
+  dashboard_password: ""
+  webhook_url: ""
+schema:
+  api_key: password
+  dashboard_password: password
+  webhook_url: str?
