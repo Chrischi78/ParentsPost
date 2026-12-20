@@ -1,5 +1,8 @@
 from app import integration_api
-from tests.test_integration_api import INGRESS, PREFIX, SCHOOL, FakeService, _app, _auth, _no_supervisor, _store  # noqa: F401
+from tests.test_integration_api import INGRESS, PREFIX, SCHOOL, FakeService, _app, _auth, _store
+from tests.test_integration_api import _no_supervisor
+
+__all__ = ["_no_supervisor"]
 
 LETTER_KEY = "letter-uuid:recipient-uuid"
 

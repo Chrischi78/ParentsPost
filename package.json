@@ -1,7 +1,7 @@
 {
   "name": "parentspost",
   "private": true,
-  "version": "2612.2.0",
+  "version": "2612.2.1",
   "description": "Home Assistant app that pulls timetable, notices, and letters from IServ into a dedicated UI.",
   "license": "MIT",
   "scripts": {

@@ -241,7 +241,6 @@ _ANY_TAG = re.compile(r"<[^>]+>")
 
 
 def letter_plain_text(body_html):
-    """Turn the HTML body of a parent letter into readable plain text for automations."""
     text = _LIST_ITEM.sub("\n- ", str(body_html or ""))
     text = _BLOCK_TAGS.sub("\n", text)
     text = html.unescape(_ANY_TAG.sub(" ", text))

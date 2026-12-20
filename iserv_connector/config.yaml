@@ -1,5 +1,5 @@
 name: ParentsPost (IServ)
-version: "2612.2.0"
+version: "2612.2.1"
 slug: parentspost
 description: A parent frontend for IServ school servers. Timetable with substitutions, letters, noticeboards, absences, chat and school events.
 url: https://github.com/chrischi78/parentspost

@@ -10,7 +10,7 @@ from app.store import Store
 
 from tests.test_server import FakeService, FakeWizard
 
-OPENAPI_SHA256 = "4a9abec8021ca870e91310d2b6c0e5dff19ab03e376a11ce93da52face24ca03"
+OPENAPI_SHA256 = "b74f8aeb9897f07605974da0d71d32862bcd55ce72be690ecfabdc99f00f8ded"
 
 API_ROUTES = [
     (["GET"], "/api/integration/info", "info"),
@@ -20,6 +20,8 @@ API_ROUTES = [
     (["GET"], "/api/integration/changes", "changes"),
     (["GET"], "/api/integration/feed", "online_feed"),
     (["POST"], "/api/integration/feeds", "online_feed_reports"),
+    (["GET"], "/api/integration/letter", "letter"),
+    (["POST"], "/api/integration/letter/confirm", "letter_confirm"),
     (["GET"], "/api/integration-status", "integration_status"),
     (["POST"], "/api/integration-status/rotate", "rotate_integration_token"),
     (["GET"], "/api/ping", "ping"),

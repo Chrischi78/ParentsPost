@@ -1,6 +1,6 @@
 (() => {
   const CARD_TAG = "parentspost-card";
-  const CARD_VERSION = "2612.2.0";
+  const CARD_VERSION = "2612.2.1";
   const VERSION_PATTERN = /^(\d{4})\.(\d{1,2})\.(\d{1,2})(?:b(\d{1,3}))?$/;
   const FINAL_RELEASE = 1e6;
   const EDITOR_TAG = "parentspost-card-editor";

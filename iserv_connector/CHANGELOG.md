@@ -3,7 +3,7 @@
 Version scheme: `YYMM.N.P`, following Home Assistant. YYMM is year and month, N counts feature releases, P counts
 fixes. Test builds carry a `b` suffix, for example `2609.2.1b0`, and sort below the release.
 
-## 2612.2.0
+## 2612.2.1
 
 ### New
 
